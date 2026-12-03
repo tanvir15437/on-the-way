@@ -1,26 +1,282 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * OnTheWay design tokens.
+ * Every colour, radius, size and motion value comes from here. No one-off values in components.
+ * Values are the brief's starting tokens (part 9) until the brand direction is chosen.
+ */
 
 @theme inline {
+  /* shadcn semantic colours */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* OnTheWay extras */
+  --color-primary-soft: var(--primary-soft);
+  --color-surface: var(--surface);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+  --color-deep-border: var(--deep-border);
+  --color-deep-accent: var(--deep-accent);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+
+  /* ---------- type ----------
+   * Latin: Instrument Sans. Bangla: Noto Sans Bengali (Android's own Bangla font).
+   * Instrument Sans is listed FIRST: it has no Bengali glyphs, so Bangla text falls
+   * through to Noto. (Noto Sans Bengali also ships Latin glyphs, so putting it first
+   * would render English in Noto.)
+   */
+  --font-sans: var(--font-latin), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Only these four weights exist. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Only these sizes exist: text-72 … text-10. Each carries its own line height. */
+  --text-*: initial;
+  --text-72: 4.5rem;
+  --text-72--line-height: 1.1;
+  --text-64: 4rem;
+  --text-64--line-height: 1.2;
+  --text-56: 3.5rem;
+  --text-56--line-height: 1.25;
+  --text-48: 3rem;
+  --text-48--line-height: 1.3;
+  --text-40: 2.5rem;
+  --text-40--line-height: 1.3;
+  --text-32: 2rem;
+  --text-32--line-height: 1.4;
+  --text-24: 1.5rem;
+  --text-24--line-height: 1.4;
+  --text-20: 1.25rem;
+  --text-20--line-height: 1.55;
+  --text-18: 1.125rem;
+  --text-18--line-height: 1.55;
+  --text-16: 1rem;
+  --text-16--line-height: 1.55;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.55;
+  --text-12: 0.75rem;
+  --text-12--line-height: 1.55;
+  --text-10: 0.625rem; /* tiny labels only, never body text */
+  --text-10--line-height: 1.55;
+
+  /* radius: 4–12px only (design decision). Cards 12px, inner cards/inputs/buttons 8px, chips 4–6px.
+     2xl–4xl are capped at 12px so no surface can get rounder than that. Pills (rounded-full) only for avatars and dots. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
+
+  /* sizes */
+  --spacing-tap: 2.75rem; /* 44px minimum tap target: h-tap, min-h-tap, size-tap */
+
+  /* motion: calm, 150–220ms */
+  --ease-calm: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+
+  /* Warm off-white page, white cards (direction from the references). */
+  --background: #faf8f5;
+  --foreground: #14181f;
+  --surface: #f2efe9;
+
+  --card: #ffffff;
+  --card-foreground: #14181f;
+  --popover: #ffffff;
+  --popover-foreground: #14181f;
+
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3f1ee;
+
+  /* Deep teal for dark sections and the footer. Text on it: deep-foreground (13.3:1), deep-muted (7.4:1). */
+  --deep: #0e2b29;
+  --deep-foreground: #f3f1ec;
+  --deep-muted: #a9bab6;
+  --deep-border: #23423f;
+  --deep-accent: #7dd3c0;
+
+  /* Warm highlight (coral). Always with dark text: 9:1. Never for status. */
+  --highlight: #f6a57e;
+  --highlight-foreground: #14181f;
+
+  --secondary: #f2efe9;
+  --secondary-foreground: #14181f;
+  --muted: #f2efe9;
+  --muted-foreground: #5b6573;
+  --accent: #e3f4f2;
+  --accent-foreground: #0f766e;
+
+  --border: #e6e1d8;
+  --input: #dcd6cc;
+  --ring: #0f766e;
+
+  /* meaning colours — only for status and errors, always with icon or text */
+  --success: #15803d;
+  --success-soft: #e7f5ec;
+  --warning: #b45309;
+  --warning-soft: #fdf1e3;
+  --danger: #b91c1c;
+  --danger-soft: #fbe9e9;
+  --destructive: #b91c1c;
+  --info: #1d4ed8;
+  --info-soft: #e8eefc;
+  --neutral: #5b6573;
+  --neutral-soft: #eef0f3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-16 text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+  /* Bangla conjuncts collide with negative tracking: keep it at 0. */
+  :lang(bn) {
+    --ls-display: 0em;
+    --ls-heading: 0em;
+  }
+  h1 { @apply type-h1; }
+  h2 { @apply type-h2; }
+  h3 { @apply type-h3; }
+  h4 { @apply type-h4; }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Responsive type roles. Use these for headings instead of raw sizes,
+ * so every heading steps down the same way on small screens.
+ *            mobile   tablet (≥768)   desktop (≥1024)
+ * display      40         56              72
+ * h1           32         48              64
+ * h2           24         32              48
+ * h3           20         24              32
+ * h4           18         20              24
+ * body-lg      18         18              20
+ * body 16, small 14, caption 12, micro 10 stay the same everywhere.
+ */
+@utility type-display {
+  @apply text-40 font-semibold tracking-display;
+  @media (width >= 48rem) { @apply text-56; }
+  @media (width >= 64rem) { @apply text-72; }
+}
+@utility type-h1 {
+  @apply text-32 font-semibold tracking-display;
+  @media (width >= 48rem) { @apply text-48; }
+  @media (width >= 64rem) { @apply text-64; }
+}
+@utility type-h2 {
+  @apply text-24 font-semibold tracking-heading;
+  @media (width >= 48rem) { @apply text-32; }
+  @media (width >= 64rem) { @apply text-48; }
+}
+@utility type-h3 {
+  @apply text-20 font-semibold tracking-heading;
+  @media (width >= 48rem) { @apply text-24; }
+  @media (width >= 64rem) { @apply text-32; }
+}
+@utility type-h4 {
+  @apply text-18 font-semibold;
+  @media (width >= 48rem) { @apply text-20; }
+  @media (width >= 64rem) { @apply text-24; }
+}
+@utility type-body-lg {
+  @apply text-18;
+  @media (width >= 64rem) { @apply text-20; }
+}
+@utility type-body { @apply text-16; }
+@utility type-small { @apply text-14; }
+@utility type-caption { @apply text-12; }
+@utility type-micro { @apply text-10 font-medium; }
+
+/* Tight tracking for large Latin headings (reset for Bangla above). */
+@utility tracking-display { letter-spacing: var(--ls-display, -0.035em); }
+@utility tracking-heading { letter-spacing: var(--ls-heading, -0.02em); }
+
+/* Calm reveal on scroll. CSS only, no JS; browsers without scroll timelines just show the content. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Endless sideways strip (popular routes). Paused for reduced motion. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

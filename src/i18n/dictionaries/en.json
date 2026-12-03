@@ -1,0 +1,460 @@
+{
+  "meta": {
+    "title": "OnTheWay: someone is already going your way",
+    "description": "Send documents with a traveller, share an empty bike or car seat, get local tasks done, or have a flat checked before you move. Verified members only."
+  },
+  "common": {
+    "brand": "OnTheWay",
+    "tagline": "Trust at a distance",
+    "switchLanguage": "বাংলা",
+    "switchLanguageShort": "বাংলা",
+    "taka": "tk",
+    "testMode": "Payments are in test mode for now.",
+    "example": "Example",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main",
+    "services": "Services",
+    "find": "Find",
+    "howItWorks": "How it works",
+    "safety": "Safety",
+    "fees": "Fees",
+    "faq": "FAQ",
+    "about": "About us",
+    "contact": "Contact",
+    "earn": "Earn with us",
+    "login": "Log in",
+    "register": "Sign up",
+    "cta": "Join free",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "popular": "Popular",
+    "serviceItems": {
+      "send": {
+        "title": "Send with a traveller",
+        "desc": "Documents and small parcels, with someone already going"
+      },
+      "ride": {
+        "title": "Share a ride",
+        "desc": "Empty seats on bikes and cars"
+      },
+      "tasks": {
+        "title": "Local tasks",
+        "desc": "Small jobs done by people nearby"
+      },
+      "flat": {
+        "title": "Flat visit",
+        "desc": "A local checks the house before you move"
+      }
+    },
+    "popularItems": {
+      "fan": "Fan repair",
+      "bazar": "Bazar",
+      "flat": "Flat visit",
+      "route": "Dhaka ↔ Barishal"
+    },
+    "findItems": {
+      "workers": {
+        "title": "Find workers",
+        "desc": "Verified people near you"
+      },
+      "trips": {
+        "title": "Find trips",
+        "desc": "Someone already going your way"
+      }
+    },
+    "becomeWorker": "Become a worker",
+    "becomeTraveller": "Become a traveller",
+    "mobileGroups": {
+      "services": "Services",
+      "find": "Find",
+      "earn": "Earn with OnTheWay"
+    }
+  },
+  "footer": {
+    "tagline": "Verified people, already going your way.",
+    "columns": {
+      "services": "Services",
+      "company": "Company",
+      "help": "Help & safety",
+      "earn": "Earn"
+    },
+    "bannedItems": "Banned items",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "rights": "© 2026 OnTheWay. Made for Bangladesh."
+  },
+  "home": {
+    "hero": {
+      "badge": "Verified members only",
+      "title": "Someone is already going your way.",
+      "subtitle": "Send documents with a traveller, share an empty seat, get small jobs done nearby, or have a flat checked before you move. Every member is verified.",
+      "ctaPrimary": "Create free account",
+      "ctaSecondary": "See how it works",
+      "proof": "Every member is NID and face verified",
+      "search": {
+        "label": "What do you need?",
+        "from": "From",
+        "to": "To",
+        "when": "When",
+        "fromValue": "Barishal",
+        "toValue": "Dhaka",
+        "whenValue": "Tomorrow",
+        "submit": "Search",
+        "note": "Log in to see results and message people."
+      },
+      "card": {
+        "name": "Rafi",
+        "verified": "Verified",
+        "route": "Barishal → Dhaka",
+        "time": "Tomorrow · 8:00 AM launch",
+        "note": "Can carry documents and small parcels",
+        "action": "Request",
+        "messageFrom": "Tanvir",
+        "message": "The seat is yours. See you at 7!",
+        "seats": "1 seat left"
+      }
+    },
+    "routes": {
+      "title": "Popular routes and tasks",
+      "items": [
+        "Barishal → Dhaka",
+        "Dhaka → Khulna",
+        "Faridpur → Dhaka",
+        "Fan repair · Barishal",
+        "Flat visit · Mirpur",
+        "Bike seat · Dhaka → Mawa",
+        "Bazar · Patuakhali",
+        "Dhaka → Chattogram"
+      ]
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Four ways to get help from people you can trust",
+      "subtitle": "One account. Post what you need, or offer what you can.",
+      "explore": "Explore",
+      "items": {
+        "send": {
+          "title": "Send with a traveller",
+          "desc": "Travellers post their trips. Ask one to carry your documents, certificate or a small parcel.",
+          "points": [
+            "Documents and small parcels",
+            "Handover with a code",
+            "Banned items never carried"
+          ],
+          "cta": "Find a traveller",
+          "post": {
+            "name": "Rafi",
+            "title": "Going Barishal → Dhaka",
+            "meta": "Tomorrow · 8:00 AM",
+            "tag": "Can carry 2 kg"
+          }
+        },
+        "ride": {
+          "title": "Share a ride",
+          "desc": "Going by bike or car with a free seat? Post it. People on the same route join and share the cost.",
+          "points": [
+            "Bike or car, 1 to 3 seats",
+            "Route, time and price up front",
+            "See who you ride with"
+          ],
+          "cta": "Find a seat",
+          "post": {
+            "name": "Tanvir",
+            "title": "Dhaka → Mawa by bike",
+            "meta": "Friday · 7:00 AM",
+            "tag": "1 seat free"
+          }
+        },
+        "tasks": {
+          "title": "Local tasks",
+          "desc": "Post a small job. People in that area who do that kind of work see it and message you.",
+          "points": [
+            "Fan, light, bazar, cleaning",
+            "Seen by people who chose that work",
+            "Chat before you decide"
+          ],
+          "cta": "Post a task",
+          "post": {
+            "name": "Nusrat",
+            "title": "Fan repair in Nathullabad",
+            "meta": "Today · Barishal",
+            "tag": "3 offers"
+          }
+        },
+        "flat": {
+          "title": "Flat visit",
+          "desc": "Moving to a new city? A local visits the flat for you, checks water, light and the area, and sends photos and video.",
+          "points": [
+            "Checklist, photos and video call",
+            "Before you pay any advance",
+            "Locals who know the area"
+          ],
+          "cta": "Request a visit",
+          "post": {
+            "name": "Arif",
+            "title": "2-bed flat, Mirpur 10",
+            "meta": "Saturday · 4:00 PM",
+            "tag": "Photos + video"
+          }
+        }
+      }
+    },
+    "board": {
+      "eyebrow": "Live board",
+      "title": "See what people near you need",
+      "subtitle": "Trips, seats, tasks and flat visits from verified members. Full posts and messaging open after you log in.",
+      "search": "Search a route or task",
+      "all": "All",
+      "region": "Barishal division",
+      "sort": "Newest",
+      "sample": "Sample posts",
+      "message": "Message",
+      "lockedTitle": "Log in to see full posts and message people",
+      "lockedDesc": "Accounts keep everyone accountable. It takes about two minutes.",
+      "login": "Log in",
+      "register": "Create free account",
+      "posts": [
+        {
+          "name": "Rafi",
+          "kind": "send",
+          "title": "Going Barishal → Dhaka, can carry documents",
+          "meta": "Launch · Tomorrow 8:00 AM",
+          "price": 150,
+          "tag": "2 kg max",
+          "time": "5 min ago"
+        },
+        {
+          "name": "Tanvir",
+          "kind": "ride",
+          "title": "Bike seat free: Barishal → Patuakhali",
+          "meta": "Friday · 7:00 AM",
+          "price": 250,
+          "tag": "1 seat",
+          "time": "18 min ago"
+        },
+        {
+          "name": "Nusrat",
+          "kind": "tasks",
+          "title": "Need a fan repaired at my parents' home",
+          "meta": "Nathullabad, Barishal",
+          "price": 400,
+          "tag": "Electrician",
+          "time": "32 min ago"
+        },
+        {
+          "name": "Arif",
+          "kind": "flat",
+          "title": "Check a 2-bed flat in Mirpur 10 before I pay advance",
+          "meta": "Dhaka · Saturday 4:00 PM",
+          "price": 500,
+          "tag": "Photos + video",
+          "time": "1 hr ago"
+        },
+        {
+          "name": "Sumaiya",
+          "kind": "ride",
+          "title": "Car to Dhaka, 2 seats free",
+          "meta": "Sunday · 6:30 AM",
+          "price": 600,
+          "tag": "2 seats",
+          "time": "2 hr ago"
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, and everyone is accountable",
+      "cta": "See the full process",
+      "steps": [
+        {
+          "title": "Create your account",
+          "desc": "Sign up with your phone and verify your NID and face once. Nothing works without an account, for anyone."
+        },
+        {
+          "title": "Post or browse",
+          "desc": "Post your trip, empty seat, task or flat visit. Or find one that fits you."
+        },
+        {
+          "title": "Message, meet, confirm",
+          "desc": "Chat inside OnTheWay, agree on the details, and confirm when it's done. Then rate each other."
+        }
+      ],
+      "mock": {
+        "nid": "NID uploaded",
+        "face": "Face matched",
+        "verified": "Account verified",
+        "newPost": "New post",
+        "type": "Type",
+        "typeValue": "Share a ride",
+        "route": "Route",
+        "routeValue": "Barishal → Dhaka",
+        "seats": "Seats",
+        "seatsValue": "2",
+        "publish": "Publish",
+        "chatName": "Tanvir",
+        "chat1": "Is the seat still free for Friday?",
+        "chat2": "Yes! Meet at Nathullabad at 7.",
+        "done": "Mark as done"
+      }
+    },
+    "trust": {
+      "eyebrow": "Trust & safety",
+      "title": "Built so you always know who you're dealing with",
+      "subtitle": "No anonymous posts, no strangers from nowhere. Every action is tied to a verified person.",
+      "cta": "Read the safety guide",
+      "items": [
+        {
+          "title": "Verified identity",
+          "desc": "NID and live face photos, approved by a person on our team."
+        },
+        {
+          "title": "Chat stays inside",
+          "desc": "Message without sharing your phone number until you're ready."
+        },
+        {
+          "title": "Ratings both ways",
+          "desc": "After every trip or task, both sides rate each other."
+        },
+        {
+          "title": "Report and support",
+          "desc": "If something feels wrong, report it and our team steps in."
+        }
+      ],
+      "mock": {
+        "name": "Rafi",
+        "nid": "NID checked",
+        "face": "Face matched",
+        "approved": "Approved by our team",
+        "hidden": "Phone number hidden",
+        "chat": "I'm at the launch ghat, blue bag.",
+        "rating": "Both sides rated",
+        "report": "Report received",
+        "reportStatus": "Support is reviewing"
+      },
+      "banned": {
+        "title": "Never carried",
+        "items": [
+          "Weapons",
+          "Drugs",
+          "Alcohol",
+          "Cash and gold",
+          "Medicine",
+          "Anything illegal"
+        ]
+      }
+    },
+    "earn": {
+      "eyebrow": "Earn on the way",
+      "title": "Already travelling? Have a skill? Earn from it.",
+      "subtitle": "Members earn from trips they already take and work they already know.",
+      "points": [
+        {
+          "title": "Carry on your trip",
+          "desc": "Take documents on a journey you're already making."
+        },
+        {
+          "title": "Fill your empty seat",
+          "desc": "Share fuel cost with people on your route."
+        },
+        {
+          "title": "Work near home",
+          "desc": "Choose the kinds of tasks and the areas you prefer."
+        }
+      ],
+      "note": "Payments are in test mode for now.",
+      "cta": "Become a member",
+      "badge": "Earning this week"
+    },
+    "stories": {
+      "eyebrow": "Stories",
+      "title": "Made for people far from home",
+      "note": "Example stories for now. Real reviews will appear here.",
+      "items": [
+        {
+          "name": "Nusrat",
+          "role": "Student, Dhaka",
+          "service": "Send",
+          "quote": "My certificate came from Barishal the same day, with a traveller who was already on the launch."
+        },
+        {
+          "name": "Tanvir",
+          "role": "Biker, Barishal",
+          "service": "Ride",
+          "quote": "I ride to Dhaka every week. Now my empty seat pays for the fuel."
+        },
+        {
+          "name": "Arif",
+          "role": "Moving to Dhaka",
+          "service": "Flat visit",
+          "quote": "A local showed me the flat on video before I paid any advance. I saw the real water and light."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions people ask first",
+      "cta": "See all questions",
+      "items": [
+        {
+          "q": "Do I need an account?",
+          "a": "Yes. To post, message, join a ride or take a task you need an account with a verified NID and face. This keeps everyone accountable."
+        },
+        {
+          "q": "Who are the people on OnTheWay?",
+          "a": "Every member uploads their NID and takes live face photos, and a person on our team approves them. You see their first name, rating and past trips or tasks."
+        },
+        {
+          "q": "What can a traveller carry?",
+          "a": "Documents, certificates and small parcels. Weapons, drugs, alcohol, cash, gold, medicine and anything illegal are never carried."
+        },
+        {
+          "q": "How does ride sharing work?",
+          "a": "A biker or car owner posts the route, time, seats and price. You request a seat, chat, and meet at the agreed place."
+        },
+        {
+          "q": "How do local tasks work?",
+          "a": "You post a task in your area. Members nearby who chose that kind of work see it and message you. You choose who does it."
+        },
+        {
+          "q": "What happens in a flat visit?",
+          "a": "A local member visits the flat at the agreed time, follows a checklist, and sends photos and video, so you can decide before paying any advance."
+        },
+        {
+          "q": "Is my phone number shared?",
+          "a": "No. You chat inside OnTheWay and share your number only if you choose to."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "Joining is free. Every trip, seat, task or visit shows its price up front, with OnTheWay's small service fee shown before you confirm."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Join the people already going your way",
+      "subtitle": "Free to join. Verified members only.",
+      "primary": "Create free account",
+      "secondary": "Log in"
+    }
+  },
+  "status": {
+    "task": {
+      "open": "Open",
+      "assigned": "Assigned",
+      "funded": "Funded",
+      "in_progress": "In progress",
+      "awaiting_confirmation": "Awaiting confirmation",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "disputed": "Disputed",
+      "resolved": "Resolved"
+    }
+  },
+  "money": {
+    "price": "Task price",
+    "serviceFee": "Service fee (3%)",
+    "youPay": "You pay",
+    "heldNote": "Your money stays safe with OnTheWay until you check the work and enter the code."
+  }
+}

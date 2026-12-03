@@ -1,0 +1,41 @@
+import type { Locale } from "@/i18n/config"
+
+// Every path in the site, without the locale prefix. Pages that are not
+// built yet still get a path here so links stay in one place.
+export const routes = {
+  home: "/",
+  howItWorks: "/how-it-works",
+  send: "/services/send",
+  ride: "/services/ride",
+  tasks: "/services/tasks",
+  flat: "/services/flat-visit",
+  workers: "/workers",
+  trips: "/trips",
+  safety: "/safety",
+  bannedItems: "/safety#banned-items",
+  fees: "/fees",
+  faq: "/faq",
+  about: "/about",
+  contact: "/contact",
+  becomeWorker: "/become-a-worker",
+  becomeTraveller: "/become-a-traveller",
+  login: "/login",
+  register: "/register",
+  newTask: "/tasks/new",
+  terms: "/terms",
+  privacy: "/privacy",
+  receive: "/how-it-works#receiving",
+  // Popular shortcuts (placeholder slugs until categories come from the API)
+  catFan: "/categories/fan-repair",
+  catBazar: "/categories/bazar",
+  catFlat: "/categories/flat-visit",
+  routeDhakaBarishal: "/trips?from=dhaka&to=barishal",
+} as const
+
+export type RouteKey = keyof typeof routes
+
+/** "/fees" + "en" → "/en/fees" */
+export function href(locale: Locale, key: RouteKey): string {
+  const path = routes[key]
+  return path === "/" ? `/${locale}` : `/${locale}${path}`
+}
