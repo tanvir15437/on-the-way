@@ -86,7 +86,7 @@ export function DesktopNav({ nav }: { nav: NavData }) {
                       <NavigationMenuLink asChild>
                         <Link
                           href={p.href}
-                          className="inline-flex min-h-9 items-center rounded-full border px-3 text-14 hover:border-primary hover:text-primary"
+                          className="inline-flex min-h-9 items-center rounded-full border px-3 text-14 hover:border-foreground/20 hover:bg-surface"
                         >
                           {p.label}
                         </Link>

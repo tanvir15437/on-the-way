@@ -1,22 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BadgeCheck, Check } from "lucide-react"
-import { AvatarPhoto, type DummyPerson } from "@/components/shared/avatar-photo"
+import { AvatarPhoto } from "@/components/shared/avatar-photo"
 import { Container, Section, SectionHeading } from "@/components/site/container"
-import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
+import { navIcons, serviceKeys } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
+import { serviceVisuals } from "@/config/services"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 
 type T = Dictionary["home"]["services"]
 
-// DUMMY photos and people until real ones exist.
-const visuals: Record<ServiceKey, { photo: string; who: DummyPerson }> = {
-  send: { photo: "/images/dummy/send-documents.jpg", who: "man1" },
-  ride: { photo: "/images/dummy/ride-bike.jpg", who: "man3" },
-  tasks: { photo: "/images/dummy/local-task.jpg", who: "woman1" },
-  flat: { photo: "/images/dummy/flat-visit.jpg", who: "man2" },
-}
 
 /** 2×2 service cards: photo with a sample post on it, then title, points and a link. */
 export function Services({ t, locale }: { t: T; locale: Locale }) {
@@ -29,9 +23,9 @@ export function Services({ t, locale }: { t: T; locale: Locale }) {
           {serviceKeys.map((key) => {
             const item = t.items[key]
             const Icon = navIcons[key]
-            const v = visuals[key]
+            const v = serviceVisuals[key]
             return (
-              <li key={key} className="group relative flex flex-col rounded-xl border bg-card p-2 transition-colors hover:border-primary/40">
+              <li key={key} className="group relative flex flex-col rounded-xl border bg-card p-2 transition-colors hover:border-foreground/20">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
                   <Image
                     src={v.photo}

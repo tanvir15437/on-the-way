@@ -235,7 +235,7 @@ export default async function DesignSystemPage() {
             <p className="text-14 text-muted-foreground">প্রথম কাজটা পোস্ট করুন।</p>
             <Button size="sm">কাজ পোস্ট করুন</Button>
           </div>
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-danger/30 bg-danger-soft p-4 text-center">
+          <div className="flex flex-col items-center gap-2 rounded-xl bg-danger-soft p-4 text-center">
             <AlertTriangle aria-hidden className="size-8 text-danger" />
             <p className="font-medium">লোড করা যায়নি</p>
             <p className="text-14 text-muted-foreground">ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>

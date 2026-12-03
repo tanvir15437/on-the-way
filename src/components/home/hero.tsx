@@ -43,7 +43,7 @@ function SearchBar({ t, services, locale }: { t: T["search"]; services: Services
       </fieldset>
       <div className="mt-1 grid gap-2 md:grid-cols-[1fr_1fr_1fr_auto]">
         {fields.map(({ name, label, value, icon: Icon }) => (
-          <label key={name} className="flex min-h-14 items-center gap-3 rounded-lg border px-3 focus-within:border-primary">
+          <label key={name} className="flex min-h-14 items-center gap-3 rounded-lg border px-3 focus-within:border-foreground/40">
             <Icon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-12 text-muted-foreground">{label}</span>

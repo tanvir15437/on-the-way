@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Light-only site. Without this, dark: follows the phone's OS setting and shadcn parts turn grey. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * OnTheWay design tokens.
  * Every colour, radius, size and motion value comes from here. No one-off values in components.
@@ -116,12 +119,13 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
 
-  /* Warm off-white page, white cards (direction from the references). */
-  --background: #faf8f5;
+  /* Very mild blue page, white cards (user decision). surface = the slightly deeper blue for alternate sections. */
+  --background: #f5f8fc;
   --foreground: #14181f;
-  --surface: #f2efe9;
+  --surface: #ebf0f7;
 
   --card: #ffffff;
   --card-foreground: #14181f;
@@ -136,22 +140,23 @@
   --deep: #0e2b29;
   --deep-foreground: #f3f1ec;
   --deep-muted: #a9bab6;
-  --deep-border: #23423f;
+  --deep-border: rgb(255 255 255 / 0.1); /* same rule as --border, on dark */
   --deep-accent: #7dd3c0;
 
   /* Warm highlight (coral). Always with dark text: 9:1. Never for status. */
   --highlight: #f6a57e;
   --highlight-foreground: #14181f;
 
-  --secondary: #f2efe9;
+  --secondary: #ebf0f7;
   --secondary-foreground: #14181f;
-  --muted: #f2efe9;
+  --muted: #ebf0f7;
   --muted-foreground: #5b6573;
   --accent: #e3f4f2;
   --accent-foreground: #0f766e;
 
-  --border: #e6e1d8;
-  --input: #dcd6cc;
+  /* Strokes: neutral black at low opacity, never coloured (design decision). Cards 10%, form fields 18% so they stay findable. */
+  --border: rgb(0 0 0 / 0.1);
+  --input: rgb(0 0 0 / 0.18);
   --ring: #0f766e;
 
   /* meaning colours — only for status and errors, always with icon or text */

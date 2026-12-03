@@ -63,7 +63,7 @@ function StepMock({ step, m }: { step: number; m: T["mock"] }) {
       </div>
       <p className="max-w-[85%] rounded-lg rounded-bl-sm border bg-card px-3 py-2 text-12">{m.chat1}</p>
       <p className="ml-auto max-w-[85%] rounded-lg rounded-br-sm bg-primary px-3 py-2 text-12 text-primary-foreground">{m.chat2}</p>
-      <div className="flex items-center justify-center gap-1.5 rounded-md border border-success/30 bg-success-soft px-3 py-2 text-14 font-medium text-success">
+      <div className="flex items-center justify-center gap-1.5 rounded-md bg-success-soft px-3 py-2 text-14 font-medium text-success">
         <Check className="size-4" /> {m.done}
       </div>
     </div>

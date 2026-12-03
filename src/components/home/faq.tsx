@@ -36,7 +36,7 @@ export function Faq({ t, locale }: { t: Dictionary["home"]["faq"]; locale: Local
             <AccordionItem
               key={item.q}
               value={`q${i}`}
-              className="rounded-xl border bg-card px-5 last:border-b data-[state=open]:border-primary/30"
+              className="rounded-xl border bg-card px-5 last:border-b"
             >
               <AccordionTrigger className="min-h-tap py-5 text-18 font-semibold hover:no-underline">{item.q}</AccordionTrigger>
               <AccordionContent className="pb-5 text-16 text-muted-foreground">{item.a}</AccordionContent>

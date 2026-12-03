@@ -8,7 +8,7 @@ const variants = {
   highlight: "bg-highlight text-highlight-foreground hover:bg-highlight/90",
   light: "bg-card text-foreground hover:bg-surface",
   outline: "border bg-card text-foreground hover:bg-surface",
-  "outline-dark": "border border-deep-foreground/25 text-deep-foreground hover:bg-deep-foreground/10",
+  "outline-dark": "border border-deep-border text-deep-foreground hover:bg-deep-foreground/10",
 } as const
 
 /** Link styled as a button: 48px tall, 8px radius, optional arrow. */

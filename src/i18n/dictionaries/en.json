@@ -456,5 +456,449 @@
     "serviceFee": "Service fee (3%)",
     "youPay": "You pay",
     "heldNote": "Your money stays safe with OnTheWay until you check the work and enter the code."
+  },
+  "auth": {
+    "meta": {
+      "login": "Log in",
+      "register": "Create account"
+    },
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Log in with your phone number. We'll send you a 6-digit code.",
+    "phone": "Phone number",
+    "phoneHint": "Bangladeshi mobile number, 11 digits",
+    "phonePlaceholder": "01XXXXXXXXX",
+    "sendCode": "Send code",
+    "codeTitle": "Enter the code",
+    "codeSent": "We sent a 6-digit code to {phone}.",
+    "code": "6-digit code",
+    "verify": "Log in",
+    "resend": "Resend code",
+    "changeNumber": "Change number",
+    "noAccount": "New to OnTheWay?",
+    "createAccount": "Create free account",
+    "registerTitle": "Create your free account",
+    "registerSubtitle": "Takes about two minutes. You'll verify your NID and face right after.",
+    "stepOf": "Step {n} of {total}",
+    "steps": [
+      "Your details",
+      "Verify phone",
+      "Your interests"
+    ],
+    "firstName": "First name",
+    "firstNameHint": "Only your first name is shown to other members.",
+    "verifyPhone": "Verify phone",
+    "interestsTitle": "What will you use OnTheWay for?",
+    "interestsHint": "Pick any. You can change this later.",
+    "agree": "I agree to the {terms} and {privacy}.",
+    "terms": "Terms",
+    "privacy": "Privacy Policy",
+    "continue": "Continue",
+    "back": "Back",
+    "finish": "Create account",
+    "doneTitle": "Your account is almost ready",
+    "doneDesc": "Next, verify your NID and face. A person on our team checks it, usually within a day.",
+    "doneSteps": [
+      "Upload your NID, front and back",
+      "Take 3 live face photos",
+      "Wait for approval"
+    ],
+    "startVerification": "Start verification",
+    "haveAccount": "Already have an account?",
+    "login": "Log in",
+    "demo": "Demo only. Accounts are not connected yet.",
+    "errors": {
+      "phone": "Enter an 11-digit number that starts with 01.",
+      "code": "Enter all 6 digits.",
+      "name": "Enter your first name.",
+      "agree": "Please agree to continue."
+    },
+    "side": {
+      "quote": "My certificate came from Barishal the same day, with a traveller who was already on the launch.",
+      "name": "Nusrat",
+      "role": "Student, Dhaka",
+      "points": [
+        "Every member is NID and face verified",
+        "Chat without sharing your number",
+        "Ratings after every trip and task"
+      ]
+    }
+  },
+  "servicePages": {
+    "common": {
+      "how": "How it works",
+      "features": "Why it feels safe",
+      "samples": "Recent posts",
+      "samplesNote": "Sample posts. Log in to see real posts and message people.",
+      "faq": "Questions",
+      "others": "Other services",
+      "locked": "Log in to message",
+      "cta": "Create free account",
+      "login": "Log in",
+      "allowed": "Good for",
+      "notAllowed": "Not allowed"
+    },
+    "send": {
+      "eyebrow": "Send with a traveller",
+      "title": "Send documents with someone already going there",
+      "subtitle": "Travellers post their trips. Ask one to carry your certificate, papers or a small parcel. You hand it over with a code, and the receiver confirms with another code.",
+      "highlights": [
+        "Documents and small parcels",
+        "Code at pickup and delivery",
+        "Up to 5,000 tk compensation per parcel"
+      ],
+      "steps": [
+        {
+          "title": "Find a trip",
+          "desc": "Search by route and date, or post what you need sent."
+        },
+        {
+          "title": "Request a slot",
+          "desc": "Tell the traveller what it is and how big. Chat inside OnTheWay."
+        },
+        {
+          "title": "Hand it over",
+          "desc": "Show the item, take photos, and give your pickup code."
+        },
+        {
+          "title": "Receiver confirms",
+          "desc": "The receiver gets an SMS code and gives it when the item is in hand."
+        }
+      ],
+      "features": [
+        {
+          "title": "Verified travellers",
+          "desc": "NID, face and vehicle papers checked by our team."
+        },
+        {
+          "title": "Photo at every handover",
+          "desc": "Time and place are saved with each photo."
+        },
+        {
+          "title": "Receiver needs no app",
+          "desc": "Just an SMS code, given only when the parcel arrives."
+        }
+      ],
+      "allowed": [
+        "Certificates and documents",
+        "Small parcels and gifts",
+        "Dry food and clothes",
+        "Books and small electronics"
+      ],
+      "notAllowed": [
+        "Weapons and drugs",
+        "Cash, gold and valuables",
+        "Medicine",
+        "Food that can spoil",
+        "Anything illegal"
+      ],
+      "posts": [
+        {
+          "name": "Rafi",
+          "title": "Going Barishal → Dhaka, can carry documents",
+          "meta": "Launch · Tomorrow 8:00 AM",
+          "price": 150,
+          "tag": "2 kg max"
+        },
+        {
+          "name": "Sabbir",
+          "title": "Khulna → Dhaka by bus, space for a small bag",
+          "meta": "Thursday · 10:00 PM",
+          "price": 200,
+          "tag": "5 kg max"
+        },
+        {
+          "name": "Mitu",
+          "title": "Dhaka → Faridpur, papers only",
+          "meta": "Friday · 9:00 AM",
+          "price": 120,
+          "tag": "Documents"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What if the parcel is lost?",
+          "a": "Compensation is limited to 5,000 tk per parcel. Photos and codes are the proof, and support decides fairly."
+        },
+        {
+          "q": "Does the receiver need an account?",
+          "a": "No. They get an SMS code and give it when the parcel is in their hands."
+        },
+        {
+          "q": "Can I send cash?",
+          "a": "No. Cash, gold and valuables are never carried."
+        }
+      ]
+    },
+    "ride": {
+      "eyebrow": "Share a ride",
+      "title": "Empty seat on your trip? Share it and split the cost",
+      "subtitle": "Bikers and car owners post their route, time and free seats. People going the same way request a seat, chat, and meet at an agreed place.",
+      "highlights": [
+        "Bike or car, 1 to 3 seats",
+        "Price fixed before you go",
+        "See who you ride with"
+      ],
+      "steps": [
+        {
+          "title": "Post or search a ride",
+          "desc": "Route, date, time, seats and price per seat."
+        },
+        {
+          "title": "Request a seat",
+          "desc": "See the rider's profile, rating and vehicle first."
+        },
+        {
+          "title": "Agree on pickup",
+          "desc": "Chat inside OnTheWay. Your number stays hidden."
+        },
+        {
+          "title": "Ride and rate",
+          "desc": "Confirm the trip is done, then rate each other."
+        }
+      ],
+      "features": [
+        {
+          "title": "Verified riders",
+          "desc": "NID, face, licence and vehicle papers checked."
+        },
+        {
+          "title": "Helmet rule for bikes",
+          "desc": "Bike riders must carry a second helmet."
+        },
+        {
+          "title": "Share your trip",
+          "desc": "Send trip details to family before you leave."
+        }
+      ],
+      "allowed": [
+        "Intercity and local trips",
+        "Bike: 1 seat, helmet included",
+        "Car: up to 3 seats",
+        "Splitting fuel and toll cost"
+      ],
+      "notAllowed": [
+        "Running it as a taxi business",
+        "More people than seats",
+        "Riding without a licence",
+        "Paying outside the app"
+      ],
+      "posts": [
+        {
+          "name": "Tanvir",
+          "title": "Bike seat free: Barishal → Patuakhali",
+          "meta": "Friday · 7:00 AM",
+          "price": 250,
+          "tag": "1 seat"
+        },
+        {
+          "name": "Sumaiya",
+          "title": "Car to Dhaka, 2 seats free",
+          "meta": "Sunday · 6:30 AM",
+          "price": 600,
+          "tag": "2 seats"
+        },
+        {
+          "name": "Rakib",
+          "title": "Dhaka → Mawa by bike, back the same day",
+          "meta": "Saturday · 8:00 AM",
+          "price": 300,
+          "tag": "1 seat"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a taxi service?",
+          "a": "No. Riders share seats on trips they are already making and split the cost."
+        },
+        {
+          "q": "Can women ride with women only?",
+          "a": "You choose who you ride with. You see the rider's profile before you request a seat."
+        },
+        {
+          "q": "What if the rider cancels?",
+          "a": "You get your money back in full, and the cancellation shows on their profile."
+        }
+      ]
+    },
+    "tasks": {
+      "eyebrow": "Local tasks",
+      "title": "Post a small job. People nearby who do that work will message you",
+      "subtitle": "Fan repair, light fitting, bazar, cleaning and more. Members choose the kinds of work and the areas they prefer, so your task reaches the right people.",
+      "highlights": [
+        "Seen by people who chose that work",
+        "Chat before you decide",
+        "Price agreed up front"
+      ],
+      "steps": [
+        {
+          "title": "Post your task",
+          "desc": "What, where, when, and your price."
+        },
+        {
+          "title": "Get messages",
+          "desc": "Members in that area who do this work message you."
+        },
+        {
+          "title": "Choose who does it",
+          "desc": "Compare profiles, ratings and past work."
+        },
+        {
+          "title": "Confirm when done",
+          "desc": "Check the work, confirm with a code, then rate."
+        }
+      ],
+      "features": [
+        {
+          "title": "Matched by preference",
+          "desc": "Only members who chose that work and area see it."
+        },
+        {
+          "title": "Certified for skilled work",
+          "desc": "Electrical and similar work needs a certificate."
+        },
+        {
+          "title": "Before and after photos",
+          "desc": "Proof of the work, stamped with time and place."
+        }
+      ],
+      "allowed": [
+        "Fan and light repair",
+        "Bazar and errands",
+        "Room and washroom cleaning",
+        "Small fixes at home"
+      ],
+      "notAllowed": [
+        "Anything illegal",
+        "Work that needs a licence you don't hold",
+        "Paying in cash outside the app"
+      ],
+      "posts": [
+        {
+          "name": "Nusrat",
+          "title": "Need a fan repaired at my parents' home",
+          "meta": "Nathullabad, Barishal",
+          "price": 400,
+          "tag": "Electrician"
+        },
+        {
+          "name": "Jahid",
+          "title": "Weekly bazar for my elderly father",
+          "meta": "Sadar Road, Barishal",
+          "price": 250,
+          "tag": "Bazar"
+        },
+        {
+          "name": "Rumana",
+          "title": "Clean a 2-room flat before new tenants",
+          "meta": "Band Road, Barishal",
+          "price": 800,
+          "tag": "Cleaning"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Who sees my task?",
+          "a": "Members near you who chose that kind of work. Others can't message you about it."
+        },
+        {
+          "q": "How do I pick someone?",
+          "a": "Look at their profile, rating, certificates and work photos, then choose."
+        },
+        {
+          "q": "What if the work is bad?",
+          "a": "Don't confirm. Open a report and support looks at both sides."
+        }
+      ]
+    },
+    "flat": {
+      "eyebrow": "Flat visit",
+      "title": "Moving to a new city? A local checks the flat for you",
+      "subtitle": "You're in Barishal, the flat is in Dhaka. A verified local visits at the time you choose, follows a checklist, and shows you everything on video before you pay any advance.",
+      "highlights": [
+        "Checklist, photos and video call",
+        "Before you pay any advance",
+        "Locals who know the area"
+      ],
+      "steps": [
+        {
+          "title": "Share the flat",
+          "desc": "Address or listing link, the time, and what worries you."
+        },
+        {
+          "title": "A local accepts",
+          "desc": "Members near the flat who do visits message you."
+        },
+        {
+          "title": "Live visit",
+          "desc": "Video call during the visit, plus photos for every checklist item."
+        },
+        {
+          "title": "Get the report",
+          "desc": "Water, light, gas, noise, the area. Then you decide."
+        }
+      ],
+      "features": [
+        {
+          "title": "Standard checklist",
+          "desc": "The same 20 checks for every visit, so nothing is missed."
+        },
+        {
+          "title": "Time-stamped photos",
+          "desc": "Proof that the visit really happened, and when."
+        },
+        {
+          "title": "No deals on your behalf",
+          "desc": "They check and report. You decide and pay the owner yourself."
+        }
+      ],
+      "allowed": [
+        "Rented flats and rooms",
+        "Hostels and messes",
+        "Checking the area and commute",
+        "Talking to the caretaker"
+      ],
+      "notAllowed": [
+        "Paying advance for you",
+        "Signing anything for you",
+        "Entering without the owner's permission"
+      ],
+      "posts": [
+        {
+          "name": "Arif",
+          "title": "Check a 2-bed flat in Mirpur 10 before I pay advance",
+          "meta": "Dhaka · Saturday 4:00 PM",
+          "price": 500,
+          "tag": "Photos + video"
+        },
+        {
+          "name": "Shila",
+          "title": "Girls' hostel near Dhaka University, see the rooms",
+          "meta": "Dhaka · Sunday 11:00 AM",
+          "price": 400,
+          "tag": "Video call"
+        },
+        {
+          "name": "Imran",
+          "title": "Family flat in Sonadanga, check water and gas",
+          "meta": "Khulna · Monday 5:00 PM",
+          "price": 450,
+          "tag": "Checklist"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Will they pay the advance for me?",
+          "a": "No. They only check and report. You deal with the owner yourself."
+        },
+        {
+          "q": "Can I watch live?",
+          "a": "Yes. Ask for a video call during the visit."
+        },
+        {
+          "q": "What if the owner doesn't let them in?",
+          "a": "The visitor reports it with a photo. You can cancel or pick a new time."
+        }
+      ]
+    }
   }
 }
