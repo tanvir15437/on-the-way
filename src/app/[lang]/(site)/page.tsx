@@ -2,7 +2,7 @@ import { Board } from "@/components/home/board"
 import { Earn } from "@/components/home/earn"
 import { Faq } from "@/components/home/faq"
 import { FinalCta } from "@/components/home/final-cta"
-import { Hero } from "@/components/home/hero"
+import { HeroCinematic } from "@/components/home/hero-cinematic"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { Popular } from "@/components/home/popular"
 import { Services } from "@/components/home/services"
@@ -25,7 +25,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero t={h.hero} services={t.nav.serviceItems} locale={locale} />
+      <HeroCinematic t={h.hero} services={t.nav.serviceItems} locale={locale} />
       <Popular t={h.routes} />
       <Services t={h.services} locale={locale} />
       <Board t={h.board} services={t.nav.serviceItems} locale={locale} />

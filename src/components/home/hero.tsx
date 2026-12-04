@@ -15,7 +15,7 @@ type Services = Dictionary["nav"]["serviceItems"]
 const proofPeople: DummyPerson[] = ["woman1", "man1", "man3", "woman2", "man2"]
 
 /** Search bar under the hero. A real GET form; results need an account, so it goes to log in. */
-function SearchBar({ t, services, locale }: { t: T["search"]; services: Services; locale: Locale }) {
+export function SearchBar({ t, services, locale }: { t: T["search"]; services: Services; locale: Locale }) {
   const fields = [
     { name: "from", label: t.from, value: t.fromValue, icon: MapPin },
     { name: "to", label: t.to, value: t.toValue, icon: MapPin },

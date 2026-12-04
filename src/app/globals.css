@@ -285,3 +285,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Header over the home video: light text on the bar, normal colours back inside the dropdown panel. */
+.header-on-dark {
+  --foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.12);
+  --muted-foreground: rgb(255 255 255 / 0.75);
+  color: #ffffff;
+}
+.header-on-dark [data-slot="navigation-menu-viewport"] {
+  --foreground: #14181f; /* = :root --foreground */
+  --muted: #ebf0f7; /* = :root --muted */
+  --muted-foreground: #5b6573; /* = :root --muted-foreground */
+  color: var(--popover-foreground);
+}

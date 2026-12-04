@@ -114,7 +114,9 @@
         "messageFrom": "Tanvir",
         "message": "The seat is yours. See you at 7!",
         "seats": "1 seat left"
-      }
+      },
+      "pause": "Pause background",
+      "play": "Play background"
     },
     "routes": {
       "title": "Popular routes and tasks",

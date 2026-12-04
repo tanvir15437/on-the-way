@@ -5,6 +5,7 @@ import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { DesktopNav } from "./desktop-nav"
+import { HeaderShell } from "./header-shell"
 import { Logo } from "./logo"
 import { MobileMenu } from "./mobile-menu"
 import type { NavData } from "./nav-types"
@@ -66,7 +67,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
   const nav = buildNav(locale, t)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
+    <HeaderShell>
       <a
         href="#main"
         className="sr-only rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
@@ -102,6 +103,6 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
           />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   )
 }
