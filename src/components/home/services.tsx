@@ -23,7 +23,7 @@ export function Services({ t, locale }: { t: T; locale: Locale }) {
   const [open, setOpen] = useState<ServiceKey>(serviceKeys[0])
 
   return (
-    <section id="services" aria-labelledby="services-title" className="py-16 lg:py-24">
+    <section id="services" aria-labelledby="services-title" className="pt-12 pb-16 lg:pt-16 lg:pb-24">
       <PageContainer>
         <HomeHeading id="services-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 

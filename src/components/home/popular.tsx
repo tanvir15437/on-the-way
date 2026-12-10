@@ -1,61 +1,75 @@
-import { CalendarDays, MapPin, Search } from "lucide-react"
-import { PageContainer } from "@/components/site/kit"
+import { CalendarDays, Lock, MapPin, Navigation, Search } from "lucide-react"
+import { PageContainer, PillButton } from "@/components/site/kit"
 import { navIcons, serviceKeys } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { cn } from "@/lib/utils"
 
 type Search = Dictionary["home"]["hero"]["search"]
 type Services = Dictionary["nav"]["serviceItems"]
 
-/** Search card. A real GET form; results need an account, so it goes to log in. */
+/**
+ * Search card. A real GET form; results need an account, so it goes to log in.
+ * Service tabs on top, then one rounded bar of fields that ends in the same pill button as the rest of the site.
+ */
 function SearchBar({ t, services, locale }: { t: Search; services: Services; locale: Locale }) {
   const fields = [
     { name: "from", label: t.from, value: t.fromValue, icon: MapPin },
-    { name: "to", label: t.to, value: t.toValue, icon: MapPin },
+    { name: "to", label: t.to, value: t.toValue, icon: Navigation },
     { name: "when", label: t.when, value: t.whenValue, icon: CalendarDays },
   ]
   return (
     <form action={href(locale, "login")} className="rounded-tile border border-line bg-white p-3 shadow-xl shadow-black/[0.04] sm:p-4">
-      <fieldset>
-        <legend className="sr-only">{t.label}</legend>
-        <div className="flex gap-1 overflow-x-auto rounded-full bg-mint p-1 [scrollbar-width:none] md:inline-flex">
-          {serviceKeys.map((key, i) => {
-            const Icon = navIcons[key]
-            return (
-              <label
-                key={key}
-                className="relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-14 font-medium text-body transition-colors hover:text-ink has-checked:bg-ink has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ink"
-              >
-                <input type="radio" name="service" value={key} defaultChecked={i === 0} className="sr-only" />
-                <Icon aria-hidden className="size-4" />
-                {services[key].title}
-              </label>
-            )
-          })}
-        </div>
-      </fieldset>
-      <div className="mt-3 grid gap-2 md:grid-cols-[1fr_1fr_1fr_auto]">
-        {fields.map(({ name, label, value, icon: Icon }) => (
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <fieldset className="min-w-0">
+          <legend className="sr-only">{t.label}</legend>
+          <div className="grid grid-cols-2 gap-1 rounded-card bg-mint p-1 md:inline-flex md:rounded-full">
+            {serviceKeys.map((key, i) => {
+              const Icon = navIcons[key]
+              return (
+                <label
+                  key={key}
+                  className="relative inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-center text-14 leading-tight md:px-4 font-medium text-body transition-colors hover:text-ink has-checked:bg-ink has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ink"
+                >
+                  <input type="radio" name="service" value={key} defaultChecked={i === 0} className="sr-only" />
+                  <Icon aria-hidden className="size-4" />
+                  {services[key].title}
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+        <p className="flex items-center gap-1.5 px-1 text-14 text-body">
+          <Lock aria-hidden className="size-3.5 shrink-0" /> {t.note}
+        </p>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-1 rounded-card border border-line p-1.5 md:flex-row md:items-center md:gap-0 md:rounded-full">
+        {fields.map(({ name, label, value, icon: Icon }, i) => (
           <label
             key={name}
-            className="flex min-h-15 items-center gap-3 rounded-card border border-line px-4 transition-colors focus-within:border-ink"
+            className={cn(
+              "group/field relative flex min-w-0 flex-1 cursor-text items-center gap-3 rounded-full px-3 py-2 transition-colors hover:bg-mint focus-within:bg-mint",
+              i > 0 &&
+                "md:before:absolute md:before:top-1/2 md:before:left-0 md:before:h-8 md:before:w-px md:before:-translate-y-1/2 md:before:bg-line md:hover:before:opacity-0 md:focus-within:before:opacity-0",
+            )}
           >
-            <Icon aria-hidden className="size-5 shrink-0 text-body" />
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mint text-ink transition-colors group-hover/field:bg-white group-focus-within/field:bg-white">
+              <Icon aria-hidden className="size-4.5" />
+            </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-12 text-body">{label}</span>
-              <input name={name} defaultValue={value} className="w-full bg-transparent font-medium text-ink outline-none" />
+              <span className="text-12 font-medium text-body">{label}</span>
+              <input name={name} defaultValue={value} className="w-full bg-transparent text-16 font-semibold text-ink outline-none" />
             </span>
           </label>
         ))}
-        <button
-          type="submit"
-          className="inline-flex min-h-15 items-center justify-center gap-2 rounded-card bg-ink px-7 font-medium text-white transition-colors hover:bg-ink/90"
-        >
-          <Search aria-hidden className="size-4 text-vivid" /> {t.submit}
-        </button>
+        <PillButton type="submit" className="mt-1 justify-between md:mt-0 md:ml-2">
+          <span className="inline-flex items-center gap-2">
+            <Search aria-hidden className="size-4 text-vivid" /> {t.submit}
+          </span>
+        </PillButton>
       </div>
-      <p className="px-1 pt-3 text-14 text-body">{t.note}</p>
     </form>
   )
 }
@@ -91,7 +105,7 @@ export function Popular({
   )
 
   return (
-    <section aria-labelledby="popular-title" className="pt-12 pb-16 lg:pt-16 lg:pb-24">
+    <section aria-labelledby="popular-title" className="pt-12 pb-8 lg:pt-16 lg:pb-12">
       <PageContainer>
         <SearchBar t={search} services={services} locale={locale} />
 
