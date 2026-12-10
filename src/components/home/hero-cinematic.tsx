@@ -30,7 +30,7 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
   const c = t.card
   return (
     <section id="hero" aria-labelledby="hero-title" className="px-2 pt-2 sm:px-4 lg:px-6">
-      <div className="rounded-panel bg-paper py-10 sm:py-12 lg:py-14">
+      <div className="rounded-panel bg-paper py-10 sm:py-12 lg:pt-28 lg:pb-14">
         <PageContainer className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
           {/* left */}
           <div className="flex flex-col justify-center">

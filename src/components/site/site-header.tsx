@@ -90,9 +90,6 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             shortLabel={t.common.switchLanguageShort}
             className="rounded-full px-3 md:px-3.5"
           />
-          <Button asChild variant="ghost" className="hidden rounded-full xl:inline-flex">
-            <Link href={nav.becomeWorker.href}>{t.nav.earn}</Link>
-          </Button>
           <Button asChild variant="ghost" className="rounded-full px-3 md:hidden lg:inline-flex lg:px-3.5">
             <Link href={nav.login.href}>{nav.login.label}</Link>
           </Button>
