@@ -1025,5 +1025,65 @@
       "title": "How each service works",
       "subtitle": "The same account and the same rules, with a few steps that fit each kind of help."
     }
+  },
+  "safetyPage": {
+    "title": "Safety is built in, not added on",
+    "subtitle": "Every member is verified, every chat stays inside OnTheWay, and our team is one report away. Here is how we keep trips and tasks safe, and what you can do too.",
+    "tips": {
+      "eyebrow": "Stay safe",
+      "title": "Simple habits that keep you safe",
+      "subtitle": "Most problems are avoided before they start. A few minutes of care goes a long way.",
+      "items": [
+        {
+          "title": "Check the profile first",
+          "desc": "Look at the verified badge, ratings and past trips or tasks before you agree."
+        },
+        {
+          "title": "Keep the chat inside",
+          "desc": "Agree on the details in OnTheWay. Your number stays hidden until you choose to share it."
+        },
+        {
+          "title": "Meet in a public place",
+          "desc": "For handovers and pickups, choose a ghat, bus stand or busy shop front."
+        },
+        {
+          "title": "Use the codes",
+          "desc": "Give your pickup code only at handover. The receiver gives theirs only when the item is in hand."
+        },
+        {
+          "title": "Take photos",
+          "desc": "Photograph the item or the work at every handover. Time and place are saved with each photo."
+        },
+        {
+          "title": "Trust your instinct",
+          "desc": "If something feels wrong, you can cancel. Then tell us, even if nothing happened."
+        }
+      ]
+    },
+    "banned": {
+      "eyebrow": "Banned items",
+      "title": "What can and can't be carried",
+      "subtitle": "These rules apply to every trip. A traveller can always refuse something they are not sure about."
+    },
+    "report": {
+      "eyebrow": "If something goes wrong",
+      "title": "Report it, and our team steps in",
+      "subtitle": "Every trip, task and chat has a report button. Reports go to a person on our team, not a bot.",
+      "steps": [
+        {
+          "title": "Report from the trip or chat",
+          "desc": "Say what happened and add photos. The chat and handover photos are kept as proof."
+        },
+        {
+          "title": "We review it",
+          "desc": "Our support team looks at the chat, photos and codes, and talks to both sides."
+        },
+        {
+          "title": "We act",
+          "desc": "Warnings, suspension or a permanent ban. For lost parcels, compensation up to 5,000 tk."
+        }
+      ],
+      "emergency": "In danger right now? Call 999 first. Then report it here."
+    }
   }
 }

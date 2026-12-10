@@ -188,7 +188,7 @@ function ReportVisual({ m }: { m: M }) {
  * Trust & safety as a SaaS-style bento grid: each feature shows a small product screen
  * on a faint dot grid. Identity gets the big tile; the banned list closes the grid in dark.
  */
-export function Trust({ t, locale }: { t: T; locale: Locale }) {
+export function Trust({ t, locale, showCta = true }: { t: T; locale: Locale; showCta?: boolean }) {
   const [identity, chat, ratings, report] = t.items
   return (
     <section id="trust" aria-labelledby="trust-title" className="py-12 lg:py-16">
@@ -222,9 +222,11 @@ export function Trust({ t, locale }: { t: T; locale: Locale }) {
                 ))}
               </ul>
             </div>
-            <PillLink href={href(locale, "safety")} tone="light" className="self-start">
-              {t.cta}
-            </PillLink>
+            {showCta && (
+              <PillLink href={href(locale, "safety")} tone="light" className="self-start">
+                {t.cta}
+              </PillLink>
+            )}
           </li>
         </ul>
       </PageContainer>
