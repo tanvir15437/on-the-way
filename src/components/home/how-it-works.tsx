@@ -215,14 +215,15 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
         </PillLink>
       </PageContainer>
 
-      {/* desktop: the stage (one fixed size) sticks under the header; track = 3 stages tall.
+      {/* desktop: the stage sticks under the header while the page scrolls through the track's
+          spacer (half a screen per step; sticky ignores padding, so it is a real element). Parts are 48px apart; the person shrinks to fit the screen.
           Stepper on top; below it the active step's text, the person and the app screen; the link last. */}
-      <div ref={track} className="mt-10 hidden [--stage:min(calc(100svh-5rem),56rem)] [--track:calc(var(--stage)*3)] lg:block lg:h-(--track)">
-        <div className="sticky top-20 h-(--stage) py-6">
-          <PageContainer className="flex h-full flex-col">
+      <div ref={track} className="mt-10 hidden lg:block">
+        <div className="sticky top-20 py-6">
+          <PageContainer className="flex flex-col">
             <Stepper t={t} active={active} locale={locale} goTo={goTo} />
 
-            <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-10 xl:gap-16">
+            <div className="mt-12 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-10 xl:gap-16">
               {/* left: what this step is */}
               <div className="grid">
                 {t.steps.map((s, i) => (
@@ -244,7 +245,7 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
               </div>
 
               {/* centre: the person */}
-              <div className="w-(--orbit) [--orbit:min(calc(var(--stage)-16rem),30rem)]">
+              <div className="w-(--orbit) [--orbit:min(calc(100svh-23rem),30rem)]">
                 <Orbit active={active} />
               </div>
 
@@ -266,11 +267,12 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
               </div>
             </div>
 
-            <PillLink href={href(locale, "howItWorks")} className="mt-6 self-center">
+            <PillLink href={href(locale, "howItWorks")} className="mt-12 self-center">
               {t.cta}
             </PillLink>
           </PageContainer>
         </div>
+        <div aria-hidden className="h-[150svh]" />
       </div>
     </section>
   )
