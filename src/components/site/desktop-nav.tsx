@@ -17,16 +17,18 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
   const active = pathname === link.href
   return (
     <NavigationMenuItem className={className}>
-      <NavigationMenuLink asChild active={active}>
-        <Link
-          href={link.href}
-          aria-current={active ? "page" : undefined}
-          className={cn(
-            navigationMenuTriggerStyle(),
-            "rounded-full px-3.5 text-16",
-            active && "underline decoration-2 underline-offset-8 decoration-primary",
-          )}
-        >
+      {/* classes go on NavigationMenuLink (not the child) so cn() replaces its rounded-lg / focus fill.
+          Same shape and states as the ghost buttons next to it: round, grey on hover, ring on keyboard focus. */}
+      <NavigationMenuLink
+        asChild
+        active={active}
+        className={cn(
+          navigationMenuTriggerStyle(),
+          "h-tap rounded-full px-3.5 text-16 font-medium focus:bg-transparent hover:bg-muted focus-visible:bg-muted data-active:bg-transparent data-active:hover:bg-muted data-active:focus:bg-transparent",
+          active && "underline decoration-2 underline-offset-8 decoration-primary",
+        )}
+      >
+        <Link href={link.href} aria-current={active ? "page" : undefined}>
           {link.label}
         </Link>
       </NavigationMenuLink>
