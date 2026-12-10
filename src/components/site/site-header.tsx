@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { PillLink } from "@/components/site/kit"
 import { Button } from "@/components/ui/button"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { href } from "@/config/routes"
@@ -59,9 +60,10 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
 }
 
 /**
- * Mobile (<768): logo · EN · Log in · ☰
- * Tablet (768–1023): logo · Services · Find · English · CTA · ☰
- * Desktop (≥1024): logo · Services · Find · How it works · Safety · English · Earn · Log in · CTA
+ * Mobile (<768): logo · [EN · Log in · ☰]
+ * Tablet (768–1023): logo · [Services · Find · English · CTA · ☰]
+ * Desktop (≥1024): logo · [Services · Find · How it works · Safety · English · Log in · CTA]
+ * Wide (≥1280): + Earn with us. The bracketed part sits in a white pill (reference: Aquora).
  */
 export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
   const nav = buildNav(locale, t)
@@ -74,29 +76,29 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
       >
         {t.common.skipToContent}
       </a>
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 sm:px-6 lg:h-18 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-page items-center gap-2 px-4 sm:px-6 lg:h-20 lg:px-12">
         <Link href={href(locale, "home")} className="mr-1 shrink-0 rounded-lg md:mr-2" aria-label={t.common.brand}>
           <Logo />
         </Link>
 
-        <DesktopNav nav={nav} />
-
-        <div className="ml-auto flex items-center gap-0.5 md:gap-1">
+        {/* white pill with the nav and the main action (reference: Aquora) */}
+        <div className="ml-auto flex items-center gap-0.5 rounded-full border border-line bg-white p-1 text-ink shadow-sm shadow-black/5 md:gap-1 md:pl-2">
+          <DesktopNav nav={nav} />
           <LanguageSwitch
             current={locale}
             label={t.common.switchLanguage}
             shortLabel={t.common.switchLanguageShort}
-            className="px-2.5 md:px-4"
+            className="rounded-full px-3 md:px-3.5"
           />
-          <Button asChild variant="ghost" className="hidden lg:inline-flex">
+          <Button asChild variant="ghost" className="hidden rounded-full xl:inline-flex">
             <Link href={nav.becomeWorker.href}>{t.nav.earn}</Link>
           </Button>
-          <Button asChild variant="ghost" className="px-2.5 md:hidden lg:inline-flex lg:px-4">
+          <Button asChild variant="ghost" className="rounded-full px-3 md:hidden lg:inline-flex lg:px-3.5">
             <Link href={nav.login.href}>{nav.login.label}</Link>
           </Button>
-          <Button asChild className="ml-1 hidden md:inline-flex">
-            <Link href={nav.cta.href}>{nav.cta.label}</Link>
-          </Button>
+          <PillLink href={nav.cta.href} className="ml-1 hidden md:inline-flex">
+            {nav.cta.label}
+          </PillLink>
           <MobileMenu
             nav={nav}
             languageSwitch={<LanguageSwitch current={locale} label={t.common.switchLanguage} />}

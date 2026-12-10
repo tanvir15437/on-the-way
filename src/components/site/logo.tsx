@@ -7,17 +7,17 @@ import { cn } from "@/lib/utils"
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={cn("size-8", className)}>
-      <rect width="32" height="32" rx="9" className="fill-primary" />
+      <rect width="32" height="32" rx="9" className="fill-vivid" />
       <path
         d="M9 22c2-9 12-3 14-12"
         fill="none"
-        className="stroke-primary-foreground"
+        className="stroke-ink"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeDasharray="0.1 4.2"
       />
-      <circle cx="9" cy="22" r="3" className="fill-primary-foreground" />
-      <circle cx="23" cy="10" r="3" className="fill-primary-foreground" />
+      <circle cx="9" cy="22" r="3" className="fill-ink" />
+      <circle cx="23" cy="10" r="3" className="fill-ink" />
     </svg>
   )
 }

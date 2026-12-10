@@ -1,41 +1,48 @@
-import { Quote } from "lucide-react"
-import { AvatarPhoto, type DummyPerson } from "@/components/shared/avatar-photo"
-import { Container, Section, SectionHeading } from "@/components/site/container"
+import Image from "next/image"
+import { AvatarPhoto, dummyPhotos, type DummyPerson } from "@/components/shared/avatar-photo"
+import { HomeHeading, PageContainer } from "@/components/site/kit"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { cn } from "@/lib/utils"
 
 const people: DummyPerson[] = ["woman1", "man3", "man2"]
 
 /**
- * Testimonial cards (references: Neatenn, Rubeus).
+ * Testimonial masonry (reference: Aquora): three columns of a mint quote card and a tall
+ * portrait, the middle column flipped. Portraits show from tablet up.
  * Brief rule: no fake reviews. Each card says "Example" until real reviews exist.
  */
 export function Stories({ t, exampleLabel }: { t: Dictionary["home"]["stories"]; exampleLabel: string }) {
   return (
-    <Section aria-labelledby="stories-title">
-      <Container>
-        <SectionHeading id="stories-title" eyebrow={t.eyebrow} title={t.title} subtitle={t.note} />
-        <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-6">
-          {t.items.map((s, i) => (
-            <li key={s.name} className="flex flex-col rounded-xl border bg-card p-6">
-              <div className="flex items-center justify-between">
-                <Quote aria-hidden className="size-6 text-primary" />
-                <span className="rounded-sm border px-1.5 py-0.5 text-10 font-semibold tracking-wide text-muted-foreground uppercase">
-                  {exampleLabel}
-                </span>
-              </div>
-              <blockquote className="mt-5 flex-1 text-18 font-medium">“{s.quote}”</blockquote>
-              <div className="mt-6 flex items-center gap-3 border-t pt-5">
-                <AvatarPhoto who={people[i % people.length]} size={44} />
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{s.name}</p>
-                  <p className="text-14 text-muted-foreground">{s.role}</p>
+    <section aria-labelledby="stories-title" className="py-16 lg:py-24">
+      <PageContainer>
+        <HomeHeading id="stories-title" kicker={t.eyebrow} title={t.title} subtitle={t.note} />
+        <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16 lg:gap-6">
+          {t.items.map((s, i) => {
+            const who = people[i % people.length]
+            return (
+              <li key={s.name} className={cn("flex gap-5 lg:gap-6", i === 1 ? "flex-col-reverse" : "flex-col")}>
+                <figure className="flex flex-col rounded-card bg-mint p-6">
+                  <figcaption className="flex items-center gap-3">
+                    <AvatarPhoto who={who} size={48} />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-18 font-semibold text-ink">{s.name}</p>
+                      <p className="text-14 text-body">{s.role}</p>
+                    </div>
+                    <span className="self-start rounded-full border border-line bg-white px-2 py-0.5 text-10 font-semibold tracking-wide text-body uppercase">
+                      {exampleLabel}
+                    </span>
+                  </figcaption>
+                  <blockquote className="mt-5 flex-1 text-16 text-ink lg:text-18">“{s.quote}”</blockquote>
+                  <span className="mt-5 self-start rounded-full bg-white px-3 py-1 text-12 font-medium text-ink">{s.service}</span>
+                </figure>
+                <div aria-hidden className="relative hidden aspect-[4/5] overflow-hidden rounded-card md:block">
+                  <Image src={dummyPhotos[who]} alt="" fill sizes="(min-width: 768px) 30vw, 0px" className="object-cover" />
                 </div>
-                <span className="rounded-md bg-primary-soft px-2 py-1 text-12 font-medium text-primary">{s.service}</span>
-              </div>
-            </li>
-          ))}
+              </li>
+            )
+          })}
         </ul>
-      </Container>
-    </Section>
+      </PageContainer>
+    </section>
   )
 }

@@ -53,9 +53,20 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
 
+  /* Home look (reference: Aquora template): near-black ink, vivid green accent, mint surfaces. */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-ink-muted: var(--ink-muted);
+  --color-vivid: var(--vivid);
+  --color-mint: var(--mint);
+  --color-mint-strong: var(--mint-strong);
+  --color-line: var(--line);
+  --color-body: var(--body);
+
   /* ---------- type ----------
-   * Latin: Instrument Sans. Bangla: Noto Sans Bengali (Android's own Bangla font).
-   * Instrument Sans is listed FIRST: it has no Bengali glyphs, so Bangla text falls
+   * Latin: Figtree. Bangla: Noto Sans Bengali (Android's own Bangla font).
+   * Figtree is listed FIRST: it has no Bengali glyphs, so Bangla text falls
    * through to Noto. (Noto Sans Bengali also ships Latin glyphs, so putting it first
    * would render English in Noto.)
    */
@@ -108,6 +119,13 @@
   --radius-2xl: 12px;
   --radius-3xl: 12px;
   --radius-4xl: 12px;
+  /* Home look only (reference: Aquora): soft cards, big tiles, rounded dark panels. */
+  --radius-card: 16px;
+  --radius-tile: 24px;
+  --radius-panel: 32px;
+
+  /* Home content width: 1200px including side padding. */
+  --container-page: 75rem;
 
   /* sizes */
   --spacing-tap: 2.75rem; /* 44px minimum tap target: h-tap, min-h-tap, size-tap */
@@ -171,6 +189,17 @@
   --info-soft: #e8eefc;
   --neutral: #5b6573;
   --neutral-soft: #eef0f3;
+
+  /* Home look. vivid is for icons, dots and accents on ink, never for text on white (2.1:1). */
+  --ink: #0f110f;
+  --ink-soft: #1a1c1a;
+  --ink-line: #262a27;
+  --ink-muted: #c9d1cb; /* on ink: 12.2:1, on ink-soft: 11:1 */
+  --vivid: #02cd31; /* on ink: 8.8:1 */
+  --mint: #f0fcf3;
+  --mint-strong: #d0f2d9;
+  --line: #e5ebe7;
+  --body: #4a4c4a; /* paragraph text: 8.7:1 on white, 8.2:1 on mint */
 }
 
 @layer base {
@@ -192,6 +221,8 @@
   :lang(bn) {
     --ls-display: 0em;
     --ls-heading: 0em;
+    --lh-hero: 1.35;
+    --lh-section: 1.4;
   }
   h1 { @apply type-h1; }
   h2 { @apply type-h2; }
@@ -247,6 +278,28 @@
   @media (width >= 64rem) { @apply text-20; }
 }
 @utility type-body { @apply text-16; }
+
+/*
+ * Home roles (reference: Aquora). Tight Latin line height; Bangla gets more room (see :lang(bn)).
+ *            mobile   tablet   desktop
+ * hero         40       56       64
+ * section      32       40       40
+ */
+@utility type-hero {
+  font-size: var(--text-40);
+  line-height: var(--lh-hero, 1.1);
+  font-weight: 600;
+  letter-spacing: var(--ls-heading, -0.02em);
+  @media (width >= 48rem) { font-size: var(--text-56); }
+  @media (width >= 64rem) { font-size: var(--text-64); }
+}
+@utility type-section {
+  font-size: var(--text-32);
+  line-height: var(--lh-section, 1.2);
+  font-weight: 600;
+  letter-spacing: var(--ls-heading, -0.02em);
+  @media (width >= 48rem) { font-size: var(--text-40); }
+}
 @utility type-small { @apply text-14; }
 @utility type-caption { @apply text-12; }
 @utility type-micro { @apply text-10 font-medium; }
@@ -268,6 +321,20 @@
   }
 }
 
+/* Green line that fills as the How it works steps scroll past. Static (full) without scroll timelines. */
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@utility timeline-fill {
+  transform-origin: top;
+  @supports (animation-timeline: view()) {
+    animation: grow-y linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 60%;
+  }
+}
+
 /* Endless sideways strip (popular routes). Paused for reduced motion. */
 @keyframes marquee {
   to { transform: translateX(-50%); }
@@ -284,19 +351,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-
-/* Header over the home video: light text on the bar, normal colours back inside the dropdown panel. */
-.header-on-dark {
-  --foreground: #ffffff;
-  --muted: rgb(255 255 255 / 0.12);
-  --muted-foreground: rgb(255 255 255 / 0.75);
-  color: #ffffff;
-}
-.header-on-dark [data-slot="navigation-menu-viewport"] {
-  --foreground: #14181f; /* = :root --foreground */
-  --muted: #ebf0f7; /* = :root --muted */
-  --muted-foreground: #5b6573; /* = :root --muted-foreground */
-  color: var(--popover-foreground);
 }

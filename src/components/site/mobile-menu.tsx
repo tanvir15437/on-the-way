@@ -33,7 +33,7 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={nav.menu} className="lg:hidden">
+        <Button variant="ghost" size="icon" aria-label={nav.menu} className="rounded-full lg:hidden">
           <Menu aria-hidden className="size-6" />
         </Button>
       </SheetTrigger>
@@ -49,7 +49,7 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
 
         <div className="p-4">
           <SheetClose asChild>
-            <Button asChild size="lg" className="w-full">
+            <Button asChild size="lg" className="w-full rounded-full bg-ink text-white hover:bg-ink/90">
               <Link href={nav.cta.href}>{nav.cta.label}</Link>
             </Button>
           </SheetClose>

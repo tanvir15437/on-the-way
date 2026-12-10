@@ -20,9 +20,11 @@ const CLIP_MS = 7000
 /** Full-bleed video background for the hero, with a pause button (WCAG 2.2.2). */
 export function HeroStage({
   labels,
+  className,
   children,
 }: {
   labels: { pause: string; play: string }
+  className?: string
   children: React.ReactNode
 }) {
   const [active, setActive] = useState(0)
@@ -56,7 +58,7 @@ export function HeroStage({
   }, [active, paused])
 
   return (
-    <div className="relative isolate overflow-hidden bg-neutral-950 text-deep-foreground">
+    <div className={cn("relative isolate overflow-hidden bg-ink text-white", className)}>
       <div aria-hidden className="absolute inset-0 -z-10">
         {clips.map((clip, i) => (
           <video
@@ -77,15 +79,16 @@ export function HeroStage({
           />
         ))}
         {/* readability: dark on the text side and under the header, lighter on the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/60 to-neutral-950/10" />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-neutral-950/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-neutral-950/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/10" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink/70 to-transparent" />
       </div>
 
       {children}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-24 md:bottom-28">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-end gap-3 px-4 sm:px-6 lg:px-8">
+      {/* clip dots + pause, top right under the header (the bottom holds the proof and the trip card) */}
+      <div className="pointer-events-none absolute inset-x-0 top-20 lg:top-24">
+        <div className="mx-auto flex w-full max-w-page items-center justify-end gap-3 px-4 sm:px-6 lg:px-12">
           <div aria-hidden className="flex gap-1.5">
             {clips.map((clip, i) => (
               <span
@@ -101,7 +104,7 @@ export function HeroStage({
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? labels.play : labels.pause}
-            className="pointer-events-auto inline-flex size-tap items-center justify-center rounded-md border border-white/20 bg-black/30 text-white backdrop-blur-sm hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-deep-accent focus-visible:outline-none"
+            className="pointer-events-auto inline-flex size-tap items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-vivid focus-visible:outline-none"
           >
             {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
           </button>

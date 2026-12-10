@@ -1,37 +1,37 @@
 import Image from "next/image"
 import { BadgeCheck } from "lucide-react"
-import { ButtonLink } from "@/components/site/button-link"
-import { Container } from "@/components/site/container"
+import { GhostPillLink, PageContainer, PillLink } from "@/components/site/kit"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 
-/** Closing photo card (references: Rubeus, Neatenn). Dummy city photo under a deep overlay. */
+/** Dark rounded panel, text left and photo right (reference: Aquora CTA). Dummy city photo. */
 export function FinalCta({ t, locale }: { t: Dictionary["home"]["finalCta"]; locale: Locale }) {
   return (
-    <section aria-labelledby="final-cta-title" className="py-16 md:py-24">
-      <Container>
-        <div className="relative isolate overflow-hidden rounded-xl border px-6 py-16 text-center text-deep-foreground sm:px-10 md:py-24">
-          <Image src="/images/dummy/city.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-deep/80" />
-          <div className="mx-auto max-w-2xl">
-            <h2 id="final-cta-title" className="type-h1 text-balance">
+    <section aria-labelledby="final-cta-title" className="pb-16 lg:pb-24">
+      <div className="rounded-panel bg-ink py-16 text-white lg:py-24">
+        <PageContainer className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <h2 id="final-cta-title" className="type-section text-balance">
               {t.title}
             </h2>
-            <p className="mt-4 flex items-center justify-center gap-2 type-body-lg text-deep-muted">
-              <BadgeCheck aria-hidden className="size-5 text-deep-accent" /> {t.subtitle}
+            <p className="mt-5 flex items-center gap-2 text-18 text-ink-muted">
+              <BadgeCheck aria-hidden className="size-5 shrink-0 text-vivid" /> {t.subtitle}
             </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href={href(locale, "register")} variant="highlight">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <PillLink href={href(locale, "register")} tone="light">
                 {t.primary}
-              </ButtonLink>
-              <ButtonLink href={href(locale, "login")} variant="outline-dark" arrow={false}>
+              </PillLink>
+              <GhostPillLink href={href(locale, "login")} tone="dark">
                 {t.secondary}
-              </ButtonLink>
+              </GhostPillLink>
             </div>
           </div>
-        </div>
-      </Container>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-[5/4]">
+            <Image src="/images/dummy/city.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 95vw" className="object-cover" />
+          </div>
+        </PageContainer>
+      </div>
     </section>
   )
 }

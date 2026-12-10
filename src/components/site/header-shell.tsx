@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils"
 const isHome = (path: string) => /^\/(bn|en)\/?$/.test(path)
 
 /**
- * Header frame. On the home page it floats over the video hero: transparent with light text at the top,
- * a dark bar once the page scrolls. Every other page keeps the light header.
+ * Header frame (reference: Aquora). The nav lives in a white pill, so only the logo changes colour:
+ * on the home page it floats over the video hero with a white logo, then gets a light bar once the
+ * page scrolls. Every other page keeps the light bar.
  */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const overHero = isHome(usePathname())
@@ -22,14 +23,13 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll)
   }, [overHero])
 
+  const onDark = overHero && !scrolled
+
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300",
-        !overHero && "border-border/60 bg-background/85 backdrop-blur-md",
-        overHero && "header-on-dark",
-        overHero && !scrolled && "border-transparent bg-transparent",
-        overHero && scrolled && "border-white/10 bg-neutral-950/85 backdrop-blur-md",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color,color] duration-300",
+        onDark ? "border-transparent bg-transparent text-white" : "border-line bg-white/85 text-ink backdrop-blur-md",
       )}
     >
       {children}

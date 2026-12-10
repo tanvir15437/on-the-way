@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next"
-import { Instrument_Sans, Noto_Sans_Bengali } from "next/font/google"
+import { Figtree, Noto_Sans_Bengali } from "next/font/google"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { locales } from "@/i18n/config"
 import { getDictionary, getLocale } from "@/i18n/dictionaries"
 import "../globals.css"
 
-// Bangla: Noto Sans Bengali (built into Android, works everywhere). Latin: Instrument Sans.
-// The stack in globals.css lists Instrument Sans first; Bangla text falls through to Noto.
+// Bangla: Noto Sans Bengali (built into Android, works everywhere). Latin: Figtree.
+// The stack in globals.css lists Figtree first; Bangla text falls through to Noto.
 const bangla = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-bangla",
   display: "swap",
 })
-const latin = Instrument_Sans({
+const latin = Figtree({
   subsets: ["latin"],
   variable: "--font-latin",
   display: "swap",
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: "#0f110f",
   width: "device-width",
   initialScale: 1,
 }

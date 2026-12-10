@@ -36,11 +36,11 @@ export function StickyCta({ label, href, heroId = "hero" }: { label: string; hre
     <div
       aria-hidden={!visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-(--duration-base) ease-(--ease-calm) md:hidden",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-(--duration-base) ease-(--ease-calm) md:hidden",
         visible ? "translate-y-0" : "pointer-events-none translate-y-full",
       )}
     >
-      <Button asChild size="lg" className="w-full" tabIndex={visible ? 0 : -1}>
+      <Button asChild size="lg" className="w-full rounded-full bg-ink text-white hover:bg-ink/90" tabIndex={visible ? 0 : -1}>
         <Link href={href}>{label}</Link>
       </Button>
     </div>

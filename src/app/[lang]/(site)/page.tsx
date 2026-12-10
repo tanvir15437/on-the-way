@@ -13,8 +13,9 @@ import { href } from "@/config/routes"
 import { getDictionary, getLocale } from "@/i18n/dictionaries"
 
 /**
- * Home. Order follows a first-time visitor's questions:
- * what is it → what can I do (4 services) → is it real (live board, login-gated) → how →
+ * Home. Look follows the Aquora template (white page, ink + vivid green, mint cards, rounded dark panels).
+ * Order follows a first-time visitor's questions:
+ * what is it (+ search, popular routes) → what can I do (4 services) → is it real (live board, login-gated) → how →
  * can I trust them → can I earn → what do others say → FAQ → join.
  * Everything that acts (post, message, join) needs an account, so CTAs go to sign up / log in.
  */
@@ -24,9 +25,9 @@ export default async function HomePage() {
   const h = t.home
 
   return (
-    <>
-      <HeroCinematic t={h.hero} services={t.nav.serviceItems} locale={locale} />
-      <Popular t={h.routes} />
+    <div className="bg-white">
+      <HeroCinematic t={h.hero} locale={locale} />
+      <Popular t={h.routes} search={h.hero.search} services={t.nav.serviceItems} locale={locale} />
       <Services t={h.services} locale={locale} />
       <Board t={h.board} services={t.nav.serviceItems} locale={locale} />
       <HowItWorks t={h.how} locale={locale} />
@@ -36,6 +37,6 @@ export default async function HomePage() {
       <Faq t={h.faq} locale={locale} />
       <FinalCta t={h.finalCta} locale={locale} />
       <StickyCta label={t.nav.cta} href={href(locale, "register")} />
-    </>
+    </div>
   )
 }

@@ -1,88 +1,118 @@
+"use client"
+
+import { useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, BadgeCheck, Check } from "lucide-react"
+import { BadgeCheck } from "lucide-react"
 import { AvatarPhoto } from "@/components/shared/avatar-photo"
-import { Container, Section, SectionHeading } from "@/components/site/container"
-import { navIcons, serviceKeys } from "@/components/site/nav-icons"
+import { CheckCircle, HomeHeading, PageContainer, PillLink } from "@/components/site/kit"
+import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
 import { serviceVisuals } from "@/config/services"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { cn } from "@/lib/utils"
 
 type T = Dictionary["home"]["services"]
 
-
-/** 2×2 service cards: photo with a sample post on it, then title, points and a link. */
+/**
+ * Expanding service list (reference: Aquora "Our Services"). One row is open at a time:
+ * its photo grows, and its points, sample post and link appear. Opens on click, tap or keyboard,
+ * not hover: rows change height, so hover would make the list jump under the pointer.
+ */
 export function Services({ t, locale }: { t: T; locale: Locale }) {
-  return (
-    <Section id="services" aria-labelledby="services-title">
-      <Container>
-        <SectionHeading id="services-title" eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
+  const [open, setOpen] = useState<ServiceKey>(serviceKeys[0])
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:gap-6">
+  return (
+    <section id="services" aria-labelledby="services-title" className="py-16 lg:py-24">
+      <PageContainer>
+        <HomeHeading id="services-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
+
+        <ul className="mt-12 border-t border-line lg:mt-16">
           {serviceKeys.map((key) => {
             const item = t.items[key]
             const Icon = navIcons[key]
             const v = serviceVisuals[key]
+            const isOpen = open === key
+            const panelId = `service-${key}`
             return (
-              <li key={key} className="group relative flex flex-col rounded-xl border bg-card p-2 transition-colors hover:border-foreground/20">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
-                  <Image
-                    src={v.photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 45vw, 95vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                  {/* sample post */}
-                  <div aria-hidden className="absolute right-3 bottom-3 left-3 flex items-center gap-3 rounded-lg border bg-card/95 p-3 backdrop-blur sm:right-auto sm:w-96 sm:max-w-[calc(100%-1.5rem)]">
-                    <AvatarPhoto who={v.who} size={36} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-14 font-semibold">
-                        {item.post.title}
-                      </p>
-                      <p className="flex min-w-0 items-center gap-1 text-12 text-muted-foreground">
-                        <BadgeCheck className="size-3.5 shrink-0 text-primary" />
-                        <span className="truncate">
-                          {item.post.name} · {item.post.meta}
-                        </span>
-                      </p>
-                    </div>
-                    <span className="shrink-0 rounded-md bg-primary-soft px-2 py-1 text-10 font-semibold text-primary">
-                      {item.post.tag}
-                    </span>
-                  </div>
-                </div>
+              <li key={key} className="border-b border-line py-6">
+                <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
+                  <div className="flex flex-col">
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpen(key)}
+                        className="flex w-full cursor-pointer items-center gap-3 rounded-lg text-left text-24 font-semibold tracking-heading text-ink lg:text-32"
+                      >
+                        <Icon aria-hidden className={cn("size-6 shrink-0 transition-colors lg:size-7", isOpen ? "text-ink" : "text-body/60")} />
+                        {item.title}
+                      </button>
+                    </h3>
+                    <p className="mt-3 text-16 text-body lg:text-18">{item.desc}</p>
 
-                <div className="flex flex-1 flex-col p-4 sm:p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-lg border bg-surface text-primary">
-                      <Icon aria-hidden className="size-5" />
-                    </span>
-                    <h3 className="type-h4">{item.title}</h3>
+                    {/* points + link: grid-rows trick animates the height */}
+                    <div
+                      id={panelId}
+                      inert={!isOpen}
+                      className={cn(
+                        "grid transition-[grid-template-rows,opacity] duration-500 ease-(--ease-calm)",
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <ul className="mt-5 grid gap-3">
+                          {item.points.map((p) => (
+                            <li key={p} className="flex items-center gap-3 text-16 text-ink">
+                              <CheckCircle /> {p}
+                            </li>
+                          ))}
+                        </ul>
+                        <PillLink href={href(locale, key)} className="mt-7 mb-1">
+                          {item.cta}
+                        </PillLink>
+                      </div>
+                    </div>
                   </div>
-                  <p className="mt-3 text-muted-foreground">{item.desc}</p>
-                  <ul className="mt-4 grid gap-2">
-                    {item.points.map((p) => (
-                      <li key={p} className="flex items-center gap-2 text-14">
-                        <Check aria-hidden className="size-4 shrink-0 text-primary" /> {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={href(locale, key)}
-                    className="mt-6 inline-flex min-h-tap items-center gap-1.5 self-start font-semibold text-primary after:absolute after:inset-0 after:rounded-xl"
+
+                  <div
+                    className={cn(
+                      "relative overflow-hidden rounded-card transition-[height] duration-500 ease-(--ease-calm)",
+                      isOpen ? "h-72 sm:h-80 lg:h-[26rem]" : "h-24 lg:h-28",
+                    )}
                   >
-                    {item.cta}
-                    <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                    <Image src={v.photo} alt="" fill sizes="(min-width: 1024px) 60vw, 95vw" className="object-cover" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
+                    {/* sample post */}
+                    <div
+                      aria-hidden
+                      className={cn(
+                        "absolute right-3 bottom-3 left-3 flex items-center gap-3 rounded-card border border-white/40 bg-white/95 p-3 backdrop-blur transition-opacity duration-300 sm:right-auto sm:w-96 sm:max-w-[calc(100%-1.5rem)]",
+                        isOpen ? "opacity-100 delay-200" : "opacity-0",
+                      )}
+                    >
+                      <AvatarPhoto who={v.who} size={40} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-14 font-semibold text-ink">{item.post.title}</p>
+                        <p className="flex min-w-0 items-center gap-1 text-12 text-body">
+                          <BadgeCheck className="size-3.5 shrink-0 text-ink" />
+                          <span className="truncate">
+                            {item.post.name} · {item.post.meta}
+                          </span>
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-mint-strong px-2.5 py-1 text-12 font-semibold text-ink">
+                        {item.post.tag}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </li>
             )
           })}
         </ul>
-      </Container>
-    </Section>
+      </PageContainer>
+    </section>
   )
 }

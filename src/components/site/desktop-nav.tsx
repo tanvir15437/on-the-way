@@ -50,7 +50,7 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
           aria-current={active ? "page" : undefined}
           className={cn(
             navigationMenuTriggerStyle(),
-            "text-16",
+            "rounded-full text-16",
             active && "underline decoration-2 underline-offset-8 decoration-primary",
           )}
         >
@@ -70,7 +70,7 @@ export function DesktopNav({ nav }: { nav: NavData }) {
     <NavigationMenu aria-label={nav.label} className="hidden md:flex">
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="text-16">{nav.services.label}</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="rounded-full text-16">{nav.services.label}</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="w-[min(40rem,calc(100vw-2rem))] p-2">
               <div className="grid gap-1 lg:grid-cols-2">
@@ -109,7 +109,7 @@ export function DesktopNav({ nav }: { nav: NavData }) {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="text-16">{nav.find.label}</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="rounded-full text-16">{nav.find.label}</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid w-80 gap-1 p-2">
               {nav.find.items.map((item) => (
