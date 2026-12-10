@@ -178,7 +178,7 @@ function Stepper({ t, active, locale, goTo }: { t: T; active: number; locale: Lo
  * the active step's text (left), its person (centre) and its app screen (right) change together.
  * Phones and tablets: steps stacked, each with its app screen.
  */
-export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
+export function HowItWorks({ t, locale, showCta = true }: { t: T; locale: Locale; showCta?: boolean }) {
   const n = t.steps.length
   const { track, active, goTo } = useScrollSteps(n)
 
@@ -210,9 +210,11 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
             )
           })}
         </ol>
-        <PillLink href={href(locale, "howItWorks")} className="mt-8">
-          {t.cta}
-        </PillLink>
+        {showCta && (
+          <PillLink href={href(locale, "howItWorks")} className="mt-8">
+            {t.cta}
+          </PillLink>
+        )}
       </PageContainer>
 
       {/* desktop: the stage sticks under the header while the page scrolls through the track's
@@ -267,9 +269,11 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
               </div>
             </div>
 
-            <PillLink href={href(locale, "howItWorks")} className="mt-12 self-center">
-              {t.cta}
-            </PillLink>
+            {showCta && (
+              <PillLink href={href(locale, "howItWorks")} className="mt-12 self-center">
+                {t.cta}
+              </PillLink>
+            )}
           </PageContainer>
         </div>
         <div aria-hidden className="h-[150svh]" />

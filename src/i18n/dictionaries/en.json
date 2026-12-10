@@ -1016,5 +1016,14 @@
         }
       ]
     }
+  },
+  "howPage": {
+    "title": "From sign-up to done, in plain steps",
+    "subtitle": "One account, three steps. Here is what happens from sign-up to done, and how each service works.",
+    "services": {
+      "eyebrow": "Step by step",
+      "title": "How each service works",
+      "subtitle": "The same account and the same rules, with a few steps that fit each kind of help."
+    }
   }
 }
