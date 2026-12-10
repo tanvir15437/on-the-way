@@ -13,7 +13,7 @@ import { href } from "@/config/routes"
 import { getDictionary, getLocale } from "@/i18n/dictionaries"
 
 /**
- * Home. Look follows the Aquora template (white page, ink + vivid green, mint cards, rounded dark panels).
+ * Home. Look follows the Aquora template (white page, ink + vivid green, light grey cards, rounded dark panels).
  * Order follows a first-time visitor's questions:
  * what is it (+ search, popular routes) → what can I do (4 services) → is it real (live board, login-gated) → how →
  * can I trust them → can I earn → what do others say → FAQ → join.

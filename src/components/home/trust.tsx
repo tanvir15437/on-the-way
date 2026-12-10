@@ -14,7 +14,7 @@ const icons = [ShieldCheck, MessageCircle, Star, LifeBuoy]
 function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
   if (i === 0)
     return (
-      <div className="rounded-lg border border-line bg-white p-3">
+      <div className="rounded-lg bg-white p-3">
         <div className="flex items-center gap-2">
           <AvatarPhoto who="man1" size={28} />
           <p className="flex items-center gap-1 text-14 font-semibold">
@@ -29,7 +29,7 @@ function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
           ].map(([Icon, label]) => {
             const I = Icon as typeof Fingerprint
             return (
-              <li key={label as string} className="flex items-center gap-2 rounded-md bg-mint px-2 py-1.5">
+              <li key={label as string} className="flex items-center gap-2 rounded-md bg-paper px-2 py-1.5">
                 <I className="size-3.5 text-body" />
                 <span className="flex-1">{label as string}</span>
                 <Check className="size-3.5 text-success" />
@@ -42,15 +42,15 @@ function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
   if (i === 1)
     return (
       <div className="grid gap-2">
-        <p className="max-w-[90%] rounded-lg rounded-bl-sm border border-line bg-white px-3 py-2 text-12">{m.chat}</p>
+        <p className="max-w-[90%] rounded-lg rounded-bl-sm bg-white px-3 py-2 text-12">{m.chat}</p>
         <p className="flex items-center gap-1.5 self-start rounded-full bg-ink px-2.5 py-1 text-12 text-white">
-          <EyeOff className="size-3.5 text-vivid" /> {m.hidden}
+          <EyeOff className="size-3.5 text-white" /> {m.hidden}
         </p>
       </div>
     )
   if (i === 2)
     return (
-      <div className="rounded-lg border border-line bg-white p-3">
+      <div className="rounded-lg bg-white p-3">
         <div className="flex gap-0.5">
           {Array.from({ length: 5 }, (_, k) => (
             <Star key={k} className="size-4 fill-ink text-ink" />
@@ -62,11 +62,11 @@ function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
       </div>
     )
   return (
-    <div className="rounded-lg border border-line bg-white p-3">
+    <div className="rounded-lg bg-white p-3">
       <p className="flex items-center gap-2 text-12 font-semibold">
         <LifeBuoy className="size-4" /> {m.report}
       </p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-mint-strong">
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-strong">
         <div className="h-full w-2/3 rounded-full bg-ink" />
       </div>
       <p className="mt-1.5 text-12 text-body">{m.reportStatus}</p>
@@ -89,11 +89,11 @@ export function Trust({ t, locale }: { t: T; locale: Locale }) {
             {t.items.map((item, i) => {
               const Icon = icons[i]
               return (
-                <li key={item.title} className="flex flex-col rounded-card border border-line bg-white p-6">
+                <li key={item.title} className="flex flex-col rounded-card bg-paper p-6">
                   <Icon aria-hidden className="size-7 text-ink" strokeWidth={1.6} />
                   <h3 className="mt-5 text-24 font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 flex-1 text-16 text-body">{item.desc}</p>
-                  <div aria-hidden className="mt-5 rounded-lg bg-mint p-3 text-ink">
+                  <div aria-hidden className="mt-5 text-ink">
                     <TrustMock i={i} m={t.mock} />
                   </div>
                 </li>
@@ -103,11 +103,11 @@ export function Trust({ t, locale }: { t: T; locale: Locale }) {
 
           <div className="mt-4 rounded-card bg-ink p-6 text-white sm:p-7">
             <p className="flex items-center gap-2 text-24 font-semibold">
-              <Ban aria-hidden className="size-6 text-vivid" /> {t.banned.title}
+              <Ban aria-hidden className="size-6 text-white" /> {t.banned.title}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {t.banned.items.map((b) => (
-                <li key={b} className="rounded-full border border-ink-line bg-ink-soft px-3.5 py-1.5 text-14 text-ink-muted">
+                <li key={b} className="rounded-full bg-ink-soft px-3.5 py-1.5 text-14 text-ink-muted">
                   {b}
                 </li>
               ))}

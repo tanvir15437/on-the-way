@@ -76,7 +76,7 @@ export function HeroSlides({
           type="button"
           onClick={() => setUserPaused(!paused)}
           aria-label={paused ? labels.play : labels.pause}
-          className="inline-flex size-12 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur hover:bg-white focus-visible:ring-2 focus-visible:ring-vivid focus-visible:outline-none"
+          className="inline-flex size-12 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur hover:bg-white focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
         >
           {paused ? <Play aria-hidden className="size-4 fill-ink" /> : <Pause aria-hidden className="size-4 fill-ink" />}
         </button>

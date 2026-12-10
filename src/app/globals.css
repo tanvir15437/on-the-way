@@ -53,16 +53,16 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
 
-  /* Home look (reference: Aquora template): near-black ink, vivid green accent, mint surfaces. */
+  /* Home look: mostly ink on white and light grey. Green only for the logo, the main button and one word in the hero title. */
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-line: var(--ink-line);
   --color-ink-muted: var(--ink-muted);
   --color-vivid: var(--vivid);
   --color-vivid-deep: var(--vivid-deep);
+  --color-vivid-button: var(--vivid-button);
   --color-paper: var(--paper);
-  --color-mint: var(--mint);
-  --color-mint-strong: var(--mint-strong);
+  --color-paper-strong: var(--paper-strong);
   --color-line: var(--line);
   --color-body: var(--body);
 
@@ -197,13 +197,13 @@
   --ink-soft: #1a1c1a;
   --ink-line: #262a27;
   --ink-muted: #c9d1cb; /* on ink: 12.2:1, on ink-soft: 11:1 */
-  --vivid: #02cd31; /* on ink: 8.8:1. Ink text on vivid: 8.8:1 */
+  --vivid: #02cd31; /* on ink: 8.8:1. Accents only; buttons use vivid-button */
+  --vivid-button: #07872d; /* green buttons: white text 4.65:1. Never ink text on green */
   --vivid-deep: #08702a; /* green text on light: 5.7:1 on paper, 6.2:1 on white */
-  --paper: #f3f5f4; /* light grey hero card */
-  --mint: #f0fcf3;
-  --mint-strong: #d0f2d9;
+  --paper: #f3f5f4; /* light grey surfaces: hero, cards, chips. Body text on it: 7.9:1 */
+  --paper-strong: #e8ebe9; /* a step darker: chips on paper, bars, tracks */
   --line: #e5ebe7;
-  --body: #4a4c4a; /* paragraph text: 8.7:1 on white, 8.2:1 on mint */
+  --body: #4a4c4a; /* paragraph text: 8.7:1 on white, 7.9:1 on paper */
 }
 
 @layer base {

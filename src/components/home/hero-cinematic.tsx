@@ -48,10 +48,10 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
             <div className="mt-12 flex flex-col gap-4 lg:mt-14 xl:flex-row xl:items-center">
               {/* dark trip card (sample) */}
               <div aria-hidden className="flex items-center gap-4 rounded-card bg-ink px-6 py-5 text-white xl:min-w-0 xl:flex-1">
-                <Route className="size-8 shrink-0 text-vivid" strokeWidth={1.6} />
+                <Route className="size-8 shrink-0 text-ink-muted" strokeWidth={1.6} />
                 <div className="min-w-0">
                   <p className="flex items-center gap-1 text-14 text-ink-muted">
-                    {c.name} <BadgeCheck className="size-4 text-vivid" /> {c.verified}
+                    {c.name} <BadgeCheck className="size-4 text-ink-muted" /> {c.verified}
                   </p>
                   <p className="text-24 leading-tight font-semibold">{c.route}</p>
                   <p className="mt-1 text-14 text-ink-muted">{c.time}</p>
@@ -65,7 +65,7 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
                     key={label}
                     className="inline-flex items-center gap-2.5 self-start rounded-full bg-white py-1.5 pr-4 pl-1.5 text-14 font-medium whitespace-nowrap text-ink"
                   >
-                    <span className="grid size-8 place-items-center rounded-full bg-mint-strong">
+                    <span className="grid size-8 place-items-center rounded-full bg-paper-strong">
                       <CircleCheck aria-hidden className="size-4" />
                     </span>
                     {label}
@@ -86,7 +86,7 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
               className="absolute top-4 right-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full bg-white/90 py-1.5 pr-4 pl-1.5 text-14 text-ink shadow-lg shadow-black/10 backdrop-blur sm:top-5 sm:right-5"
             >
               <AvatarPhoto who="man3" size={28} />
-              <MessageCircle className="size-4 shrink-0 text-vivid-deep" />
+              <MessageCircle className="size-4 shrink-0 text-body" />
               <span className="shrink-0 font-semibold">{c.messageFrom}:</span>
               <span className="truncate text-body">{c.message}</span>
             </div>
@@ -94,7 +94,7 @@ export function HeroCinematic({ t, locale }: { t: T; locale: Locale }) {
             {/* proof card, bottom right */}
             <div className="absolute right-4 bottom-20 left-4 rounded-card bg-white p-5 text-ink shadow-xl shadow-black/10 sm:right-5 sm:bottom-5 sm:left-auto sm:w-72">
               <div className="flex items-center justify-between gap-3">
-                <BadgeCheck aria-hidden className="size-9 text-vivid-deep" strokeWidth={1.6} />
+                <BadgeCheck aria-hidden className="size-9 text-ink" strokeWidth={1.6} />
                 <div aria-hidden className="flex -space-x-2">
                   {proofPeople.map((p) => (
                     <AvatarPhoto key={p} who={p} size={36} className="border-2 border-white" />

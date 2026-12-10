@@ -82,7 +82,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
         </Link>
 
         {/* white pill with the nav and the main action (reference: Aquora) */}
-        <div className="ml-auto flex items-center gap-0.5 rounded-full border border-line bg-white p-1 text-ink shadow-sm shadow-black/5 md:gap-1 md:pl-2">
+        <div className="ml-auto flex items-center gap-0.5 rounded-full bg-paper p-1 text-ink md:gap-1 md:pl-2">
           <DesktopNav nav={nav} />
           <LanguageSwitch
             current={locale}

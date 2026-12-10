@@ -20,11 +20,11 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
     { name: "when", label: t.when, value: t.whenValue, icon: CalendarDays },
   ]
   return (
-    <form action={href(locale, "login")} className="rounded-tile border border-line bg-white p-3 shadow-xl shadow-black/[0.04] sm:p-4">
+    <form action={href(locale, "login")} className="rounded-tile bg-white p-3 shadow-[0_8px_40px_-12px_rgb(0_0_0/0.12)] sm:p-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <fieldset className="min-w-0">
           <legend className="sr-only">{t.label}</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-card bg-mint p-1 md:inline-flex md:rounded-full">
+          <div className="grid grid-cols-2 gap-1 rounded-card bg-paper p-1 md:inline-flex md:rounded-full">
             {serviceKeys.map((key, i) => {
               const Icon = navIcons[key]
               return (
@@ -50,12 +50,12 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
           <label
             key={name}
             className={cn(
-              "group/field relative flex min-w-0 flex-1 cursor-text items-center gap-3 rounded-full px-3 py-2 transition-colors hover:bg-mint focus-within:bg-mint",
+              "group/field relative flex min-w-0 flex-1 cursor-text items-center gap-3 rounded-full px-3 py-2 transition-colors hover:bg-paper focus-within:bg-paper",
               i > 0 &&
                 "md:before:absolute md:before:top-1/2 md:before:left-0 md:before:h-8 md:before:w-px md:before:-translate-y-1/2 md:before:bg-line md:hover:before:opacity-0 md:focus-within:before:opacity-0",
             )}
           >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mint text-ink transition-colors group-hover/field:bg-white group-focus-within/field:bg-white">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-ink transition-colors group-hover/field:bg-white group-focus-within/field:bg-white">
               <Icon aria-hidden className="size-4.5" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -66,7 +66,7 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
         ))}
         <PillButton type="submit" className="mt-1 justify-between md:mt-0 md:ml-2">
           <span className="inline-flex items-center gap-2">
-            <Search aria-hidden className="size-4 text-vivid" /> {t.submit}
+            <Search aria-hidden className="size-4" /> {t.submit}
           </span>
         </PillButton>
       </div>
@@ -75,7 +75,7 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
 }
 
 /**
- * Search, then a moving strip of routes and tasks in mint pills
+ * Search, then a moving strip of routes and tasks in light grey pills
  * (reference: Aquora's "We work with 500+ companies" logo row).
  * The second copy is aria-hidden; reduced-motion users get a still, wrapped list.
  */
@@ -95,7 +95,7 @@ export function Popular({
       {t.items.map((item) => (
         <li
           key={item}
-          className="inline-flex h-16 items-center gap-2.5 rounded-full border border-line bg-mint px-7 text-18 font-semibold whitespace-nowrap text-ink"
+          className="inline-flex h-16 items-center gap-2.5 rounded-full bg-paper px-7 text-18 font-semibold whitespace-nowrap text-ink"
         >
           <MapPin aria-hidden className="size-5" />
           {item}

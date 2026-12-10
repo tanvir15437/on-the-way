@@ -16,7 +16,7 @@ export function FinalCta({ t, locale }: { t: Dictionary["home"]["finalCta"]; loc
               {t.title}
             </h2>
             <p className="mt-5 flex items-center gap-2 text-18 text-ink-muted">
-              <BadgeCheck aria-hidden className="size-5 shrink-0 text-vivid" /> {t.subtitle}
+              <BadgeCheck aria-hidden className="size-5 shrink-0 text-white" /> {t.subtitle}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <PillLink href={href(locale, "register")} tone="light">

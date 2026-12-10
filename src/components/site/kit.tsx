@@ -59,8 +59,8 @@ export function HomeHeading({
 
 const pillTones = {
   dark: { pill: "bg-ink text-white", circle: "bg-white text-ink" },
-  light: { pill: "bg-white text-ink", circle: "bg-ink text-vivid" },
-  vivid: { pill: "bg-vivid text-ink", circle: "bg-white text-ink" },
+  light: { pill: "bg-white text-ink", circle: "bg-ink text-white" },
+  vivid: { pill: "bg-vivid-button text-white hover:bg-vivid-deep", circle: "bg-white text-vivid-button" },
 } as const
 
 /** Text that rolls up to a copy of itself on hover. The copy is hidden from screen readers. */
@@ -144,7 +144,7 @@ export function GhostPillLink({
       href={href}
       className={cn(
         "group inline-flex min-h-11 items-center justify-center rounded-full border px-5 text-16 font-medium whitespace-nowrap transition-colors duration-(--duration-fast)",
-        tone === "light" ? "border-line bg-white text-ink hover:bg-mint" : "border-white/30 text-white hover:bg-white/10",
+        tone === "light" ? "border-line bg-white text-ink hover:bg-paper" : "border-white/30 text-white hover:bg-white/10",
         className,
       )}
     >
@@ -154,7 +154,7 @@ export function GhostPillLink({
 }
 
 /** Outlined round check used in lists. */
-export function CheckCircle({ tone = "light", className }: { tone?: "light" | "dark" | "vivid"; className?: string }) {
+export function CheckCircle({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
   return (
     <span
       aria-hidden
@@ -162,7 +162,6 @@ export function CheckCircle({ tone = "light", className }: { tone?: "light" | "d
         "grid size-5 shrink-0 place-items-center rounded-full border",
         tone === "light" && "border-ink text-ink",
         tone === "dark" && "border-white text-white",
-        tone === "vivid" && "border-vivid text-vivid",
         className,
       )}
     >

@@ -39,7 +39,7 @@ export function Earn({ t, locale }: { t: T; locale: Locale }) {
             </div>
             <div
               aria-hidden
-              className="absolute -bottom-2 left-3 w-60 rounded-card border border-line bg-white p-4 shadow-xl shadow-black/10 sm:left-auto sm:-right-4 sm:w-64 lg:-bottom-6"
+              className="absolute -bottom-2 left-3 w-60 rounded-card bg-white p-4 shadow-xl shadow-black/10 sm:left-auto sm:-right-4 sm:w-64 lg:-bottom-6"
             >
               <p className="text-12 text-body">{t.badge}</p>
               <p className="mt-1 text-24 font-semibold text-ink tabular-nums">{formatTaka(total * 100, locale)}</p>
@@ -47,7 +47,7 @@ export function Earn({ t, locale }: { t: T; locale: Locale }) {
                 {week.map((v, i) => (
                   <span
                     key={i}
-                    className={cn("flex-1 rounded-sm", i === week.length - 2 ? "bg-vivid" : "bg-mint-strong")}
+                    className={cn("flex-1 rounded-sm", i === week.length - 2 ? "bg-ink" : "bg-paper-strong")}
                     style={{ height: `${(v / max) * 100}%` }}
                   />
                 ))}
@@ -61,7 +61,7 @@ export function Earn({ t, locale }: { t: T; locale: Locale }) {
             const Icon = icons[i]
             return (
               <li key={p.title} className="text-center">
-                <span className="mx-auto grid size-14 place-items-center rounded-full bg-mint text-ink">
+                <span className="mx-auto grid size-14 place-items-center rounded-full bg-paper text-ink">
                   <Icon aria-hidden className="size-6" strokeWidth={1.6} />
                 </span>
                 <h3 className="mt-5 text-24 font-semibold text-ink">{p.title}</h3>

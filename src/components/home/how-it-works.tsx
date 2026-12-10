@@ -12,7 +12,7 @@ const stepIcons = [UserRoundCheck, SquarePen, MessagesSquare]
 
 function Field({ label, value, select }: { label: string; value: string; select?: boolean }) {
   return (
-    <div className="rounded-lg border border-line bg-white px-3 py-2">
+    <div className="rounded-lg bg-white px-3 py-2">
       <p className="text-10 text-body">{label}</p>
       <p className="flex items-center justify-between text-14 font-medium">
         {value} {select && <ChevronDown className="size-4 text-body" />}
@@ -21,7 +21,7 @@ function Field({ label, value, select }: { label: string; value: string; select?
   )
 }
 
-/** Small product mock per step, on a mint panel inside the dark card. */
+/** Small product mock per step, on a light grey panel inside the dark card. */
 function StepMock({ step, m }: { step: number; m: T["mock"] }) {
   if (step === 0)
     return (
@@ -32,7 +32,7 @@ function StepMock({ step, m }: { step: number; m: T["mock"] }) {
         ].map(([Icon, label]) => {
           const I = Icon as typeof Fingerprint
           return (
-            <div key={label as string} className="flex items-center gap-3 rounded-lg border border-line bg-white px-3 py-2.5 text-14">
+            <div key={label as string} className="flex items-center gap-3 rounded-lg bg-white px-3 py-2.5 text-14">
               <I className="size-4 text-body" />
               <span className="flex-1">{label as string}</span>
               <Check className="size-4 text-success" />
@@ -40,7 +40,7 @@ function StepMock({ step, m }: { step: number; m: T["mock"] }) {
           )
         })}
         <div className="flex items-center gap-2 rounded-lg bg-ink px-3 py-2.5 text-14 font-medium text-white">
-          <BadgeCheck className="size-4 text-vivid" /> {m.verified}
+          <BadgeCheck className="size-4 text-white" /> {m.verified}
         </div>
       </div>
     )
@@ -63,9 +63,9 @@ function StepMock({ step, m }: { step: number; m: T["mock"] }) {
         <p className="text-14 font-semibold">{m.chatName}</p>
         <BadgeCheck className="size-4" />
       </div>
-      <p className="max-w-[85%] rounded-lg rounded-bl-sm border border-line bg-white px-3 py-2 text-12">{m.chat1}</p>
+      <p className="max-w-[85%] rounded-lg rounded-bl-sm bg-white px-3 py-2 text-12">{m.chat1}</p>
       <p className="ml-auto max-w-[85%] rounded-lg rounded-br-sm bg-ink px-3 py-2 text-12 text-white">{m.chat2}</p>
-      <div className="flex items-center justify-center gap-1.5 rounded-full bg-mint-strong px-3 py-2 text-14 font-medium">
+      <div className="flex items-center justify-center gap-1.5 rounded-full bg-paper-strong px-3 py-2 text-14 font-medium">
         <Check className="size-4" /> {m.done}
       </div>
     </div>
@@ -90,15 +90,15 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
         <ol className="relative grid gap-5 pl-9 sm:pl-12">
           {/* timeline: grey track + green fill */}
           <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-ink-line" />
-          <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-vivid timeline-fill" />
+          <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-white/70 timeline-fill" />
           {t.steps.map((s, i) => {
             const Icon = stepIcons[i]
             return (
               <li key={s.title} className="relative">
-                <span aria-hidden className="absolute top-7 -left-9 size-[15px] rounded-full bg-vivid ring-4 ring-ink sm:-left-12" />
-                <div className="rounded-card border border-ink-line bg-ink-soft p-6 sm:p-7">
+                <span aria-hidden className="absolute top-7 -left-9 size-[15px] rounded-full bg-white ring-4 ring-ink sm:-left-12" />
+                <div className="rounded-card bg-ink-soft p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <Icon aria-hidden className="size-8 text-vivid" strokeWidth={1.6} />
+                    <Icon aria-hidden className="size-8 text-white" strokeWidth={1.6} />
                     <span className="text-14 font-semibold text-ink-muted tabular-nums">
                       {formatNumber(0, locale)}
                       {formatNumber(i + 1, locale)}
@@ -106,7 +106,7 @@ export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
                   </div>
                   <h3 className="mt-6 text-24 font-semibold">{s.title}</h3>
                   <p className="mt-3 text-16 text-ink-muted lg:text-18">{s.desc}</p>
-                  <div aria-hidden className="mt-6 rounded-lg bg-mint p-4 text-ink sm:p-5">
+                  <div aria-hidden className="mt-6 rounded-lg bg-paper p-4 text-ink sm:p-5">
                     <StepMock step={i} m={t.mock} />
                   </div>
                 </div>

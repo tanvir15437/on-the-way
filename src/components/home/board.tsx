@@ -22,8 +22,8 @@ function PostCard({ post, who, dark, t, services, locale }: { post: Post; who: D
   return (
     <li
       className={cn(
-        "flex flex-col gap-7 rounded-card border p-6",
-        dark ? "border-ink bg-ink text-white md:-my-2 md:py-8" : "border-line bg-mint text-ink",
+        "flex flex-col gap-7 rounded-card p-6",
+        dark ? "bg-ink text-white md:-my-2 md:py-8" : "bg-paper text-ink",
       )}
     >
       <div className="flex items-center justify-between gap-3">
@@ -31,7 +31,7 @@ function PostCard({ post, who, dark, t, services, locale }: { post: Post; who: D
           <AvatarPhoto who={who} size={40} />
           <div className="min-w-0">
             <p className="flex items-center gap-1 font-semibold">
-              {post.name} <BadgeCheck className={cn("size-4", dark ? "text-vivid" : "text-ink")} />
+              {post.name} <BadgeCheck className={cn("size-4", dark ? "text-white" : "text-ink")} />
             </p>
             <p className={cn("text-12", dark ? "text-ink-muted" : "text-body")}>{post.time}</p>
           </div>
@@ -39,7 +39,7 @@ function PostCard({ post, who, dark, t, services, locale }: { post: Post; who: D
         <span
           className={cn(
             "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-12 font-medium",
-            dark ? "bg-white text-ink" : "border border-line bg-white text-ink",
+            dark ? "bg-white text-ink" : "bg-white text-ink",
           )}
         >
           <Icon className="size-3.5" /> {services[kind].title}
@@ -54,7 +54,7 @@ function PostCard({ post, who, dark, t, services, locale }: { post: Post; who: D
       <span
         className={cn(
           "inline-flex h-12 items-center justify-center gap-2 rounded-full font-medium",
-          dark ? "bg-white text-ink" : "bg-mint-strong text-ink",
+          dark ? "bg-white text-ink" : "bg-paper-strong text-ink",
         )}
       >
         <Lock className="size-4" /> <MessageCircle className="size-4" /> {t.message}
@@ -86,7 +86,7 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
 
         {/* toolbar (sample, not interactive) */}
         <div aria-hidden className="mt-10 flex flex-col items-center gap-3 lg:mt-12">
-          <div className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-mint p-1 [scrollbar-width:none]">
+          <div className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-paper p-1 [scrollbar-width:none]">
             <span className="inline-flex h-10 shrink-0 items-center rounded-full bg-ink px-4 text-14 font-medium text-white">{t.all}</span>
             {serviceKeys.map((key) => {
               const Icon = navIcons[key]
@@ -98,16 +98,16 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
             })}
           </div>
           <div className="flex flex-wrap justify-center gap-2 text-14 text-ink">
-            <span className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-body">
+            <span className="inline-flex h-10 items-center gap-2 rounded-full bg-paper px-4 text-body">
               <Search className="size-4" /> {t.search}
             </span>
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4">
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-paper px-4">
               {t.region} <ChevronDown className="size-4" />
             </span>
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4">
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-paper px-4">
               <SlidersHorizontal className="size-4" /> {t.sort}
             </span>
-            <span className="inline-flex h-10 items-center rounded-full bg-mint-strong px-4 text-12 font-semibold tracking-wide uppercase">
+            <span className="inline-flex h-10 items-center rounded-full bg-paper-strong px-4 text-12 font-semibold tracking-wide uppercase">
               {t.sample}
             </span>
           </div>
@@ -120,7 +120,7 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
         </ul>
 
         {/* the rest: blurred, behind the sign-up panel */}
-        <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-card border border-line bg-mint">
+        <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-card bg-paper">
           <ul aria-hidden className="divide-y divide-line self-start px-6 blur-[3px] select-none [grid-area:1/1]">
             {locked.map((post, i) => (
               <li key={post.title} className="flex items-center gap-4 py-5">
@@ -130,9 +130,9 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
               </li>
             ))}
           </ul>
-          <div className="flex items-center justify-center bg-mint/70 p-4 [grid-area:1/1] md:p-6">
-            <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card border border-line bg-white p-5 text-center shadow-lg shadow-black/5 md:flex-row md:text-left">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-vivid">
+          <div className="flex items-center justify-center bg-paper/70 p-4 [grid-area:1/1] md:p-6">
+            <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card bg-white p-5 text-center shadow-lg shadow-black/5 md:flex-row md:text-left">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white">
                 <Lock aria-hidden className="size-5" />
               </span>
               <div className="flex-1">
