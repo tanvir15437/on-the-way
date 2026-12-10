@@ -41,10 +41,10 @@ function Card({
 }) {
   return (
     <li className={cn("flex flex-col overflow-hidden rounded-tile bg-paper", className)}>
-      <div aria-hidden className="relative grid min-h-52 flex-1 place-items-center bg-dots p-6 text-ink">
+      <div aria-hidden className="relative grid min-h-48 flex-1 place-items-center bg-dots p-6 text-ink lg:min-h-0 lg:p-5">
         {visual}
       </div>
-      <div className="flex gap-4 p-6 pt-5">
+      <div className="flex gap-4 p-6 pt-5 lg:px-5 lg:pt-1 lg:pb-5">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink ring-1 ring-black/[0.05]">
           <Icon aria-hidden className="size-5" strokeWidth={1.8} />
         </span>
@@ -74,7 +74,7 @@ function VerifyVisual({ m }: { m: M }) {
   return (
     <div className="flex w-full max-w-xl items-center justify-center gap-5 sm:gap-8">
       {/* face scan */}
-      <div className="relative hidden aspect-[3/4] w-40 shrink-0 lg:w-52 overflow-hidden rounded-card shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] sm:block">
+      <div className="relative hidden aspect-[3/4] w-40 shrink-0 lg:w-44 overflow-hidden rounded-card shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] sm:block">
         <Image src={dummyPhotos.man1} alt="" fill sizes="13rem" className="object-cover" />
         <span className="absolute inset-3">
           {corners.map((c) => (
@@ -85,7 +85,7 @@ function VerifyVisual({ m }: { m: M }) {
       </div>
 
       {/* checklist */}
-      <div className={cn(panel, "w-full max-w-64 p-4 lg:max-w-72 lg:p-5")}>
+      <div className={cn(panel, "w-full max-w-64 p-4 lg:max-w-68")}>
         <div className="flex items-center gap-2.5">
           <AvatarPhoto who="man1" size={36} />
           <div className="min-w-0">
@@ -195,20 +195,20 @@ export function Trust({ t, locale }: { t: T; locale: Locale }) {
       <PageContainer>
         <HomeHeading id="trust-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-6">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-12">
           <Card
             icon={ShieldCheck}
             title={identity.title}
             desc={identity.desc}
             visual={<VerifyVisual m={t.mock} />}
-            className="md:col-span-2 lg:col-span-4 lg:row-span-2"
+            className="md:col-span-2 lg:col-span-7 lg:row-span-2"
           />
-          <Card icon={MessageCircle} title={chat.title} desc={chat.desc} visual={<ChatVisual m={t.mock} />} className="lg:col-span-2" />
-          <Card icon={Star} title={ratings.title} desc={ratings.desc} visual={<RatingVisual m={t.mock} />} className="lg:col-span-2" />
-          <Card icon={LifeBuoy} title={report.title} desc={report.desc} visual={<ReportVisual m={t.mock} />} className="lg:col-span-3" />
+          <Card icon={MessageCircle} title={chat.title} desc={chat.desc} visual={<ChatVisual m={t.mock} />} className="lg:col-span-5" />
+          <Card icon={Star} title={ratings.title} desc={ratings.desc} visual={<RatingVisual m={t.mock} />} className="lg:col-span-5" />
+          <Card icon={LifeBuoy} title={report.title} desc={report.desc} visual={<ReportVisual m={t.mock} />} className="lg:col-span-6" />
 
           {/* banned list: dark tile */}
-          <li className="flex flex-col justify-between gap-8 rounded-tile bg-ink p-6 text-white sm:p-8 lg:col-span-3">
+          <li className="flex flex-col justify-between gap-8 rounded-tile bg-ink p-6 text-white sm:p-8 lg:col-span-6">
             <div>
               <span className="grid size-10 place-items-center rounded-full bg-ink-soft">
                 <Ban aria-hidden className="size-5" strokeWidth={1.8} />
