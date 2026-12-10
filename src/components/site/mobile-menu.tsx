@@ -98,13 +98,6 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
             <MenuLink key={l.href} link={l} />
           ))}
 
-          <div className="mx-3 mt-4 rounded-xl bg-surface p-3">
-            <p className="text-14 font-semibold">{nav.earnLabel}</p>
-            <div className="mt-1 flex flex-wrap gap-x-4">
-              <MenuLink link={nav.becomeWorker} className="px-0 text-primary" />
-              <MenuLink link={nav.becomeTraveller} className="px-0 text-primary" />
-            </div>
-          </div>
 
           <div className="mt-4 flex items-center gap-2 px-3">
             <SheetClose asChild>

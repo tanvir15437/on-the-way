@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight } from "lucide-react"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -94,15 +93,6 @@ export function DesktopNav({ nav }: { nav: NavData }) {
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 rounded-lg bg-surface px-3 py-2">
-                {[nav.becomeWorker, nav.becomeTraveller].map((l) => (
-                  <NavigationMenuLink asChild key={l.href}>
-                    <Link href={l.href} className="inline-flex min-h-tap items-center gap-1.5 text-14 font-semibold text-primary">
-                      {l.label} <ArrowRight aria-hidden className="size-4" />
-                    </Link>
-                  </NavigationMenuLink>
-                ))}
               </div>
             </div>
           </NavigationMenuContent>

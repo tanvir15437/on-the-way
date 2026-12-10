@@ -20,7 +20,7 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
     { name: "when", label: t.when, value: t.whenValue, icon: CalendarDays },
   ]
   return (
-    <form action={href(locale, "login")} className="rounded-tile bg-white p-3 shadow-[0_2px_6px_rgb(0_0_0/0.04),0_20px_50px_-16px_rgb(0_0_0/0.2)] ring-1 ring-black/[0.04] sm:p-4">
+    <form action={href(locale, "login")} className="rounded-tile bg-white p-3 shadow-[0_1px_3px_rgb(0_0_0/0.04),0_8px_24px_-14px_rgb(0_0_0/0.14)] ring-1 ring-black/[0.05] sm:p-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <fieldset className="min-w-0">
           <legend className="sr-only">{t.label}</legend>

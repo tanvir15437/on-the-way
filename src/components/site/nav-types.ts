@@ -12,9 +12,6 @@ export type NavData = {
   faq: NavLink
   about: NavLink
   contact: NavLink
-  becomeWorker: NavLink
-  becomeTraveller: NavLink
-  earnLabel: string
   login: NavLink
   register: NavLink
   cta: NavLink
