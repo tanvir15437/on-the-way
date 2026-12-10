@@ -60,6 +60,7 @@ export function HomeHeading({
 const pillTones = {
   dark: { pill: "bg-ink text-white", circle: "bg-white text-ink" },
   light: { pill: "bg-white text-ink", circle: "bg-ink text-vivid" },
+  vivid: { pill: "bg-vivid text-ink", circle: "bg-white text-ink" },
 } as const
 
 /** Text that rolls up to a copy of itself on hover. The copy is hidden from screen readers. */

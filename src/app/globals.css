@@ -59,6 +59,8 @@
   --color-ink-line: var(--ink-line);
   --color-ink-muted: var(--ink-muted);
   --color-vivid: var(--vivid);
+  --color-vivid-deep: var(--vivid-deep);
+  --color-paper: var(--paper);
   --color-mint: var(--mint);
   --color-mint-strong: var(--mint-strong);
   --color-line: var(--line);
@@ -195,7 +197,9 @@
   --ink-soft: #1a1c1a;
   --ink-line: #262a27;
   --ink-muted: #c9d1cb; /* on ink: 12.2:1, on ink-soft: 11:1 */
-  --vivid: #02cd31; /* on ink: 8.8:1 */
+  --vivid: #02cd31; /* on ink: 8.8:1. Ink text on vivid: 8.8:1 */
+  --vivid-deep: #08702a; /* green text on light: 5.7:1 on paper, 6.2:1 on white */
+  --paper: #f3f5f4; /* light grey hero card */
   --mint: #f0fcf3;
   --mint-strong: #d0f2d9;
   --line: #e5ebe7;

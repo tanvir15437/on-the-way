@@ -89,6 +89,7 @@
     "hero": {
       "badge": "Verified members only",
       "title": "Someone is already going your way.",
+      "titleAccent": "going your way.",
       "subtitle": "Send documents with a traveller, share an empty seat, get small jobs done nearby, or have a flat checked before you move. Every member is verified.",
       "ctaPrimary": "Create free account",
       "ctaSecondary": "See how it works",
