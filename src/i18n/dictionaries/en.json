@@ -903,5 +903,118 @@
         }
       ]
     }
+  },
+  "findPage": {
+    "eyebrow": "Find",
+    "title": "Find a trip or a person nearby",
+    "subtitle": "Travellers already going your way, and verified people who do local work. Browse here; message them after you log in.",
+    "jump": {
+      "trips": "Trips",
+      "workers": "Workers"
+    },
+    "modes": {
+      "launch": "Launch",
+      "bus": "Bus",
+      "bike": "Bike",
+      "car": "Car"
+    },
+    "message": "Message",
+    "trips": {
+      "eyebrow": "Find trips",
+      "title": "Someone is already going your way",
+      "subtitle": "Launch, bus, bike or car. Ask a traveller to carry something, or take an empty seat.",
+      "items": [
+        {
+          "name": "Rafi",
+          "from": "Barishal",
+          "to": "Dhaka",
+          "mode": "launch",
+          "when": "Tomorrow · 8:00 PM",
+          "tag": "Can carry 2 kg",
+          "price": 150
+        },
+        {
+          "name": "Tanvir",
+          "from": "Barishal",
+          "to": "Patuakhali",
+          "mode": "bike",
+          "when": "Friday · 7:00 AM",
+          "tag": "1 seat free",
+          "price": 250
+        },
+        {
+          "name": "Sumaiya",
+          "from": "Barishal",
+          "to": "Dhaka",
+          "mode": "car",
+          "when": "Sunday · 6:30 AM",
+          "tag": "2 seats free",
+          "price": 600
+        },
+        {
+          "name": "Hasan",
+          "from": "Khulna",
+          "to": "Barishal",
+          "mode": "bus",
+          "when": "Today · 3:00 PM",
+          "tag": "Documents only",
+          "price": 120
+        },
+        {
+          "name": "Mitu",
+          "from": "Dhaka",
+          "to": "Barishal",
+          "mode": "launch",
+          "when": "Saturday · 9:00 PM",
+          "tag": "Can carry 5 kg",
+          "price": 200
+        },
+        {
+          "name": "Karim",
+          "from": "Faridpur",
+          "to": "Dhaka",
+          "mode": "bike",
+          "when": "Monday · 8:00 AM",
+          "tag": "1 seat free",
+          "price": 300
+        }
+      ]
+    },
+    "workers": {
+      "eyebrow": "Find workers",
+      "title": "Verified people near you",
+      "subtitle": "Electricians, cleaners, bazar helpers and locals who check flats, rated by the people they worked for.",
+      "jobs": "{n} jobs done",
+      "items": [
+        {
+          "name": "Nusrat",
+          "skill": "Electrician",
+          "area": "Nathullabad, Barishal",
+          "rating": 4.9,
+          "jobs": 32
+        },
+        {
+          "name": "Arif",
+          "skill": "Flat visits",
+          "area": "Mirpur, Dhaka",
+          "rating": 4.8,
+          "jobs": 18
+        },
+        {
+          "name": "Tanvir",
+          "skill": "Bazar and errands",
+          "area": "Sadar Road, Barishal",
+          "rating": 4.7,
+          "jobs": 54
+        },
+        {
+          "name": "Mitu",
+          "skill": "Home cleaning",
+          "area": "Band Road, Barishal",
+          "rating": 4.9,
+          "jobs": 41
+        }
+      ]
+    }
   }
 }

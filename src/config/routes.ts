@@ -10,8 +10,9 @@ export const routes = {
   ride: "/services/ride",
   tasks: "/services/tasks",
   flat: "/services/flat-visit",
-  workers: "/workers",
-  trips: "/trips",
+  find: "/find",
+  workers: "/find#workers",
+  trips: "/find#trips",
   safety: "/safety",
   bannedItems: "/safety#banned-items",
   fees: "/fees",
@@ -30,7 +31,7 @@ export const routes = {
   catFan: "/categories/fan-repair",
   catBazar: "/categories/bazar",
   catFlat: "/categories/flat-visit",
-  routeDhakaBarishal: "/trips?from=dhaka&to=barishal",
+  routeDhakaBarishal: "/find?from=dhaka&to=barishal#trips",
 } as const
 
 export type RouteKey = keyof typeof routes

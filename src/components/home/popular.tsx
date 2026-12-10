@@ -13,7 +13,7 @@ type Services = Dictionary["nav"]["serviceItems"]
  * Search card. A real GET form; results need an account, so it goes to log in.
  * Service tabs on top, then one rounded bar of fields that ends in the same pill button as the rest of the site.
  */
-function SearchBar({ t, services, locale }: { t: Search; services: Services; locale: Locale }) {
+export function SearchBar({ t, services, locale }: { t: Search; services: Services; locale: Locale }) {
   const fields = [
     { name: "from", label: t.from, value: t.fromValue, icon: MapPin },
     { name: "to", label: t.to, value: t.toValue, icon: Navigation },

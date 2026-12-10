@@ -18,13 +18,7 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
     label: n.label,
     brand: t.common.brand,
     services: { label: n.services, href: l("services") },
-    find: {
-      label: n.find,
-      items: [
-        { icon: "workers", label: n.findItems.workers.title, desc: n.findItems.workers.desc, href: l("workers") },
-        { icon: "trips", label: n.findItems.trips.title, desc: n.findItems.trips.desc, href: l("trips") },
-      ],
-    },
+    find: { label: n.find, href: l("find") },
     howItWorks: { label: n.howItWorks, href: l("howItWorks") },
     safety: { label: n.safety, href: l("safety") },
     fees: { label: n.fees, href: l("fees") },
@@ -43,7 +37,7 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
  * Mobile (<768): logo · [EN · Log in · ☰]
  * Tablet (768–1023): logo · [Services · Find · English · CTA · ☰]
  * Desktop (≥1024): logo · [Services · Find · How it works · Safety · English · Log in · CTA]
- * Services is a plain link to the services page. The bracketed part sits in a grey pill (reference: Aquora).
+ * Services and Find are plain links to their pages. The bracketed part sits in a grey pill (reference: Aquora).
  */
 export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
   const nav = buildNav(locale, t)

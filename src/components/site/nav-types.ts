@@ -4,7 +4,7 @@ export type NavLink = { label: string; href: string; desc?: string }
 export type NavData = {
   label: string
   services: NavLink
-  find: { label: string; items: (NavLink & { icon: "workers" | "trips" })[] }
+  find: NavLink
   howItWorks: NavLink
   safety: NavLink
   fees: NavLink

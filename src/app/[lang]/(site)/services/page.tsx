@@ -4,7 +4,8 @@ import { BadgeCheck } from "lucide-react"
 import { Faq } from "@/components/home/faq"
 import { FinalCta } from "@/components/home/final-cta"
 import { AvatarPhoto } from "@/components/shared/avatar-photo"
-import { CheckCircle, GhostPillLink, Kicker, PageContainer, PillLink } from "@/components/site/kit"
+import { CheckCircle, GhostPillLink, PageContainer, PillLink } from "@/components/site/kit"
+import { PageHero } from "@/components/site/page-hero"
 import { navIcons, serviceKeys } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
 import { serviceVisuals } from "@/config/services"
@@ -28,37 +29,21 @@ export default async function ServicesPage() {
 
   return (
     <div className="bg-white">
-      {/* hero: photo panel with the title over a dark fade */}
-      <section aria-labelledby="services-title" className="px-2 pt-2 sm:px-4 lg:px-6">
-        <div className="relative isolate overflow-hidden rounded-panel bg-ink">
-          <Image
-            src="/images/dummy/hero-travel.jpg"
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="-z-10 object-cover object-[32%_50%]"
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/70 to-ink/40 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/55 lg:to-ink/10" />
-          <PageContainer className="pt-24 pb-14 sm:pb-16 lg:pt-28 lg:pb-20">
-            <div className="max-w-2xl text-white">
-              <Kicker tone="dark">{s.eyebrow}</Kicker>
-              <h1 id="services-title" className="mt-4 type-hero text-balance">
-                {s.title}
-              </h1>
-              <p className="mt-5 max-w-xl text-18 text-ink-muted">{s.subtitle}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <PillLink href={href(locale, "register")} tone="light">
-                  {t.nav.cta}
-                </PillLink>
-                <GhostPillLink href={href(locale, "howItWorks")} tone="dark">
-                  {t.home.hero.ctaSecondary}
-                </GhostPillLink>
-              </div>
-            </div>
-          </PageContainer>
-        </div>
-      </section>
+      <PageHero
+        id="services-title"
+        kicker={s.eyebrow}
+        title={s.title}
+        subtitle={s.subtitle}
+        photo="/images/dummy/hero-travel.jpg"
+        photoPosition="32% 50%"
+      >
+        <PillLink href={href(locale, "register")} tone="light">
+          {t.nav.cta}
+        </PillLink>
+        <GhostPillLink href={href(locale, "howItWorks")} tone="dark">
+          {t.home.hero.ctaSecondary}
+        </GhostPillLink>
+      </PageHero>
 
       {/* services: one card each; on desktop each card sticks a little lower, so they stack */}
       <section aria-label={s.eyebrow} className="py-12 lg:py-16">

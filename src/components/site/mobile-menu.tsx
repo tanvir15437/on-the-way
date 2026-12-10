@@ -6,7 +6,6 @@ import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
-import { navIcons } from "./nav-icons"
 import type { NavData, NavLink } from "./nav-types"
 
 function MenuLink({ link, className }: { link: NavLink; className?: string }) {
@@ -20,10 +19,6 @@ function MenuLink({ link, className }: { link: NavLink; className?: string }) {
       </Link>
     </SheetClose>
   )
-}
-
-function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <p className="px-3 pt-4 pb-1 text-12 font-semibold text-muted-foreground">{children}</p>
 }
 
 /** Mobile + tablet menu (below 1024px). Full width on phones. */
@@ -56,27 +51,7 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
         </div>
 
         <nav aria-label={nav.label} className="px-1 pb-4">
-          <MenuLink link={nav.services} />
-
-          <GroupLabel>{nav.find.label}</GroupLabel>
-          <ul>
-            {nav.find.items.map((item) => {
-              const Icon = navIcons[item.icon]
-              return (
-                <li key={item.href}>
-                  <SheetClose asChild>
-                    <Link href={item.href} className="flex min-h-tap items-center gap-3 rounded-lg px-3 hover:bg-muted">
-                      <Icon aria-hidden className="size-5 text-primary" />
-                      <span className="text-16 font-medium">{item.label}</span>
-                    </Link>
-                  </SheetClose>
-                </li>
-              )
-            })}
-          </ul>
-
-          <div className="my-3 border-t" />
-          {[nav.howItWorks, nav.safety, nav.fees, nav.faq, nav.about, nav.contact].map((l) => (
+          {[nav.services, nav.find, nav.howItWorks, nav.safety, nav.fees, nav.faq, nav.about, nav.contact].map((l) => (
             <MenuLink key={l.href} link={l} />
           ))}
 
