@@ -17,24 +17,7 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
   return {
     label: n.label,
     brand: t.common.brand,
-    services: {
-      label: n.services,
-      items: [
-        { icon: "send", label: n.serviceItems.send.title, desc: n.serviceItems.send.desc, href: l("send") },
-        { icon: "ride", label: n.serviceItems.ride.title, desc: n.serviceItems.ride.desc, href: l("ride") },
-        { icon: "tasks", label: n.serviceItems.tasks.title, desc: n.serviceItems.tasks.desc, href: l("tasks") },
-        { icon: "flat", label: n.serviceItems.flat.title, desc: n.serviceItems.flat.desc, href: l("flat") },
-      ],
-    },
-    popular: {
-      label: n.popular,
-      items: [
-        { label: n.popularItems.fan, href: l("catFan") },
-        { label: n.popularItems.bazar, href: l("catBazar") },
-        { label: n.popularItems.flat, href: l("catFlat") },
-        { label: n.popularItems.route, href: l("routeDhakaBarishal") },
-      ],
-    },
+    services: { label: n.services, href: l("services") },
     find: {
       label: n.find,
       items: [
@@ -60,7 +43,7 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
  * Mobile (<768): logo · [EN · Log in · ☰]
  * Tablet (768–1023): logo · [Services · Find · English · CTA · ☰]
  * Desktop (≥1024): logo · [Services · Find · How it works · Safety · English · Log in · CTA]
- * Wide (≥1280): + Earn with us. The bracketed part sits in a white pill (reference: Aquora).
+ * Services is a plain link to the services page. The bracketed part sits in a grey pill (reference: Aquora).
  */
 export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
   const nav = buildNav(locale, t)

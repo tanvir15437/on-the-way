@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config"
 export const routes = {
   home: "/",
   howItWorks: "/how-it-works",
+  services: "/services",
   send: "/services/send",
   ride: "/services/ride",
   tasks: "/services/tasks",

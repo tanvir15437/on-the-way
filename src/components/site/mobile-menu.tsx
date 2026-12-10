@@ -56,25 +56,7 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
         </div>
 
         <nav aria-label={nav.label} className="px-1 pb-4">
-          <GroupLabel>{nav.services.label}</GroupLabel>
-          <ul>
-            {nav.services.items.map((item) => {
-              const Icon = navIcons[item.icon]
-              return (
-                <li key={item.href}>
-                  <SheetClose asChild>
-                    <Link href={item.href} className="flex min-h-tap items-center gap-3 rounded-lg px-3 py-2 hover:bg-muted">
-                      <Icon aria-hidden className="size-5 text-primary" />
-                      <span>
-                        <span className="block text-16 font-medium">{item.label}</span>
-                        <span className="block text-14 text-muted-foreground">{item.desc}</span>
-                      </span>
-                    </Link>
-                  </SheetClose>
-                </li>
-              )
-            })}
-          </ul>
+          <MenuLink link={nav.services} />
 
           <GroupLabel>{nav.find.label}</GroupLabel>
           <ul>
@@ -97,7 +79,6 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
           {[nav.howItWorks, nav.safety, nav.fees, nav.faq, nav.about, nav.contact].map((l) => (
             <MenuLink key={l.href} link={l} />
           ))}
-
 
           <div className="mt-4 flex items-center gap-2 px-3">
             <SheetClose asChild>

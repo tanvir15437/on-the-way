@@ -61,42 +61,14 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
 }
 
 /**
- * Tablet: Services + Find. Desktop (≥1024): + How it works + Safety.
- * Dropdowns open on click/tap and keyboard, not hover only (Radix handles both).
+ * Tablet: Services (link) + Find. Desktop (≥1024): + How it works + Safety.
+ * The Find dropdown opens on click/tap and keyboard, not hover only (Radix handles both).
  */
 export function DesktopNav({ nav }: { nav: NavData }) {
   return (
     <NavigationMenu aria-label={nav.label} className="hidden md:flex">
       <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger className="rounded-full text-16">{nav.services.label}</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <div className="w-[min(40rem,calc(100vw-2rem))] p-2">
-              <div className="grid gap-1 lg:grid-cols-2">
-                {nav.services.items.map((item) => (
-                  <RichLink key={item.href} link={item} icon={item.icon} />
-                ))}
-              </div>
-              <div className="mt-2 border-t px-3 pt-3">
-                <p className="text-12 font-semibold text-muted-foreground">{nav.popular.label}</p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {nav.popular.items.map((p) => (
-                    <li key={p.href}>
-                      <NavigationMenuLink asChild>
-                        <Link
-                          href={p.href}
-                          className="inline-flex min-h-9 items-center rounded-full border px-3 text-14 hover:border-foreground/20 hover:bg-surface"
-                        >
-                          {p.label}
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+        <TopLink link={nav.services} />
 
         <NavigationMenuItem>
           <NavigationMenuTrigger className="rounded-full text-16">{nav.find.label}</NavigationMenuTrigger>
