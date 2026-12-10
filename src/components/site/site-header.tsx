@@ -55,19 +55,20 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
           <Logo />
         </Link>
 
-        {/* white pill with the nav and the main action (reference: Aquora) */}
-        <div className="ml-auto flex items-center gap-0.5 rounded-full bg-paper p-1 text-ink md:gap-1 md:pl-2">
+        {/* grey pill with the nav and the main action (reference: Aquora).
+            Every item: 14px side padding, 16px medium text, 4px apart. */}
+        <div className="ml-auto flex items-center gap-1 rounded-full bg-paper p-1 text-ink md:pl-2">
           <DesktopNav nav={nav} />
           <LanguageSwitch
             current={locale}
             label={t.common.switchLanguage}
             shortLabel={t.common.switchLanguageShort}
-            className="rounded-full px-3 md:px-3.5"
+            className="rounded-full px-3.5 text-16 font-medium has-data-[icon=inline-start]:pl-3.5"
           />
-          <Button asChild variant="ghost" className="rounded-full px-3 md:hidden lg:inline-flex lg:px-3.5">
+          <Button asChild variant="ghost" className="rounded-full px-3.5 text-16 font-medium md:hidden lg:inline-flex">
             <Link href={nav.login.href}>{nav.login.label}</Link>
           </Button>
-          <PillLink href={nav.cta.href} className="ml-1 hidden md:inline-flex">
+          <PillLink href={nav.cta.href} className="ml-2 hidden md:inline-flex">
             {nav.cta.label}
           </PillLink>
           <MobileMenu

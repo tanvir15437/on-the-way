@@ -23,7 +23,7 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
           aria-current={active ? "page" : undefined}
           className={cn(
             navigationMenuTriggerStyle(),
-            "rounded-full text-16",
+            "rounded-full px-3.5 text-16",
             active && "underline decoration-2 underline-offset-8 decoration-primary",
           )}
         >
@@ -40,7 +40,7 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
 export function DesktopNav({ nav }: { nav: NavData }) {
   return (
     <NavigationMenu aria-label={nav.label} className="hidden md:flex">
-      <NavigationMenuList>
+      <NavigationMenuList className="gap-1">
         <TopLink link={nav.services} />
 
         <TopLink link={nav.find} />
