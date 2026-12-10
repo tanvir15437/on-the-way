@@ -332,18 +332,19 @@
   }
 }
 
-/* Green line that fills as the How it works steps scroll past. Static (full) without scroll timelines. */
-@keyframes grow-y {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+/* Scan line moving over the face photo (trust section). Stopped for reduced motion. */
+@keyframes scan {
+  0%, 100% { top: 8%; }
+  50% { top: 88%; }
 }
-@utility timeline-fill {
-  transform-origin: top;
-  @supports (animation-timeline: view()) {
-    animation: grow-y linear both;
-    animation-timeline: view();
-    animation-range: entry 30% cover 60%;
-  }
+@utility animate-scan {
+  animation: scan 3.2s var(--ease-calm) infinite;
+}
+
+/* Faint dot grid behind product mocks. */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(15 17 15 / 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
 /* Endless sideways strip (popular routes). Paused for reduced motion. */
@@ -355,7 +356,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee, .animate-scan { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

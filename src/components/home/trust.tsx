@@ -1,133 +1,232 @@
 import Image from "next/image"
-import { Ban, BadgeCheck, Check, EyeOff, Fingerprint, LifeBuoy, MessageCircle, ScanFace, ShieldCheck, Star } from "lucide-react"
-import { AvatarPhoto } from "@/components/shared/avatar-photo"
+import {
+  ArrowLeftRight,
+  Ban,
+  BadgeCheck,
+  Check,
+  EyeOff,
+  Fingerprint,
+  LifeBuoy,
+  MessageCircle,
+  ScanFace,
+  ShieldCheck,
+  Star,
+} from "lucide-react"
+import { AvatarPhoto, dummyPhotos } from "@/components/shared/avatar-photo"
 import { HomeHeading, PageContainer, PillLink } from "@/components/site/kit"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
+import { cn } from "@/lib/utils"
 
 type T = Dictionary["home"]["trust"]
+type M = T["mock"]
 
-const icons = [ShieldCheck, MessageCircle, Star, LifeBuoy]
+/** White "app window" used by every mock: soft ring + shadow so it lifts off the grey card. */
+const panel = "rounded-card bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-12px_rgb(0_0_0/0.18)] ring-1 ring-black/[0.04]"
 
-/** One small mock per trust feature, in the same order as `items`. */
-function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
-  if (i === 0)
-    return (
-      <div className="rounded-lg bg-white p-3">
-        <div className="flex items-center gap-2">
-          <AvatarPhoto who="man1" size={28} />
-          <p className="flex items-center gap-1 text-14 font-semibold">
-            {m.name} <BadgeCheck className="size-4" />
-          </p>
+/** Bento card: product visual on a dot grid, then icon, title and text. */
+function Card({
+  icon: Icon,
+  title,
+  desc,
+  visual,
+  className,
+}: {
+  icon: typeof ShieldCheck
+  title: string
+  desc: string
+  visual: React.ReactNode
+  className?: string
+}) {
+  return (
+    <li className={cn("flex flex-col overflow-hidden rounded-tile bg-paper", className)}>
+      <div aria-hidden className="relative grid min-h-52 flex-1 place-items-center bg-dots p-6 text-ink">
+        {visual}
+      </div>
+      <div className="flex gap-4 p-6 pt-5">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink ring-1 ring-black/[0.05]">
+          <Icon aria-hidden className="size-5" strokeWidth={1.8} />
+        </span>
+        <div>
+          <h3 className="text-20 font-semibold tracking-heading text-ink">{title}</h3>
+          <p className="mt-1 text-16 text-body">{desc}</p>
         </div>
-        <ul className="mt-2.5 grid gap-1.5 text-12">
-          {[
-            [Fingerprint, m.nid],
-            [ScanFace, m.face],
-            [BadgeCheck, m.approved],
-          ].map(([Icon, label]) => {
-            const I = Icon as typeof Fingerprint
-            return (
-              <li key={label as string} className="flex items-center gap-2 rounded-md bg-paper px-2 py-1.5">
-                <I className="size-3.5 text-body" />
-                <span className="flex-1">{label as string}</span>
-                <Check className="size-3.5 text-success" />
-              </li>
-            )
-          })}
+      </div>
+    </li>
+  )
+}
+
+const corners = [
+  "top-0 left-0 border-t-2 border-l-2",
+  "top-0 right-0 border-t-2 border-r-2",
+  "bottom-0 left-0 border-b-2 border-l-2",
+  "right-0 bottom-0 border-r-2 border-b-2",
+]
+
+/** Face photo in a scan frame next to the verification checklist. */
+function VerifyVisual({ m }: { m: M }) {
+  const checks = [
+    [Fingerprint, m.nid],
+    [ScanFace, m.face],
+    [BadgeCheck, m.approved],
+  ] as const
+  return (
+    <div className="flex w-full max-w-xl items-center justify-center gap-5 sm:gap-8">
+      {/* face scan */}
+      <div className="relative hidden aspect-[3/4] w-40 shrink-0 lg:w-52 overflow-hidden rounded-card shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] sm:block">
+        <Image src={dummyPhotos.man1} alt="" fill sizes="13rem" className="object-cover" />
+        <span className="absolute inset-3">
+          {corners.map((c) => (
+            <span key={c} className={cn("absolute size-5 rounded-[3px] border-white", c)} />
+          ))}
+        </span>
+        <span className="absolute inset-x-3 top-1/2 h-0.5 rounded-full bg-white/90 shadow-[0_0_12px_2px_rgb(255_255_255/0.7)] motion-safe:animate-scan" />
+      </div>
+
+      {/* checklist */}
+      <div className={cn(panel, "w-full max-w-64 p-4 lg:max-w-72 lg:p-5")}>
+        <div className="flex items-center gap-2.5">
+          <AvatarPhoto who="man1" size={36} />
+          <div className="min-w-0">
+            <p className="flex items-center gap-1 text-14 font-semibold">
+              {m.name} <BadgeCheck className="size-4" />
+            </p>
+            <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-paper-strong">
+              <div className="h-full w-full rounded-full bg-ink" />
+            </div>
+          </div>
+        </div>
+        <ul className="mt-4 grid gap-2">
+          {checks.map(([Icon, label]) => (
+            <li key={label} className="flex items-center gap-2.5 text-12">
+              <span className="grid size-7 place-items-center rounded-full bg-paper">
+                <Icon className="size-3.5 text-body" />
+              </span>
+              <span className="flex-1 font-medium">{label}</span>
+              <span className="grid size-5 place-items-center rounded-full bg-success-soft">
+                <Check className="size-3 text-success" />
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
-    )
-  if (i === 1)
-    return (
-      <div className="grid gap-2">
-        <p className="max-w-[90%] rounded-lg rounded-bl-sm bg-white px-3 py-2 text-12">{m.chat}</p>
-        <p className="flex items-center gap-1.5 self-start rounded-full bg-ink px-2.5 py-1 text-12 text-white">
-          <EyeOff className="size-3.5 text-white" /> {m.hidden}
-        </p>
-      </div>
-    )
-  if (i === 2)
-    return (
-      <div className="rounded-lg bg-white p-3">
-        <div className="flex gap-0.5">
-          {Array.from({ length: 5 }, (_, k) => (
-            <Star key={k} className="size-4 fill-ink text-ink" />
-          ))}
-        </div>
-        <p className="mt-2 flex items-center gap-1.5 text-12 font-medium">
-          <Check className="size-3.5 text-success" /> {m.rating}
-        </p>
-      </div>
-    )
+    </div>
+  )
+}
+
+function ChatVisual({ m }: { m: M }) {
   return (
-    <div className="rounded-lg bg-white p-3">
-      <p className="flex items-center gap-2 text-12 font-semibold">
-        <LifeBuoy className="size-4" /> {m.report}
-      </p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-strong">
-        <div className="h-full w-2/3 rounded-full bg-ink" />
+    <div className={cn(panel, "w-full max-w-72 p-3")}>
+      <div className="flex items-center gap-2 border-b border-line pb-2.5">
+        <AvatarPhoto who="man3" size={28} />
+        <p className="flex-1 text-14 font-semibold">{m.name}</p>
+        <span className="flex items-center gap-1 text-12 text-body tabular-nums">
+          <EyeOff className="size-3.5" /> ••• ••••
+        </span>
       </div>
-      <p className="mt-1.5 text-12 text-body">{m.reportStatus}</p>
+      <p className="mt-3 max-w-[85%] rounded-lg rounded-bl-sm bg-paper px-3 py-2 text-12">{m.chat}</p>
+      <p className="mt-2 ml-auto flex w-fit items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-12 font-medium text-white">
+        <EyeOff className="size-3.5" /> {m.hidden}
+      </p>
+    </div>
+  )
+}
+
+function RatingVisual({ m }: { m: M }) {
+  const side = (who: "man2" | "woman1") => (
+    <div className={cn(panel, "flex flex-col items-center gap-2 px-4 py-3")}>
+      <AvatarPhoto who={who} size={36} />
+      <div className="flex gap-0.5">
+        {Array.from({ length: 5 }, (_, k) => (
+          <Star key={k} className="size-3.5 fill-ink text-ink" />
+        ))}
+      </div>
+    </div>
+  )
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex items-center gap-3">
+        {side("man2")}
+        <span className="grid size-8 place-items-center rounded-full bg-white text-ink ring-1 ring-black/[0.05]">
+          <ArrowLeftRight className="size-4" />
+        </span>
+        {side("woman1")}
+      </div>
+      <p className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-12 font-medium ring-1 ring-black/[0.05]">
+        <Check className="size-3.5 text-success" /> {m.rating}
+      </p>
+    </div>
+  )
+}
+
+function ReportVisual({ m }: { m: M }) {
+  return (
+    <div className={cn(panel, "w-full max-w-80 p-4")}>
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 place-items-center rounded-full bg-paper">
+          <LifeBuoy className="size-4" />
+        </span>
+        <p className="flex-1 text-14 font-semibold">{m.report}</p>
+        <span className="relative flex size-2.5">
+          <span className="absolute inline-flex size-full rounded-full bg-ink/40 motion-safe:animate-ping" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-ink" />
+        </span>
+      </div>
+      {/* three-part progress: received, reviewing, resolved */}
+      <div className="mt-4 grid grid-cols-3 gap-1.5">
+        <span className="h-1.5 rounded-full bg-ink" />
+        <span className="h-1.5 rounded-full bg-ink/50" />
+        <span className="h-1.5 rounded-full bg-paper-strong" />
+      </div>
+      <p className="mt-2.5 text-12 text-body">{m.reportStatus}</p>
     </div>
   )
 }
 
 /**
- * Reference: Aquora "Why choose us". Heading, 2×2 feature cards and a dark card with the
- * banned list on the left; a photo on the right that stays in view while the cards scroll.
+ * Trust & safety as a SaaS-style bento grid: each feature shows a small product screen
+ * on a faint dot grid. Identity gets the big tile; the banned list closes the grid in dark.
  */
 export function Trust({ t, locale }: { t: T; locale: Locale }) {
+  const [identity, chat, ratings, report] = t.items
   return (
     <section id="trust" aria-labelledby="trust-title" className="py-12 lg:py-16">
-      <PageContainer className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-        <div>
-          <HomeHeading id="trust-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} align="start" />
+      <PageContainer>
+        <HomeHeading id="trust-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {t.items.map((item, i) => {
-              const Icon = icons[i]
-              return (
-                <li key={item.title} className="flex flex-col rounded-card bg-paper p-6">
-                  <Icon aria-hidden className="size-7 text-ink" strokeWidth={1.6} />
-                  <h3 className="font-sans mt-5 text-24 font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-2 flex-1 text-16 text-body">{item.desc}</p>
-                  <div aria-hidden className="mt-5 text-ink">
-                    <TrustMock i={i} m={t.mock} />
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-6">
+          <Card
+            icon={ShieldCheck}
+            title={identity.title}
+            desc={identity.desc}
+            visual={<VerifyVisual m={t.mock} />}
+            className="md:col-span-2 lg:col-span-4 lg:row-span-2"
+          />
+          <Card icon={MessageCircle} title={chat.title} desc={chat.desc} visual={<ChatVisual m={t.mock} />} className="lg:col-span-2" />
+          <Card icon={Star} title={ratings.title} desc={ratings.desc} visual={<RatingVisual m={t.mock} />} className="lg:col-span-2" />
+          <Card icon={LifeBuoy} title={report.title} desc={report.desc} visual={<ReportVisual m={t.mock} />} className="lg:col-span-3" />
 
-          <div className="mt-4 rounded-card bg-ink p-6 text-white sm:p-7">
-            <p className="flex items-center gap-2 text-24 font-semibold">
-              <Ban aria-hidden className="size-6 text-white" /> {t.banned.title}
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {t.banned.items.map((b) => (
-                <li key={b} className="rounded-full bg-ink-soft px-3.5 py-1.5 text-14 text-ink-muted">
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <PillLink href={href(locale, "safety")} tone="light" className="mt-7">
+          {/* banned list: dark tile */}
+          <li className="flex flex-col justify-between gap-8 rounded-tile bg-ink p-6 text-white sm:p-8 lg:col-span-3">
+            <div>
+              <span className="grid size-10 place-items-center rounded-full bg-ink-soft">
+                <Ban aria-hidden className="size-5" strokeWidth={1.8} />
+              </span>
+              <h3 className="mt-5 text-20 font-semibold tracking-heading">{t.banned.title}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {t.banned.items.map((b) => (
+                  <li key={b} className="flex items-center gap-1.5 rounded-full bg-ink-soft px-3 py-1.5 text-14 text-ink-muted">
+                    <Ban aria-hidden className="size-3.5 opacity-70" /> {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <PillLink href={href(locale, "safety")} tone="light" className="self-start">
               {t.cta}
             </PillLink>
-          </div>
-        </div>
-
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[16/10] lg:sticky lg:top-28 lg:aspect-[4/5] lg:self-start">
-          <Image src="/images/dummy/hero-travel.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 95vw" className="object-cover object-[32%_50%]" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent" />
-          <p
-            aria-hidden
-            className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-14 font-semibold text-ink backdrop-blur"
-          >
-            <BadgeCheck className="size-4" /> {t.mock.approved}
-          </p>
-        </div>
+          </li>
+        </ul>
       </PageContainer>
     </section>
   )
