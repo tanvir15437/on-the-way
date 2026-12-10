@@ -1,14 +1,21 @@
+"use client"
+
+import Image from "next/image"
 import { BadgeCheck, Check, ChevronDown, Fingerprint, MessagesSquare, ScanFace, SquarePen, UserRoundCheck } from "lucide-react"
-import { AvatarPhoto } from "@/components/shared/avatar-photo"
+import { AvatarPhoto, dummyPhotos, type DummyPerson } from "@/components/shared/avatar-photo"
 import { HomeHeading, PageContainer, PillLink } from "@/components/site/kit"
 import { href } from "@/config/routes"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { formatNumber } from "@/lib/money"
+import { cn } from "@/lib/utils"
+import { useScrollSteps } from "./use-scroll-steps"
 
 type T = Dictionary["home"]["how"]
 
 const stepIcons = [UserRoundCheck, SquarePen, MessagesSquare]
+/** Centre photo per step (DUMMY people until real member photos exist). */
+const stepPeople: DummyPerson[] = ["woman1", "man1", "woman2"]
 
 function Field({ label, value, select }: { label: string; value: string; select?: boolean }) {
   return (
@@ -21,7 +28,7 @@ function Field({ label, value, select }: { label: string; value: string; select?
   )
 }
 
-/** Small product mock per step, on a light grey panel inside the dark card. */
+/** Small product mock per step. Sits on a light grey panel. */
 function StepMock({ step, m }: { step: number; m: T["mock"] }) {
   if (step === 0)
     return (
@@ -72,49 +79,199 @@ function StepMock({ step, m }: { step: number; m: T["mock"] }) {
   )
 }
 
+function stepNumber(i: number, locale: Locale) {
+  return `${formatNumber(0, locale)}${formatNumber(i + 1, locale)}`
+}
+
 /**
- * Dark rounded panel (reference: Aquora "How it works"): sticky heading on the left,
- * steps on a green timeline on the right. The line fills as the steps scroll past.
+ * Centre visual: the person for the active step inside two mild dashed rings,
+ * with the step's icon on a badge below the photo.
+ */
+function Orbit({ active }: { active: number }) {
+  return (
+    <div aria-hidden className="relative aspect-square w-full">
+      <div className="absolute inset-0 rounded-full border border-dashed border-ink/15" />
+      <div className="absolute inset-[11%] rounded-full border border-dashed border-ink/15" />
+      <div className="absolute inset-[22%] overflow-hidden rounded-full bg-paper">
+        {stepPeople.map((p, k) => (
+          <Image
+            key={p}
+            src={dummyPhotos[p]}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 18rem, 1px"
+            className={cn(
+              "object-cover object-top transition-[opacity,scale] duration-1000 ease-(--ease-calm)",
+              active === k ? "scale-100 opacity-100" : "scale-110 opacity-0",
+            )}
+          />
+        ))}
+      </div>
+      <div className="absolute bottom-[15%] left-1/2 grid size-14 -translate-x-1/2 rounded-full bg-ink text-white ring-6 ring-white">
+        {stepIcons.map((Icon, k) => (
+          <Icon
+            key={k}
+            strokeWidth={1.8}
+            className={cn(
+              "size-6 place-self-center transition-[opacity,scale] duration-500 [grid-area:1/1]",
+              active === k ? "scale-100 opacity-100" : "scale-50 opacity-0",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Progress stepper: all three steps in order, the line fills as the visitor scrolls. */
+function Stepper({ t, active, locale, goTo }: { t: T; active: number; locale: Locale; goTo: (i: number) => void }) {
+  const n = t.steps.length
+  return (
+    <ol className="relative mx-auto grid w-full max-w-3xl grid-cols-3">
+      {/* line between the first and last dot: grey track + dark fill */}
+      <span aria-hidden className="absolute top-[1.375rem] right-[16.67%] left-[16.67%] h-0.5 rounded-full bg-paper-strong" />
+      <span
+        aria-hidden
+        className="absolute top-[1.375rem] right-[16.67%] left-[16.67%] h-0.5 origin-left rounded-full bg-ink transition-transform duration-700 ease-(--ease-calm)"
+        style={{ transform: `scaleX(${active / (n - 1)})` }}
+      />
+      {t.steps.map((s, i) => {
+        const done = i < active
+        const current = i === active
+        return (
+          <li key={s.title} className="relative flex justify-center">
+            <button
+              type="button"
+              onClick={() => goTo(i)}
+              aria-current={current ? "step" : undefined}
+              className="group flex cursor-pointer flex-col items-center gap-3 rounded-card px-2 text-center"
+            >
+              <span
+                className={cn(
+                  "grid size-11 place-items-center rounded-full text-14 font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-500",
+                  done && "bg-ink text-white",
+                  current && "bg-ink text-white ring-6 ring-paper-strong",
+                  !done && !current && "bg-white text-body ring-1 ring-line group-hover:text-ink",
+                )}
+              >
+                {done ? <Check aria-hidden className="size-5" /> : formatNumber(i + 1, locale)}
+              </span>
+              <span
+                className={cn(
+                  "text-16 font-medium transition-colors duration-500",
+                  current ? "text-ink" : "text-body group-hover:text-ink",
+                )}
+              >
+                {s.title}
+              </span>
+            </button>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+/**
+ * How it works. Desktop: the stage sticks under the header while the page scrolls through
+ * a tall track. A stepper shows all three steps in order and fills as you scroll; below it
+ * the active step's text (left), its person (centre) and its app screen (right) change together.
+ * Phones and tablets: steps stacked, each with its app screen.
  */
 export function HowItWorks({ t, locale }: { t: T; locale: Locale }) {
-  return (
-    <section id="how-it-works" aria-labelledby="how-title" className="rounded-panel bg-ink py-20 text-white lg:py-28">
-      <PageContainer className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <HomeHeading id="how-title" kicker={t.eyebrow} title={t.title} align="start" tone="dark" />
-          <PillLink href={href(locale, "howItWorks")} tone="light" className="mt-9">
-            {t.cta}
-          </PillLink>
-        </div>
+  const n = t.steps.length
+  const { track, active, goTo } = useScrollSteps(n)
 
-        <ol className="relative grid gap-5 pl-9 sm:pl-12">
-          {/* timeline: grey track + green fill */}
-          <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-ink-line" />
-          <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-white/70 timeline-fill" />
+  return (
+    <section id="how-it-works" aria-labelledby="how-title" className="py-12 lg:pt-16 lg:pb-10">
+      <PageContainer className="flex flex-col items-center">
+        <HomeHeading id="how-title" kicker={t.eyebrow} title={t.title} />
+      </PageContainer>
+
+      {/* phones and tablets: plain stacked steps */}
+      <PageContainer className="mt-12 lg:hidden">
+        <ol className="grid gap-4 md:grid-cols-3">
           {t.steps.map((s, i) => {
             const Icon = stepIcons[i]
             return (
-              <li key={s.title} className="relative">
-                <span aria-hidden className="absolute top-7 -left-9 size-[15px] rounded-full bg-white ring-4 ring-ink sm:-left-12" />
-                <div className="rounded-card bg-ink-soft p-6 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <Icon aria-hidden className="size-8 text-white" strokeWidth={1.6} />
-                    <span className="text-14 font-semibold text-ink-muted tabular-nums">
-                      {formatNumber(0, locale)}
-                      {formatNumber(i + 1, locale)}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-24 font-semibold">{s.title}</h3>
-                  <p className="mt-3 text-16 text-ink-muted lg:text-18">{s.desc}</p>
-                  <div aria-hidden className="mt-6 rounded-lg bg-paper p-4 text-ink sm:p-5">
-                    <StepMock step={i} m={t.mock} />
-                  </div>
+              <li key={s.title} className="rounded-card bg-paper p-5">
+                <span className="flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-full bg-ink text-white">
+                    <Icon aria-hidden className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span className="text-14 font-semibold text-body tabular-nums">{stepNumber(i, locale)}</span>
+                </span>
+                <h3 className="font-sans mt-5 text-24 font-semibold tracking-heading text-ink">{s.title}</h3>
+                <p className="mt-2 text-16 text-body">{s.desc}</p>
+                <div aria-hidden className="mt-5 rounded-lg bg-white/70 p-3 text-ink">
+                  <StepMock step={i} m={t.mock} />
                 </div>
               </li>
             )
           })}
         </ol>
+        <PillLink href={href(locale, "howItWorks")} className="mt-8">
+          {t.cta}
+        </PillLink>
       </PageContainer>
+
+      {/* desktop: the stage (one fixed size) sticks under the header; track = 3 stages tall.
+          Stepper on top; below it the active step's text, the person and the app screen; the link last. */}
+      <div ref={track} className="mt-10 hidden [--stage:min(calc(100svh-5rem),56rem)] [--track:calc(var(--stage)*3)] lg:block lg:h-(--track)">
+        <div className="sticky top-20 h-(--stage) py-6">
+          <PageContainer className="flex h-full flex-col">
+            <Stepper t={t} active={active} locale={locale} goTo={goTo} />
+
+            <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-10 xl:gap-16">
+              {/* left: what this step is */}
+              <div className="grid">
+                {t.steps.map((s, i) => (
+                  <div
+                    key={s.title}
+                    inert={active !== i}
+                    className={cn(
+                      "self-center transition-[opacity,translate] duration-700 ease-(--ease-calm) [grid-area:1/1]",
+                      active === i ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
+                    )}
+                  >
+                    <p className="text-14 font-semibold text-body tabular-nums">
+                      {stepNumber(i, locale)} / {stepNumber(n - 1, locale)}
+                    </p>
+                    <h3 className="mt-3 font-display text-40 leading-[1.05] font-semibold text-ink">{s.title}</h3>
+                    <p className="mt-4 max-w-sm text-18 text-body">{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* centre: the person */}
+              <div className="w-(--orbit) [--orbit:min(calc(var(--stage)-16rem),30rem)]">
+                <Orbit active={active} />
+              </div>
+
+              {/* right: what it looks like in the app */}
+              <div aria-hidden className="grid justify-items-end">
+                {t.steps.map((s, i) => (
+                  <div
+                    key={s.title}
+                    className={cn(
+                      "w-full max-w-[19rem] self-center rounded-tile bg-white p-3 shadow-[0_18px_50px_-18px_rgb(0_0_0/0.25)] transition-[opacity,translate] duration-700 ease-(--ease-calm) [grid-area:1/1]",
+                      active === i ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
+                    )}
+                  >
+                    <div className="rounded-card bg-paper p-4 text-ink">
+                      <StepMock step={i} m={t.mock} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <PillLink href={href(locale, "howItWorks")} className="mt-6 self-center">
+              {t.cta}
+            </PillLink>
+          </PageContainer>
+        </div>
+      </div>
     </section>
   )
 }

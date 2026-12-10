@@ -1,6 +1,5 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Image from "next/image"
 import { BadgeCheck } from "lucide-react"
 import { AvatarPhoto } from "@/components/shared/avatar-photo"
@@ -11,15 +10,9 @@ import { serviceVisuals } from "@/config/services"
 import type { Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { cn } from "@/lib/utils"
+import { useScrollSteps } from "./use-scroll-steps"
 
 type T = Dictionary["home"]["services"]
-
-const desktopQuery = "(min-width: 64rem)"
-function subscribeDesktop(onChange: () => void) {
-  const mq = window.matchMedia(desktopQuery)
-  mq.addEventListener("change", onChange)
-  return () => mq.removeEventListener("change", onChange)
-}
 
 /**
  * Service list (reference: Aquora "Our Services"), driven by scroll on desktop:
@@ -29,60 +22,18 @@ function subscribeDesktop(onChange: () => void) {
  * Phones and tablets show every row open, one after another.
  */
 export function Services({ t, locale }: { t: T; locale: Locale }) {
-  const track = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(0)
-  const desktop = useSyncExternalStore(
-    subscribeDesktop,
-    () => window.matchMedia(desktopQuery).matches,
-    () => false,
-  )
   const n = serviceKeys.length
-
-  // Which row is open = how far the page has scrolled through the track.
-  useEffect(() => {
-    if (!desktop) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const el = track.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const room = rect.height - window.innerHeight
-      const progress = room > 0 ? Math.min(Math.max(-rect.top / room, 0), 1) : 0
-      setActive(Math.min(n - 1, Math.floor(progress * n)))
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-      cancelAnimationFrame(frame)
-    }
-  }, [desktop, n])
-
-  // Title buttons (keyboard and mouse) scroll to that row's stretch of the track.
-  const goTo = (i: number) => {
-    const el = track.current
-    if (!el || !desktop) return
-    const top = el.getBoundingClientRect().top + window.scrollY
-    const room = el.offsetHeight - window.innerHeight
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({ top: top + ((i + 0.5) / n) * room, behavior: smooth ? "smooth" : "auto" })
-  }
+  const { track, active, desktop, goTo } = useScrollSteps(n)
 
   return (
-    <section id="services" aria-labelledby="services-title" className="pt-12 pb-16 lg:pt-16 lg:pb-12">
+    <section id="services" aria-labelledby="services-title" className="py-12 lg:pt-8 lg:pb-10">
       <PageContainer>
         <HomeHeading id="services-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
       </PageContainer>
 
-      {/* scroll track: 3 screens tall on desktop */}
-      <div ref={track} className="mt-12 lg:mt-14 lg:h-[300vh]">
-        <div className="lg:sticky lg:top-20 lg:flex lg:h-[calc(100svh-5rem)] lg:flex-col lg:py-6">
+            {/* stage: fills the screen under the header (at most 56rem, so rows never get huge); track = 3 stages tall */}
+      <div ref={track} className="mt-12 [--stage:min(calc(100svh-5rem),56rem)] [--track:calc(var(--stage)*3)] lg:mt-14 lg:h-(--track)">
+        <div className="lg:sticky lg:top-20 lg:flex lg:h-(--stage) lg:flex-col lg:py-6">
           <PageContainer className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
             <ul className="border-t border-line lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
               {serviceKeys.map((key, i) => {
@@ -107,7 +58,7 @@ export function Services({ t, locale }: { t: T; locale: Locale }) {
                             aria-expanded={isOpen}
                             aria-controls={panelId}
                             onClick={() => goTo(i)}
-                            className="flex w-full items-center gap-3 rounded-lg text-left text-24 font-semibold tracking-heading text-ink lg:cursor-pointer lg:text-32"
+                            className="flex w-full items-center gap-3 rounded-lg text-left text-24 font-semibold tracking-heading text-ink lg:cursor-pointer lg:text-32 lg:font-display"
                           >
                             <Icon
                               aria-hidden

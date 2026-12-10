@@ -1,21 +1,27 @@
 import type { Metadata, Viewport } from "next"
-import { Figtree, Noto_Sans_Bengali } from "next/font/google"
+import { Instrument_Sans, Noto_Sans_Bengali, Phudu } from "next/font/google"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { locales } from "@/i18n/config"
 import { getDictionary, getLocale } from "@/i18n/dictionaries"
 import "../globals.css"
 
-// Bangla: Noto Sans Bengali (built into Android, works everywhere). Latin: Figtree.
-// The stack in globals.css lists Figtree first; Bangla text falls through to Noto.
+// Bangla: Noto Sans Bengali (built into Android, works everywhere).
+// Latin: Instrument Sans for text below 32px, Phudu for display sizes (32px and up).
+// The stacks in globals.css list the Latin font first; Bangla text falls through to Noto.
 const bangla = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-bangla",
   display: "swap",
 })
-const latin = Figtree({
+const latin = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-latin",
+  display: "swap",
+})
+const display = Phudu({
+  subsets: ["latin"],
+  variable: "--font-phudu",
   display: "swap",
 })
 
@@ -45,7 +51,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale()
   return (
-    <html lang={locale} className={`${bangla.variable} ${latin.variable}`}>
+    <html lang={locale} className={`${bangla.variable} ${latin.variable} ${display.variable}`}>
       <body className="min-h-dvh">
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster position="top-center" />

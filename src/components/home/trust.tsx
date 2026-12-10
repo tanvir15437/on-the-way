@@ -80,7 +80,7 @@ function TrustMock({ i, m }: { i: number; m: T["mock"] }) {
  */
 export function Trust({ t, locale }: { t: T; locale: Locale }) {
   return (
-    <section id="trust" aria-labelledby="trust-title" className="py-16 lg:py-24">
+    <section id="trust" aria-labelledby="trust-title" className="py-12 lg:py-16">
       <PageContainer className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
         <div>
           <HomeHeading id="trust-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} align="start" />
@@ -91,7 +91,7 @@ export function Trust({ t, locale }: { t: T; locale: Locale }) {
               return (
                 <li key={item.title} className="flex flex-col rounded-card bg-paper p-6">
                   <Icon aria-hidden className="size-7 text-ink" strokeWidth={1.6} />
-                  <h3 className="mt-5 text-24 font-semibold text-ink">{item.title}</h3>
+                  <h3 className="font-sans mt-5 text-24 font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 flex-1 text-16 text-body">{item.desc}</p>
                   <div aria-hidden className="mt-5 text-ink">
                     <TrustMock i={i} m={t.mock} />

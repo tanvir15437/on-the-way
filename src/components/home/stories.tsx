@@ -13,7 +13,7 @@ const people: DummyPerson[] = ["woman1", "man3", "man2"]
  */
 export function Stories({ t, exampleLabel }: { t: Dictionary["home"]["stories"]; exampleLabel: string }) {
   return (
-    <section aria-labelledby="stories-title" className="py-16 lg:py-24">
+    <section aria-labelledby="stories-title" className="py-12 lg:py-16">
       <PageContainer>
         <HomeHeading id="stories-title" kicker={t.eyebrow} title={t.title} subtitle={t.note} />
         <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16 lg:gap-6">

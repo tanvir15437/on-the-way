@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                 <span className="flex size-10 items-center justify-center rounded-lg bg-foreground text-14 font-semibold text-background tabular-nums">
                   {formatNumber(i + 1, locale)}
                 </span>
-                <h3 className="mt-6 text-20 font-semibold">{step.title}</h3>
+                <h3 className="font-sans mt-6 text-20 font-semibold">{step.title}</h3>
                 <p className="mt-2 text-muted-foreground">{step.desc}</p>
               </li>
             ))}
@@ -120,7 +120,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                   <span className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
                     <F aria-hidden className="size-5" />
                   </span>
-                  <h3 className="mt-5 text-20 font-semibold">{f.title}</h3>
+                  <h3 className="font-sans mt-5 text-20 font-semibold">{f.title}</h3>
                   <p className="mt-2 text-muted-foreground">{f.desc}</p>
                 </li>
               )

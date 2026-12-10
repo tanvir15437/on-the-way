@@ -67,13 +67,15 @@
   --color-body: var(--body);
 
   /* ---------- type ----------
-   * Latin: Figtree. Bangla: Noto Sans Bengali (Android's own Bangla font).
-   * Figtree is listed FIRST: it has no Bengali glyphs, so Bangla text falls
+   * Latin: Instrument Sans (text), Phudu (32px and up). Bangla: Noto Sans Bengali (Android's own Bangla font).
+   * The Latin fonts are listed FIRST: they have no Bengali glyphs, so Bangla text falls
    * through to Noto. (Noto Sans Bengali also ships Latin glyphs, so putting it first
    * would render English in Noto.)
    */
   --font-sans: var(--font-latin), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  /* 32px and up (headings, big numbers). Use `font-display` on raw text-32+ sizes. */
+  --font-display: var(--font-phudu), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Only these four weights exist. */
@@ -253,21 +255,22 @@
  * body 16, small 14, caption 12, micro 10 stay the same everywhere.
  */
 @utility type-display {
-  @apply text-40 font-semibold tracking-display;
+  @apply text-40 font-semibold tracking-display font-display;
   @media (width >= 48rem) { @apply text-56; }
   @media (width >= 64rem) { @apply text-72; }
 }
 @utility type-h1 {
-  @apply text-32 font-semibold tracking-display;
+  @apply text-32 font-semibold tracking-display font-display;
   @media (width >= 48rem) { @apply text-48; }
   @media (width >= 64rem) { @apply text-64; }
 }
 @utility type-h2 {
   @apply text-24 font-semibold tracking-heading;
-  @media (width >= 48rem) { @apply text-32; }
+  @media (width >= 48rem) { @apply text-32 font-display; }
   @media (width >= 64rem) { @apply text-48; }
 }
 @utility type-h3 {
+  /* stays on the text font: h3s are often set smaller (cards, FAQ). Add font-display when one is 32px+. */
   @apply text-20 font-semibold tracking-heading;
   @media (width >= 48rem) { @apply text-24; }
   @media (width >= 64rem) { @apply text-32; }
@@ -287,9 +290,11 @@
  * Home roles (reference: Aquora). Tight Latin line height; Bangla gets more room (see :lang(bn)).
  *            mobile   tablet   desktop
  * hero         40       56       64
- * section      32       40       40
+ * section      32       40       56
+ * Both use the display font (Phudu); section subtitles are 18.
  */
 @utility type-hero {
+  font-family: var(--font-display);
   font-size: var(--text-40);
   line-height: var(--lh-hero, 1.1);
   font-weight: 600;
@@ -298,11 +303,13 @@
   @media (width >= 64rem) { font-size: var(--text-64); }
 }
 @utility type-section {
+  font-family: var(--font-display);
   font-size: var(--text-32);
   line-height: var(--lh-section, 1.2);
   font-weight: 600;
   letter-spacing: var(--ls-heading, -0.02em);
   @media (width >= 48rem) { font-size: var(--text-40); }
+  @media (width >= 64rem) { font-size: var(--text-56); }
 }
 @utility type-small { @apply text-14; }
 @utility type-caption { @apply text-12; }

@@ -72,7 +72,7 @@ const sampleEn = "Where you cannot go"
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-4 border-t py-8">
-      <h2 className="text-20 font-semibold">{title}</h2>
+      <h2 className="font-sans text-20 font-semibold">{title}</h2>
       {children}
     </section>
   )
@@ -88,7 +88,7 @@ export default async function DesignSystemPage() {
       <header className="flex items-center justify-between gap-4 py-6">
         <div>
           <p className="text-14 font-medium text-primary">{t.common.brand}</p>
-          <h1 className="text-24 font-bold">Design system</h1>
+          <h1 className="font-sans text-24 font-bold">Design system</h1>
           <p className="text-14 text-muted-foreground">Placeholder tokens from the brief, until the brand direction is chosen.</p>
         </div>
         <LanguageSwitch current={locale} label={t.common.switchLanguage} />

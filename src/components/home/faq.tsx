@@ -18,7 +18,7 @@ export function Faq({ t, locale }: { t: Dictionary["home"]["faq"]; locale: Local
   }
 
   return (
-    <section aria-labelledby="faq-title" className="py-16 lg:py-24">
+    <section aria-labelledby="faq-title" className="py-12 lg:py-16">
       <PageContainer>
         <HomeHeading id="faq-title" kicker={t.eyebrow} title={t.title} />
 

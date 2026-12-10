@@ -48,7 +48,7 @@ function PostCard({ post, who, dark, t, services, locale }: { post: Post; who: D
 
       <div>
         <p className="text-18 leading-snug font-semibold">{post.title}</p>
-        <p className="mt-4 text-48 leading-none font-semibold tracking-heading tabular-nums">{formatTaka(post.price * 100, locale)}</p>
+        <p className="mt-4 font-display text-48 leading-none font-semibold tracking-heading tabular-nums">{formatTaka(post.price * 100, locale)}</p>
       </div>
 
       <span
@@ -80,7 +80,7 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
   const locked = t.posts.slice(3)
 
   return (
-    <section id="board" aria-labelledby="board-title" className="py-16 lg:py-24">
+    <section id="board" aria-labelledby="board-title" className="py-12 lg:py-16">
       <PageContainer>
         <HomeHeading id="board-title" kicker={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 

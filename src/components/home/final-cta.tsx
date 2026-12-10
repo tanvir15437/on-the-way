@@ -8,7 +8,7 @@ import type { Dictionary } from "@/i18n/dictionaries"
 /** Dark rounded panel, text left and photo right (reference: Aquora CTA). Dummy city photo. */
 export function FinalCta({ t, locale }: { t: Dictionary["home"]["finalCta"]; locale: Locale }) {
   return (
-    <section aria-labelledby="final-cta-title" className="pb-16 lg:pb-24">
+    <section aria-labelledby="final-cta-title" className="pb-12 lg:pb-16">
       <div className="rounded-panel bg-ink py-16 text-white lg:py-24">
         <PageContainer className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>

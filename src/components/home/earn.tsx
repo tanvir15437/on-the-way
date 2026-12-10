@@ -20,7 +20,7 @@ export function Earn({ t, locale }: { t: T; locale: Locale }) {
   const total = week.reduce((a, b) => a + b, 0)
   const max = Math.max(...week)
   return (
-    <section id="earn" aria-labelledby="earn-title" className="py-16 lg:py-24">
+    <section id="earn" aria-labelledby="earn-title" className="py-12 lg:py-16">
       <PageContainer>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
           <div>
@@ -64,7 +64,7 @@ export function Earn({ t, locale }: { t: T; locale: Locale }) {
                 <span className="mx-auto grid size-14 place-items-center rounded-full bg-paper text-ink">
                   <Icon aria-hidden className="size-6" strokeWidth={1.6} />
                 </span>
-                <h3 className="mt-5 text-24 font-semibold text-ink">{p.title}</h3>
+                <h3 className="font-sans mt-5 text-24 font-semibold text-ink">{p.title}</h3>
                 <p className="mx-auto mt-2 max-w-xs text-16 text-body">{p.desc}</p>
               </li>
             )

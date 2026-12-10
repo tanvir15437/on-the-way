@@ -1,4 +1,4 @@
-import { CalendarDays, Lock, MapPin, Navigation, Search } from "lucide-react"
+import { CalendarDays, Lock, MapPin, Navigation } from "lucide-react"
 import { PageContainer, PillButton } from "@/components/site/kit"
 import { navIcons, serviceKeys } from "@/components/site/nav-icons"
 import { href } from "@/config/routes"
@@ -20,7 +20,7 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
     { name: "when", label: t.when, value: t.whenValue, icon: CalendarDays },
   ]
   return (
-    <form action={href(locale, "login")} className="rounded-tile bg-white p-3 shadow-[0_8px_40px_-12px_rgb(0_0_0/0.12)] sm:p-4">
+    <form action={href(locale, "login")} className="rounded-tile bg-white p-3 shadow-[0_2px_6px_rgb(0_0_0/0.04),0_20px_50px_-16px_rgb(0_0_0/0.2)] ring-1 ring-black/[0.04] sm:p-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <fieldset className="min-w-0">
           <legend className="sr-only">{t.label}</legend>
@@ -45,7 +45,7 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
         </p>
       </div>
 
-      <div className="mt-3 flex flex-col gap-1 rounded-card border border-line p-1.5 md:flex-row md:items-center md:gap-0 md:rounded-full">
+      <div className="mt-3 flex flex-col gap-1 rounded-card border border-line p-1.5 md:flex-row md:py-2 md:pr-2.5 md:items-center md:gap-0 md:rounded-full">
         {fields.map(({ name, label, value, icon: Icon }, i) => (
           <label
             key={name}
@@ -64,10 +64,9 @@ function SearchBar({ t, services, locale }: { t: Search; services: Services; loc
             </span>
           </label>
         ))}
-        <PillButton type="submit" className="mt-1 justify-between md:mt-0 md:ml-2">
-          <span className="inline-flex items-center gap-2">
-            <Search aria-hidden className="size-4" /> {t.submit}
-          </span>
+        {/* same pill as every main button; a bit taller and with more room on the right */}
+        <PillButton type="submit" className="mt-1 min-h-12 justify-between gap-6 pr-1.5 pl-6 md:mt-0 md:ml-3">
+          {t.submit}
         </PillButton>
       </div>
     </form>
@@ -105,11 +104,11 @@ export function Popular({
   )
 
   return (
-    <section aria-labelledby="popular-title" className="pt-12 pb-8 lg:pt-16 lg:pb-12">
+    <section aria-labelledby="popular-title" className="pt-12 pb-6 lg:pt-16 lg:pb-8">
       <PageContainer>
         <SearchBar t={search} services={services} locale={locale} />
 
-        <h2 id="popular-title" className="mt-16 text-center text-18 font-medium text-ink lg:mt-20">
+        <h2 id="popular-title" className="font-sans mt-16 text-center text-18 font-medium text-ink lg:mt-20">
           {t.title}
         </h2>
         <div className="mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
