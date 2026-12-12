@@ -78,7 +78,7 @@ export default async function ContactPage() {
 
           <aside className="grid content-start gap-4 lg:pt-44">
             <nav aria-labelledby="quick-title" className="rounded-tile bg-paper p-6">
-              <h2 id="quick-title" className="text-20 font-semibold tracking-heading text-ink">
+              <h2 id="quick-title" className="font-sans text-20 font-semibold tracking-heading text-ink">
                 {p.quick.title}
               </h2>
               <ul className="mt-4 grid gap-2">

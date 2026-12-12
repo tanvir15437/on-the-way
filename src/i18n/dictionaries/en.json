@@ -1731,5 +1731,350 @@
         "max": 700
       }
     }
+  },
+  "portal": {
+    "user": {
+      "name": "Rafi",
+      "fullName": "Rafi Ahmed",
+      "role": "Verified member"
+    },
+    "nav": {
+      "label": "Account",
+      "search": "Search trips and tasks",
+      "newPost": "New post",
+      "groups": {
+        "main": "Main",
+        "money": "Money",
+        "account": "Account"
+      },
+      "items": {
+        "dashboard": "Dashboard",
+        "messages": "Messages",
+        "bookings": "Bookings",
+        "myPosts": "My posts",
+        "wallet": "Wallet",
+        "earnings": "Earnings",
+        "verification": "Verification",
+        "profile": "Profile",
+        "settings": "Settings"
+      },
+      "backToSite": "Back to site",
+      "logout": "Log out",
+      "toggle": "Show or hide the menu",
+      "notifications": "Notifications",
+      "profile": "Your profile"
+    },
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "hello": "Hello"
+    },
+    "demo": "Demo data. Nothing here is connected yet.",
+    "trend": {
+      "vsLastMonth": "vs last month"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "period": "Jan – Dec 2026",
+      "stats": [
+        {
+          "label": "Active bookings",
+          "value": "6",
+          "delta": "2",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "Completed",
+          "value": "48",
+          "delta": "18%",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "Earned this month",
+          "value": "7,450 tk",
+          "delta": "9%",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "Spent this month",
+          "value": "2,180 tk",
+          "delta": "12%",
+          "dir": "down",
+          "good": true
+        },
+        {
+          "label": "Your rating",
+          "value": "4.9",
+          "delta": "41 ratings",
+          "dir": "none",
+          "good": true
+        }
+      ],
+      "earnings": {
+        "title": "Earnings by month",
+        "caption": "What you kept after the 7% fee, in taka",
+        "months": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series": "Earned"
+      },
+      "status": {
+        "title": "Bookings this month",
+        "caption": "By status",
+        "total": "bookings"
+      },
+      "services": {
+        "title": "Completed by service",
+        "total": "Completed"
+      },
+      "upcoming": {
+        "title": "Coming up",
+        "seeAll": "See all",
+        "items": [
+          {
+            "title": "Carry documents to Dhaka",
+            "sub": "Send · Barishal → Dhaka",
+            "when": "Today, 8:00 PM",
+            "role": "You're carrying",
+            "status": "in_progress"
+          },
+          {
+            "title": "Fan repair at Nusrat's parents' home",
+            "sub": "Local task · Nathullabad",
+            "when": "Tomorrow, 10:00 AM",
+            "role": "You're doing it",
+            "status": "assigned"
+          },
+          {
+            "title": "Seat to Patuakhali with Tanvir",
+            "sub": "Ride · Barishal → Patuakhali",
+            "when": "Friday, 7:00 AM",
+            "role": "You requested",
+            "status": "funded"
+          },
+          {
+            "title": "Flat visit in Mirpur 10",
+            "sub": "Flat visit · Dhaka",
+            "when": "Saturday, 4:00 PM",
+            "role": "You requested",
+            "status": "awaiting_confirmation"
+          }
+        ]
+      }
+    },
+    "bookings": {
+      "title": "Bookings",
+      "subtitle": "Every trip, seat, task and visit you asked for or took on.",
+      "stats": {
+        "all": "All bookings",
+        "active": "Active",
+        "awaiting": "Waiting for your code",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "tabs": {
+        "all": "All"
+      },
+      "search": "Search by name, route or message",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "role": "Your role",
+      "anyRole": "Any role",
+      "roles": {
+        "requested": "You requested",
+        "doing": "You're doing it"
+      },
+      "sort": {
+        "recent": "Most recent",
+        "amount": "Highest amount"
+      },
+      "columns": {
+        "member": "Member",
+        "service": "Service",
+        "lastMessage": "Last message",
+        "where": "Route or area",
+        "when": "When",
+        "status": "Status",
+        "amount": "Amount",
+        "actions": "Actions"
+      },
+      "more": "More actions",
+      "show": "Show",
+      "perPage": "per page",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {n}",
+      "empty": "No bookings match these filters.",
+      "clear": "Clear filters",
+      "showing": "{from}–{to} of {total}",
+      "rows": [
+        {
+          "name": "Tanvir",
+          "phone": "017•• ••• 261",
+          "service": "ride",
+          "role": "requested",
+          "message": "The seat is yours. See you at 7!",
+          "messageAt": "Today, 10:30 AM",
+          "where": "Barishal → Patuakhali",
+          "when": "Fri, 7:00 AM",
+          "status": "funded",
+          "amount": 250
+        },
+        {
+          "name": "Nusrat",
+          "phone": "018•• ••• 114",
+          "service": "tasks",
+          "role": "doing",
+          "message": "The fan makes a noise and stops.",
+          "messageAt": "Today, 9:12 AM",
+          "where": "Nathullabad, Barishal",
+          "when": "Tomorrow, 10:00 AM",
+          "status": "assigned",
+          "amount": 400
+        },
+        {
+          "name": "Mitu",
+          "phone": "019•• ••• 732",
+          "service": "send",
+          "role": "doing",
+          "message": "Blue envelope, two certificates.",
+          "messageAt": "Today, 8:40 AM",
+          "where": "Barishal → Dhaka",
+          "when": "Today, 8:00 PM",
+          "status": "in_progress",
+          "amount": 150
+        },
+        {
+          "name": "Arif",
+          "phone": "017•• ••• 905",
+          "service": "flat",
+          "role": "requested",
+          "message": "Video call at 4? I'll be at the gate.",
+          "messageAt": "Yesterday, 6:05 PM",
+          "where": "Mirpur 10, Dhaka",
+          "when": "Sat, 4:00 PM",
+          "status": "awaiting_confirmation",
+          "amount": 500
+        },
+        {
+          "name": "Sumaiya",
+          "phone": "016•• ••• 448",
+          "service": "ride",
+          "role": "requested",
+          "message": "Two seats are free, AC car.",
+          "messageAt": "Yesterday, 2:30 PM",
+          "where": "Barishal → Dhaka",
+          "when": "Sun, 6:30 AM",
+          "status": "open",
+          "amount": 600
+        },
+        {
+          "name": "Jahid",
+          "phone": "015•• ••• 380",
+          "service": "tasks",
+          "role": "doing",
+          "message": "List is in the photo. Thanks!",
+          "messageAt": "10 Dec, 7:15 PM",
+          "where": "Sadar Road, Barishal",
+          "when": "10 Dec",
+          "status": "completed",
+          "amount": 250
+        },
+        {
+          "name": "Hasan",
+          "phone": "017•• ••• 562",
+          "service": "send",
+          "role": "requested",
+          "message": "Delivered. Receiver gave the code.",
+          "messageAt": "9 Dec, 5:40 PM",
+          "where": "Khulna → Barishal",
+          "when": "9 Dec",
+          "status": "completed",
+          "amount": 120
+        },
+        {
+          "name": "Shila",
+          "phone": "018•• ••• 019",
+          "service": "flat",
+          "role": "doing",
+          "message": "Report and photos are sent.",
+          "messageAt": "8 Dec, 1:20 PM",
+          "where": "Nilkhet, Dhaka",
+          "when": "8 Dec",
+          "status": "completed",
+          "amount": 400
+        },
+        {
+          "name": "Karim",
+          "phone": "019•• ••• 274",
+          "service": "ride",
+          "role": "doing",
+          "message": "Running late, sorry. Cancelling.",
+          "messageAt": "7 Dec, 7:50 AM",
+          "where": "Faridpur → Dhaka",
+          "when": "7 Dec",
+          "status": "cancelled",
+          "amount": 300
+        },
+        {
+          "name": "Rumana",
+          "phone": "016•• ••• 655",
+          "service": "tasks",
+          "role": "requested",
+          "message": "Rooms look great, thank you.",
+          "messageAt": "5 Dec, 4:10 PM",
+          "where": "Band Road, Barishal",
+          "when": "5 Dec",
+          "status": "completed",
+          "amount": 800
+        },
+        {
+          "name": "Sabbir",
+          "phone": "015•• ••• 843",
+          "service": "send",
+          "role": "doing",
+          "message": "Picked up at the bus stand.",
+          "messageAt": "3 Dec, 10:05 PM",
+          "where": "Khulna → Dhaka",
+          "when": "3 Dec",
+          "status": "completed",
+          "amount": 200
+        },
+        {
+          "name": "Imran",
+          "phone": "017•• ••• 128",
+          "service": "flat",
+          "role": "requested",
+          "message": "Water pressure is low on the 5th floor.",
+          "messageAt": "1 Dec, 5:30 PM",
+          "where": "Sonadanga, Khulna",
+          "when": "1 Dec",
+          "status": "completed",
+          "amount": 450
+        }
+      ],
+      "pagination": "Pages"
+    },
+    "soon": {
+      "title": "Coming next",
+      "desc": "This part of your account is being built. For now, see your dashboard and bookings.",
+      "dashboard": "Go to dashboard",
+      "bookings": "See bookings"
+    }
   }
 }

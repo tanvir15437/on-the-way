@@ -157,7 +157,7 @@ export async function ServicePage({ service: key }: { service: ServiceKey }) {
       {/* other services */}
       <nav aria-labelledby="others-title" className="pb-12 lg:pb-16">
         <PageContainer>
-          <h2 id="others-title" className="text-center text-18 font-medium text-ink">
+          <h2 id="others-title" className="font-sans text-center text-18 font-medium text-ink">
             {c.others}
           </h2>
           <ul className="mt-6 grid gap-3 lg:grid-cols-3">

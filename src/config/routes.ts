@@ -27,6 +27,16 @@ export const routes = {
   terms: "/terms",
   privacy: "/privacy",
   receive: "/how-it-works#receiving",
+  // Logged-in portal
+  dashboard: "/dashboard",
+  messages: "/messages",
+  bookings: "/bookings",
+  myPosts: "/my-posts",
+  wallet: "/wallet",
+  earnings: "/earnings",
+  verification: "/verification",
+  profile: "/profile",
+  settings: "/settings",
   // Popular shortcuts (placeholder slugs until categories come from the API)
   catFan: "/categories/fan-repair",
   catBazar: "/categories/bazar",

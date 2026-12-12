@@ -1731,5 +1731,350 @@
         "max": 700
       }
     }
+  },
+  "portal": {
+    "user": {
+      "name": "রাফি",
+      "fullName": "রাফি আহমেদ",
+      "role": "যাচাই-করা সদস্য"
+    },
+    "nav": {
+      "label": "অ্যাকাউন্ট",
+      "search": "যাত্রা বা কাজ খুঁজুন",
+      "newPost": "নতুন পোস্ট",
+      "groups": {
+        "main": "প্রধান",
+        "money": "টাকা",
+        "account": "অ্যাকাউন্ট"
+      },
+      "items": {
+        "dashboard": "ড্যাশবোর্ড",
+        "messages": "মেসেজ",
+        "bookings": "বুকিং",
+        "myPosts": "আমার পোস্ট",
+        "wallet": "ওয়ালেট",
+        "earnings": "আয়",
+        "verification": "যাচাই",
+        "profile": "প্রোফাইল",
+        "settings": "সেটিংস"
+      },
+      "backToSite": "সাইটে ফিরুন",
+      "logout": "লগআউট",
+      "toggle": "মেনু দেখান বা লুকান",
+      "notifications": "নোটিফিকেশন",
+      "profile": "আপনার প্রোফাইল"
+    },
+    "greeting": {
+      "morning": "শুভ সকাল",
+      "afternoon": "শুভ দুপুর",
+      "evening": "শুভ সন্ধ্যা",
+      "hello": "স্বাগতম"
+    },
+    "demo": "নমুনা তথ্য। এখানে কিছুই এখনো যুক্ত নয়।",
+    "trend": {
+      "vsLastMonth": "গত মাসের তুলনায়"
+    },
+    "dashboard": {
+      "title": "ড্যাশবোর্ড",
+      "period": "জানু – ডিসে ২০২৬",
+      "stats": [
+        {
+          "label": "চলমান বুকিং",
+          "value": "৬",
+          "delta": "২",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "শেষ হয়েছে",
+          "value": "৪৮",
+          "delta": "১৮%",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "এই মাসের আয়",
+          "value": "৭,৪৫০ টাকা",
+          "delta": "৯%",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "এই মাসের খরচ",
+          "value": "২,১৮০ টাকা",
+          "delta": "১২%",
+          "dir": "down",
+          "good": true
+        },
+        {
+          "label": "আপনার রেটিং",
+          "value": "৪.৯",
+          "delta": "৪১টি রেটিং",
+          "dir": "none",
+          "good": true
+        }
+      ],
+      "earnings": {
+        "title": "মাস অনুযায়ী আয়",
+        "caption": "৭% ফি বাদে আপনি যা পেয়েছেন, টাকায়",
+        "months": [
+          "জানু",
+          "ফেব্রু",
+          "মার্চ",
+          "এপ্রি",
+          "মে",
+          "জুন",
+          "জুলা",
+          "আগ",
+          "সেপ্টে",
+          "অক্টো",
+          "নভে",
+          "ডিসে"
+        ],
+        "series": "আয়"
+      },
+      "status": {
+        "title": "এই মাসের বুকিং",
+        "caption": "অবস্থা অনুযায়ী",
+        "total": "বুকিং"
+      },
+      "services": {
+        "title": "সেবা অনুযায়ী শেষ হওয়া",
+        "total": "শেষ হয়েছে"
+      },
+      "upcoming": {
+        "title": "সামনে যা আছে",
+        "seeAll": "সব দেখুন",
+        "items": [
+          {
+            "title": "ঢাকায় কাগজ নিয়ে যাওয়া",
+            "sub": "পাঠানো · বরিশাল → ঢাকা",
+            "when": "আজ, রাত ৮টা",
+            "role": "আপনি নিয়ে যাচ্ছেন",
+            "status": "in_progress"
+          },
+          {
+            "title": "নুসরাতের মা-বাবার বাসায় ফ্যান মেরামত",
+            "sub": "লোকাল কাজ · নথুল্লাবাদ",
+            "when": "আগামীকাল, সকাল ১০টা",
+            "role": "আপনি করছেন",
+            "status": "assigned"
+          },
+          {
+            "title": "তানভীরের সাথে পটুয়াখালীর সিট",
+            "sub": "রাইড · বরিশাল → পটুয়াখালী",
+            "when": "শুক্রবার, সকাল ৭টা",
+            "role": "আপনি চেয়েছেন",
+            "status": "funded"
+          },
+          {
+            "title": "মিরপুর ১০-এ বাসা দেখা",
+            "sub": "বাসা দেখা · ঢাকা",
+            "when": "শনিবার, বিকেল ৪টা",
+            "role": "আপনি চেয়েছেন",
+            "status": "awaiting_confirmation"
+          }
+        ]
+      }
+    },
+    "bookings": {
+      "title": "বুকিং",
+      "subtitle": "আপনার চাওয়া বা নেওয়া সব যাত্রা, সিট, কাজ আর ভিজিট।",
+      "stats": {
+        "all": "সব বুকিং",
+        "active": "চলমান",
+        "awaiting": "আপনার কোডের অপেক্ষায়",
+        "completed": "শেষ হয়েছে",
+        "cancelled": "বাতিল"
+      },
+      "tabs": {
+        "all": "সব"
+      },
+      "search": "নাম, রুট বা মেসেজ দিয়ে খুঁজুন",
+      "status": "অবস্থা",
+      "anyStatus": "যেকোনো অবস্থা",
+      "role": "আপনার ভূমিকা",
+      "anyRole": "যেকোনো ভূমিকা",
+      "roles": {
+        "requested": "আপনি চেয়েছেন",
+        "doing": "আপনি করছেন"
+      },
+      "sort": {
+        "recent": "সবচেয়ে নতুন",
+        "amount": "সবচেয়ে বেশি টাকা"
+      },
+      "columns": {
+        "member": "সদস্য",
+        "service": "সেবা",
+        "lastMessage": "শেষ মেসেজ",
+        "where": "রুট বা এলাকা",
+        "when": "কবে",
+        "status": "অবস্থা",
+        "amount": "টাকা",
+        "actions": "অ্যাকশন"
+      },
+      "more": "আরও অপশন",
+      "show": "দেখান",
+      "perPage": "প্রতি পাতায়",
+      "prev": "আগের পাতা",
+      "next": "পরের পাতা",
+      "page": "পাতা {n}",
+      "empty": "এই ফিল্টারে কোনো বুকিং নেই।",
+      "clear": "ফিল্টার মুছুন",
+      "showing": "{total}টির মধ্যে {from}–{to}",
+      "rows": [
+        {
+          "name": "তানভীর",
+          "phone": "০১৭•• ••• ২৬১",
+          "service": "ride",
+          "role": "requested",
+          "message": "সিটটা আপনার। ৭টায় দেখা হবে!",
+          "messageAt": "আজ, সকাল ১০:৩০",
+          "where": "বরিশাল → পটুয়াখালী",
+          "when": "শুক্র, সকাল ৭টা",
+          "status": "funded",
+          "amount": 250
+        },
+        {
+          "name": "নুসরাত",
+          "phone": "০১৮•• ••• ১১৪",
+          "service": "tasks",
+          "role": "doing",
+          "message": "ফ্যানে শব্দ হয় আর থেমে যায়।",
+          "messageAt": "আজ, সকাল ৯:১২",
+          "where": "নথুল্লাবাদ, বরিশাল",
+          "when": "আগামীকাল, সকাল ১০টা",
+          "status": "assigned",
+          "amount": 400
+        },
+        {
+          "name": "মিতু",
+          "phone": "০১৯•• ••• ৭৩২",
+          "service": "send",
+          "role": "doing",
+          "message": "নীল খাম, দুটো সার্টিফিকেট।",
+          "messageAt": "আজ, সকাল ৮:৪০",
+          "where": "বরিশাল → ঢাকা",
+          "when": "আজ, রাত ৮টা",
+          "status": "in_progress",
+          "amount": 150
+        },
+        {
+          "name": "আরিফ",
+          "phone": "০১৭•• ••• ৯০৫",
+          "service": "flat",
+          "role": "requested",
+          "message": "৪টায় ভিডিও কল? আমি গেটে থাকব।",
+          "messageAt": "গতকাল, সন্ধ্যা ৬:০৫",
+          "where": "মিরপুর ১০, ঢাকা",
+          "when": "শনি, বিকেল ৪টা",
+          "status": "awaiting_confirmation",
+          "amount": 500
+        },
+        {
+          "name": "সুমাইয়া",
+          "phone": "০১৬•• ••• ৪৪৮",
+          "service": "ride",
+          "role": "requested",
+          "message": "দুটো সিট খালি, এসি গাড়ি।",
+          "messageAt": "গতকাল, দুপুর ২:৩০",
+          "where": "বরিশাল → ঢাকা",
+          "when": "রবি, সকাল ৬:৩০",
+          "status": "open",
+          "amount": 600
+        },
+        {
+          "name": "জাহিদ",
+          "phone": "০১৫•• ••• ৩৮০",
+          "service": "tasks",
+          "role": "doing",
+          "message": "তালিকা ছবিতে আছে। ধন্যবাদ!",
+          "messageAt": "১০ ডিসে, সন্ধ্যা ৭:১৫",
+          "where": "সদর রোড, বরিশাল",
+          "when": "১০ ডিসে",
+          "status": "completed",
+          "amount": 250
+        },
+        {
+          "name": "হাসান",
+          "phone": "০১৭•• ••• ৫৬২",
+          "service": "send",
+          "role": "requested",
+          "message": "পৌঁছে গেছে। প্রাপক কোড দিয়েছেন।",
+          "messageAt": "৯ ডিসে, বিকেল ৫:৪০",
+          "where": "খুলনা → বরিশাল",
+          "when": "৯ ডিসে",
+          "status": "completed",
+          "amount": 120
+        },
+        {
+          "name": "শিলা",
+          "phone": "০১৮•• ••• ০১৯",
+          "service": "flat",
+          "role": "doing",
+          "message": "রিপোর্ট আর ছবি পাঠিয়েছি।",
+          "messageAt": "৮ ডিসে, দুপুর ১:২০",
+          "where": "নীলক্ষেত, ঢাকা",
+          "when": "৮ ডিসে",
+          "status": "completed",
+          "amount": 400
+        },
+        {
+          "name": "করিম",
+          "phone": "০১৯•• ••• ২৭৪",
+          "service": "ride",
+          "role": "doing",
+          "message": "দেরি হচ্ছে, দুঃখিত। বাতিল করছি।",
+          "messageAt": "৭ ডিসে, সকাল ৭:৫০",
+          "where": "ফরিদপুর → ঢাকা",
+          "when": "৭ ডিসে",
+          "status": "cancelled",
+          "amount": 300
+        },
+        {
+          "name": "রুমানা",
+          "phone": "০১৬•• ••• ৬৫৫",
+          "service": "tasks",
+          "role": "requested",
+          "message": "ঘরগুলো দারুণ লাগছে, ধন্যবাদ।",
+          "messageAt": "৫ ডিসে, বিকেল ৪:১০",
+          "where": "ব্যান্ড রোড, বরিশাল",
+          "when": "৫ ডিসে",
+          "status": "completed",
+          "amount": 800
+        },
+        {
+          "name": "সাব্বির",
+          "phone": "০১৫•• ••• ৮৪৩",
+          "service": "send",
+          "role": "doing",
+          "message": "বাস স্ট্যান্ড থেকে নিয়েছি।",
+          "messageAt": "৩ ডিসে, রাত ১০:০৫",
+          "where": "খুলনা → ঢাকা",
+          "when": "৩ ডিসে",
+          "status": "completed",
+          "amount": 200
+        },
+        {
+          "name": "ইমরান",
+          "phone": "০১৭•• ••• ১২৮",
+          "service": "flat",
+          "role": "requested",
+          "message": "৫ তলায় পানির চাপ কম।",
+          "messageAt": "১ ডিসে, বিকেল ৫:৩০",
+          "where": "সোনাডাঙ্গা, খুলনা",
+          "when": "১ ডিসে",
+          "status": "completed",
+          "amount": 450
+        }
+      ],
+      "pagination": "পাতা"
+    },
+    "soon": {
+      "title": "শীঘ্রই আসছে",
+      "desc": "অ্যাকাউন্টের এই অংশ তৈরি হচ্ছে। আপাতত আপনার ড্যাশবোর্ড আর বুকিং দেখুন।",
+      "dashboard": "ড্যাশবোর্ডে যান",
+      "bookings": "বুকিং দেখুন"
+    }
   }
 }

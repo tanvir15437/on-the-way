@@ -103,7 +103,7 @@ export default async function FaqPage() {
                   <MessageCircle aria-hidden className="size-5" strokeWidth={1.8} />
                 </span>
                 <div>
-                  <h2 className="text-20 font-semibold tracking-heading text-ink">{p.contact.title}</h2>
+                  <h2 className="font-sans text-20 font-semibold tracking-heading text-ink">{p.contact.title}</h2>
                   <p className="mt-1 text-16 text-body">{p.contact.desc}</p>
                 </div>
               </div>
