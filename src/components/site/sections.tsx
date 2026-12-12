@@ -97,7 +97,7 @@ export function BreakdownCard({
       </dl>
       <div className={cn("mt-5 flex items-baseline justify-between gap-4 border-t pt-5", dark ? "border-ink-line" : "border-black/10")}>
         <span className="text-18 font-semibold">{total.label}</span>
-        <span className="font-display text-32 leading-none font-semibold tabular-nums">{formatTaka(total.poisha, locale)}</span>
+        <span className="font-display text-32 leading-none font-semibold whitespace-nowrap tabular-nums">{formatTaka(total.poisha, locale)}</span>
       </div>
       {note && (
         <p className={cn("mt-5 flex gap-2 rounded-card p-3 text-14", dark ? "bg-ink-soft text-ink-muted" : "bg-white text-body")}>

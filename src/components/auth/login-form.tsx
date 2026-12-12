@@ -3,8 +3,13 @@
 import { useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
+import { PillButton } from "@/components/site/kit"
 import { CodeField, isValidPhone, normalizePhone, PhoneField, type AuthText } from "./fields"
+
+/** Auth page title: display font, smaller than a section title because it sits in a narrow column. */
+export const authTitle = "font-display text-32 leading-[1.1] font-semibold tracking-heading text-ink sm:text-40"
+/** Full-width pill with the label left and the arrow right. */
+export const authSubmit = "w-full justify-between"
 
 /**
  * Phone → 6-digit code → in. UI only: there is no API call yet, so the last
@@ -32,24 +37,24 @@ export function LoginForm({ t, registerHref }: { t: AuthText; registerHref: stri
 
   return (
     <div>
-      <h1 className="type-h2">{step === "phone" ? t.loginTitle : t.codeTitle}</h1>
-      <p className="mt-2 text-muted-foreground">
+      <h1 className={authTitle}>{step === "phone" ? t.loginTitle : t.codeTitle}</h1>
+      <p className="mt-3 text-18 text-body">
         {step === "phone" ? t.loginSubtitle : t.codeSent.replace("{phone}", normalizePhone(phone))}
       </p>
 
       {step === "phone" ? (
         <form onSubmit={submitPhone} noValidate className="mt-8 grid gap-6">
           <PhoneField t={t} value={phone} onChange={setPhone} error={error} />
-          <Button type="submit" size="lg" className="w-full">
+          <PillButton type="submit" className={authSubmit}>
             {t.sendCode}
-          </Button>
+          </PillButton>
         </form>
       ) : (
         <form onSubmit={submitCode} noValidate className="mt-8 grid gap-6">
           <CodeField t={t} value={code} onChange={setCode} error={error} />
-          <Button type="submit" size="lg" className="w-full">
+          <PillButton type="submit" className={authSubmit}>
             {t.verify}
-          </Button>
+          </PillButton>
           <div className="flex justify-between gap-4 text-14">
             <button
               type="button"
@@ -58,20 +63,20 @@ export function LoginForm({ t, registerHref }: { t: AuthText; registerHref: stri
                 setCode("")
                 setError(undefined)
               }}
-              className="min-h-tap font-medium text-muted-foreground hover:text-foreground"
+              className="min-h-tap font-medium text-body hover:text-ink"
             >
               {t.changeNumber}
             </button>
-            <button type="button" onClick={() => toast(t.demo)} className="min-h-tap font-medium text-primary">
+            <button type="button" onClick={() => toast(t.demo)} className="min-h-tap font-semibold text-ink underline underline-offset-4">
               {t.resend}
             </button>
           </div>
         </form>
       )}
 
-      <p className="mt-8 border-t pt-6 text-center text-14 text-muted-foreground">
+      <p className="mt-8 border-t border-line pt-6 text-center text-16 text-body">
         {t.noAccount}{" "}
-        <Link href={registerHref} className="font-semibold text-foreground underline underline-offset-4">
+        <Link href={registerHref} className="font-semibold text-ink underline underline-offset-4">
           {t.createAccount}
         </Link>
       </p>

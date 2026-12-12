@@ -71,7 +71,7 @@ function TripCard({ trip, who, f, locale }: { trip: Trip; who: DummyPerson; f: F
         </p>
         <div className="flex items-end justify-between gap-3 border-t border-line pt-4">
           <span className="rounded-full bg-white px-3 py-1 text-12 font-medium text-ink">{trip.tag}</span>
-          <span className="font-display text-32 leading-none font-semibold text-ink tabular-nums">{formatTaka(trip.price * 100, locale)}</span>
+          <span className="font-display text-24 leading-none font-semibold whitespace-nowrap text-ink tabular-nums lg:text-32">{formatTaka(trip.price * 100, locale)}</span>
         </div>
         <LockedMessage label={f.message} />
       </div>
@@ -162,7 +162,7 @@ export default async function FindPage() {
               ))}
             </ul>
             <div className="flex items-center justify-center bg-paper/70 p-4 [grid-area:1/1] md:p-6">
-              <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card bg-white p-5 text-center shadow-lg shadow-black/5 md:flex-row md:text-left">
+              <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card bg-white p-5 text-center shadow-lg shadow-black/5 lg:flex-row lg:text-left">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white">
                   <Lock aria-hidden className="size-5" />
                 </span>

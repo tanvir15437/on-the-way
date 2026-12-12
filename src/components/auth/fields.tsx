@@ -1,8 +1,6 @@
 "use client"
 
-import { Input } from "@/components/ui/input"
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
-import { Label } from "@/components/ui/label"
 import type { Dictionary } from "@/i18n/dictionaries"
 
 export type AuthText = Dictionary["auth"]
@@ -37,12 +35,13 @@ export function PhoneField({
 }) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor="phone">{t.phone}</Label>
-      <div className="flex">
-        <span className="inline-flex h-12 items-center rounded-l-lg border border-r-0 border-input bg-surface px-3 text-16 text-muted-foreground">
-          +88
-        </span>
-        <Input
+      <label htmlFor="phone" className="text-16 font-medium text-ink">
+        {t.phone}
+      </label>
+      {/* +88 sits inside the same rounded field, so it reads as one control */}
+      <div className="flex h-12 items-center rounded-card border border-input bg-white transition-[border-color,box-shadow] focus-within:border-ink focus-within:ring-3 focus-within:ring-ink/10 has-aria-invalid:border-danger has-aria-invalid:ring-danger/10">
+        <span className="flex h-full items-center border-r border-line pr-3 pl-4 text-16 font-medium text-body">+88</span>
+        <input
           id="phone"
           name="phone"
           type="tel"
@@ -53,10 +52,10 @@ export function PhoneField({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={!!error || undefined}
           aria-describedby={error ? "phone-error" : "phone-hint"}
-          className="h-12 rounded-l-none bg-card"
+          className="h-full min-w-0 flex-1 rounded-r-card bg-transparent px-3 text-16 text-ink outline-none placeholder:text-body/60"
         />
       </div>
-      {error ? <FieldError id="phone-error">{error}</FieldError> : <p id="phone-hint" className="text-14 text-muted-foreground">{t.phoneHint}</p>}
+      {error ? <FieldError id="phone-error">{error}</FieldError> : <p id="phone-hint" className="text-14 text-body">{t.phoneHint}</p>}
     </div>
   )
 }
@@ -74,7 +73,9 @@ export function CodeField({
 }) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor="code">{t.code}</Label>
+      <label htmlFor="code" className="text-16 font-medium text-ink">
+        {t.code}
+      </label>
       <InputOTP
         id="code"
         maxLength={6}
@@ -87,9 +88,15 @@ export function CodeField({
         aria-describedby={error ? "code-error" : undefined}
         autoFocus
       >
-        <InputOTPGroup className="w-full">
+        {/* six separate rounded boxes, same stroke and focus ring as the other fields */}
+        <InputOTPGroup className="w-full gap-2">
           {Array.from({ length: 6 }, (_, i) => (
-            <InputOTPSlot key={i} index={i} className="h-12 flex-1" aria-invalid={!!error || undefined} />
+            <InputOTPSlot
+              key={i}
+              index={i}
+              aria-invalid={!!error || undefined}
+              className="h-14 flex-1 rounded-card border bg-white text-20 text-ink first:rounded-card last:rounded-card data-[active=true]:border-ink data-[active=true]:ring-ink/10 aria-invalid:border-danger"
+            />
           ))}
         </InputOTPGroup>
       </InputOTP>

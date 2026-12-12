@@ -131,7 +131,7 @@ export function Board({ t, services, locale }: { t: T; services: Services; local
             ))}
           </ul>
           <div className="flex items-center justify-center bg-paper/70 p-4 [grid-area:1/1] md:p-6">
-            <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card bg-white p-5 text-center shadow-lg shadow-black/5 md:flex-row md:text-left">
+            <div className="flex w-full max-w-3xl flex-col items-center gap-5 rounded-card bg-white p-5 text-center shadow-lg shadow-black/5 lg:flex-row lg:text-left">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white">
                 <Lock aria-hidden className="size-5" />
               </span>
