@@ -4,13 +4,13 @@ import { useState } from "react"
 import Link from "next/link"
 import { Check, Fingerprint, Hourglass, ScanFace } from "lucide-react"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { PillButton } from "@/components/site/kit"
 import { navIcons, serviceKeys, type ServiceKey } from "@/components/site/nav-icons"
+import { fieldClass } from "@/components/site/form-kit"
 import type { Dictionary } from "@/i18n/dictionaries"
 import { cn } from "@/lib/utils"
 import { CodeField, FieldError, isValidPhone, normalizePhone, PhoneField, type AuthText } from "./fields"
+import { authSubmit, authTitle } from "./login-form"
 
 type Step = 0 | 1 | 2 | 3
 
@@ -65,44 +65,44 @@ export function RegisterForm({
   if (step === 3)
     return (
       <div>
-        <span className="flex size-12 items-center justify-center rounded-lg bg-success-soft text-success">
+        <span className="grid size-12 place-items-center rounded-full bg-paper text-success">
           <Check aria-hidden className="size-6" />
         </span>
-        <h1 className="mt-6 type-h2">{t.doneTitle}</h1>
-        <p className="mt-2 text-muted-foreground">{t.doneDesc}</p>
+        <h1 className={cn(authTitle, "mt-6")}>{t.doneTitle}</h1>
+        <p className="mt-3 text-18 text-body">{t.doneDesc}</p>
         <ol className="mt-8 grid gap-2">
           {t.doneSteps.map((s, i) => {
             const Icon = [Fingerprint, ScanFace, Hourglass][i]
             return (
-              <li key={s} className="flex items-center gap-3 rounded-lg border p-3">
-                <span className="flex size-9 items-center justify-center rounded-md bg-surface">
-                  <Icon aria-hidden className="size-4" />
+              <li key={s} className="flex items-center gap-3 rounded-card bg-paper p-3 text-16 text-ink">
+                <span className="grid size-10 place-items-center rounded-full bg-white ring-1 ring-black/[0.05]">
+                  <Icon aria-hidden className="size-4.5" />
                 </span>
                 {s}
               </li>
             )
           })}
         </ol>
-        <Button size="lg" className="mt-8 w-full" onClick={() => toast(t.demo)}>
+        <PillButton type="button" className={cn(authSubmit, "mt-8")} onClick={() => toast(t.demo)}>
           {t.startVerification}
-        </Button>
+        </PillButton>
       </div>
     )
 
   return (
     <div>
       {/* progress */}
-      <p className="text-14 font-medium text-muted-foreground">
+      <p className="text-14 font-medium text-body">
         {t.stepOf.replace("{n}", String(step + 1)).replace("{total}", String(total))} · {t.steps[step]}
       </p>
       <div aria-hidden className="mt-3 grid grid-cols-3 gap-1.5">
         {t.steps.map((s, i) => (
-          <span key={s} className={cn("h-1 rounded-full", i <= step ? "bg-foreground" : "bg-foreground/10")} />
+          <span key={s} className={cn("h-1 rounded-full transition-colors", i <= step ? "bg-ink" : "bg-ink/10")} />
         ))}
       </div>
 
-      <h1 className="mt-8 type-h2">{step === 0 ? t.registerTitle : step === 1 ? t.codeTitle : t.interestsTitle}</h1>
-      <p className="mt-2 text-muted-foreground">
+      <h1 className={cn(authTitle, "mt-8")}>{step === 0 ? t.registerTitle : step === 1 ? t.codeTitle : t.interestsTitle}</h1>
+      <p className="mt-3 text-18 text-body">
         {step === 0 ? t.registerSubtitle : step === 1 ? t.codeSent.replace("{phone}", normalizePhone(phone)) : t.interestsHint}
       </p>
 
@@ -110,40 +110,42 @@ export function RegisterForm({
         {step === 0 && (
           <>
             <div className="grid gap-2">
-              <Label htmlFor="first-name">{t.firstName}</Label>
-              <Input
+              <label htmlFor="first-name" className="text-16 font-medium text-ink">
+                {t.firstName}
+              </label>
+              <input
                 id="first-name"
                 autoComplete="given-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 aria-invalid={!!errors.name || undefined}
                 aria-describedby={errors.name ? "name-error" : "name-hint"}
-                className="h-12 bg-card"
+                className={cn(fieldClass, "h-12")}
               />
               {errors.name ? (
                 <FieldError id="name-error">{errors.name}</FieldError>
               ) : (
-                <p id="name-hint" className="text-14 text-muted-foreground">
+                <p id="name-hint" className="text-14 text-body">
                   {t.firstNameHint}
                 </p>
               )}
             </div>
             <PhoneField t={t} value={phone} onChange={setPhone} error={errors.phone} />
             <div className="grid gap-2">
-              <label className="flex min-h-tap cursor-pointer items-start gap-3 text-14">
+              <label className="flex min-h-tap cursor-pointer items-start gap-3 text-16 text-body">
                 <input
                   type="checkbox"
                   checked={agree}
                   onChange={(e) => setAgree(e.target.checked)}
                   aria-invalid={!!errors.agree || undefined}
                   aria-describedby={errors.agree ? "agree-error" : undefined}
-                  className="mt-0.5 size-5 shrink-0 accent-primary"
+                  className="mt-0.5 size-5 shrink-0 accent-ink"
                 />
                 <span>
                   <AgreeText
                     text={t.agree}
-                    terms={<Link href={links.terms} className="font-medium underline underline-offset-4">{t.terms}</Link>}
-                    privacy={<Link href={links.privacy} className="font-medium underline underline-offset-4">{t.privacy}</Link>}
+                    terms={<Link href={links.terms} className="font-semibold text-ink underline underline-offset-4">{t.terms}</Link>}
+                    privacy={<Link href={links.privacy} className="font-semibold text-ink underline underline-offset-4">{t.privacy}</Link>}
                   />
                 </span>
               </label>
@@ -164,24 +166,24 @@ export function RegisterForm({
                 <label
                   key={key}
                   className={cn(
-                    "flex min-h-tap cursor-pointer flex-col gap-3 rounded-lg border p-4 transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                    checked ? "bg-surface" : "hover:bg-surface/60",
+                    "flex min-h-tap cursor-pointer flex-col gap-3 rounded-card border p-4 transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ink/20",
+                    checked ? "border-ink bg-paper" : "border-line hover:bg-paper",
                   )}
                 >
                   <span className="flex items-center justify-between">
-                    <span className="flex size-9 items-center justify-center rounded-md bg-surface">
-                      <Icon aria-hidden className="size-4" />
+                    <span className={cn("grid size-10 place-items-center rounded-full", checked ? "bg-ink text-white" : "bg-paper text-ink")}>
+                      <Icon aria-hidden className="size-4.5" />
                     </span>
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => setInterests((v) => (checked ? v.filter((k) => k !== key) : [...v, key]))}
-                      className="size-5 accent-primary"
+                      className="size-5 accent-ink"
                     />
                   </span>
                   <span>
-                    <span className="block font-semibold">{services[key].title}</span>
-                    <span className="block text-14 text-muted-foreground">{services[key].desc}</span>
+                    <span className="block text-16 font-semibold text-ink">{services[key].title}</span>
+                    <span className="block text-14 text-body">{services[key].desc}</span>
                   </span>
                 </label>
               )
@@ -191,19 +193,23 @@ export function RegisterForm({
 
         <div className="flex gap-3">
           {step > 0 && (
-            <Button type="button" variant="outline" size="lg" onClick={() => setStep((s) => (s - 1) as Step)}>
+            <button
+              type="button"
+              onClick={() => setStep((s) => (s - 1) as Step)}
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 text-16 font-medium text-ink transition-colors hover:bg-paper"
+            >
               {t.back}
-            </Button>
+            </button>
           )}
-          <Button type="submit" size="lg" className="flex-1">
+          <PillButton type="submit" className={cn(authSubmit, "flex-1")}>
             {step === 0 ? t.continue : step === 1 ? t.verifyPhone : t.finish}
-          </Button>
+          </PillButton>
         </div>
       </form>
 
-      <p className="mt-8 border-t pt-6 text-center text-14 text-muted-foreground">
+      <p className="mt-8 border-t border-line pt-6 text-center text-16 text-body">
         {t.haveAccount}{" "}
-        <Link href={links.login} className="font-semibold text-foreground underline underline-offset-4">
+        <Link href={links.login} className="font-semibold text-ink underline underline-offset-4">
           {t.login}
         </Link>
       </p>
