@@ -2070,12 +2070,6 @@
       ],
       "pagination": "Pages"
     },
-    "soon": {
-      "title": "Coming next",
-      "desc": "This part of your account is being built. For now, see your dashboard and bookings.",
-      "dashboard": "Go to dashboard",
-      "bookings": "See bookings"
-    },
     "messages": {
       "title": "Messages",
       "subtitle": "Talk with the people you book with. Keep every deal here, so support can help if something goes wrong.",
@@ -2698,6 +2692,341 @@
       ],
       "pickedBy": "Picked: {name}",
       "doneBy": "Done by {name}"
+    },
+    "earnings": {
+      "title": "Earnings",
+      "subtitle": "What you made from tasks, trips and visits, after the 7% fee.",
+      "period": "Jan – Dec 2026",
+      "stats": {
+        "year": "Earned in 2026",
+        "month": "This month",
+        "jobs": "Jobs done",
+        "fees": "Fees paid (7%)"
+      },
+      "monthDelta": "33%",
+      "chart": {
+        "title": "Earnings by month",
+        "caption": "What you kept, in taka",
+        "series": "Earned"
+      },
+      "byService": {
+        "title": "By service",
+        "caption": "Earned in 2026, in taka"
+      },
+      "fee": {
+        "title": "How a payout is worked out",
+        "caption": "Example: a 500 tk task",
+        "price": "Task price",
+        "fee": "OnTheWay fee (7%)",
+        "you": "You get",
+        "note": "The person who booked pays their own 3% fee. It never comes out of your money."
+      },
+      "ready": {
+        "label": "Ready to withdraw",
+        "action": "Open wallet"
+      },
+      "jobs": {
+        "title": "Recent jobs",
+        "columns": {
+          "job": "Job",
+          "date": "Paid on",
+          "price": "Price",
+          "fee": "Fee",
+          "net": "You got"
+        },
+        "rows": [
+          {
+            "title": "Bazar for Jahid",
+            "service": "tasks",
+            "at": "10 Dec",
+            "price": 250
+          },
+          {
+            "title": "Flat visit for Shila",
+            "service": "flat",
+            "at": "8 Dec",
+            "price": 400
+          },
+          {
+            "title": "Fan repair for Rina",
+            "service": "tasks",
+            "at": "3 Dec",
+            "price": 500
+          },
+          {
+            "title": "Envelope to Dhaka for Mim",
+            "service": "send",
+            "at": "30 Nov",
+            "price": 150
+          },
+          {
+            "title": "Seat to Barishal for Nabil",
+            "service": "ride",
+            "at": "27 Nov",
+            "price": 300
+          },
+          {
+            "title": "Kitchen light for Lima",
+            "service": "tasks",
+            "at": "22 Nov",
+            "price": 350
+          }
+        ]
+      }
+    },
+    "verification": {
+      "title": "Verification",
+      "subtitle": "Verified members get more bookings. We check who you are once, and keep your documents private.",
+      "progress": "{done} of {total} done",
+      "level": {
+        "title": "Your level",
+        "current": "Verified member",
+        "next": "Finish the last steps to become a Trusted member."
+      },
+      "status": {
+        "done": "Verified",
+        "review": "In review",
+        "todo": "Not started"
+      },
+      "steps": [
+        {
+          "key": "phone",
+          "title": "Phone number",
+          "desc": "017•• ••• 261, checked with a code.",
+          "status": "done",
+          "action": ""
+        },
+        {
+          "key": "nid",
+          "title": "National ID (NID)",
+          "desc": "Front and back photo. The name must match your payout number.",
+          "status": "done",
+          "action": ""
+        },
+        {
+          "key": "selfie",
+          "title": "Selfie with your NID",
+          "desc": "So we know the NID is yours. Usually checked within a day.",
+          "status": "review",
+          "action": ""
+        },
+        {
+          "key": "address",
+          "title": "Address",
+          "desc": "A utility bill or rent agreement from the last 3 months.",
+          "status": "todo",
+          "action": "Upload"
+        },
+        {
+          "key": "contact",
+          "title": "Emergency contact",
+          "desc": "Someone we can call if something goes wrong on a trip.",
+          "status": "todo",
+          "action": "Add contact"
+        }
+      ],
+      "unlocks": {
+        "title": "What it unlocks",
+        "items": [
+          {
+            "title": "Carry parcels",
+            "desc": "Only verified members can carry things for others.",
+            "done": true
+          },
+          {
+            "title": "Higher withdrawal limits",
+            "desc": "Take out bigger amounts in one go.",
+            "done": true
+          },
+          {
+            "title": "Trusted badge",
+            "desc": "Shown on your profile and posts. People pick trusted members first.",
+            "done": false
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Your documents stay private",
+        "desc": "Only our verification team sees them. Other members see the badge, never your NID or address."
+      },
+      "uploaded": "Demo: nothing was uploaded."
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "This is what other members see before they book with you.",
+      "preview": {
+        "title": "How others see you",
+        "verified": "Verified member",
+        "since": "Member since March 2025",
+        "rating": "rating",
+        "reviews": "{n} reviews",
+        "jobs": "{n} jobs done",
+        "response": "Replies in about 10 minutes",
+        "offers": "Offers",
+        "speaks": "Speaks",
+        "languages": [
+          "Bangla",
+          "English"
+        ]
+      },
+      "area": "Nathullabad, Barishal",
+      "about": "I work in Barishal and go to Dhaka most weekends. I can fix fans and lights, do bazar, and carry small parcels on the launch.",
+      "services": [
+        "send",
+        "ride",
+        "tasks"
+      ],
+      "form": {
+        "title": "Edit profile",
+        "caption": "Your phone number is never shown. People message you inside OnTheWay.",
+        "photo": "Change photo",
+        "name": "Full name",
+        "area": "Area",
+        "about": "About you",
+        "count": "{n} / 300",
+        "services": "What you offer",
+        "save": "Save changes",
+        "saved": "Demo: nothing was saved."
+      },
+      "reviewsTitle": "Reviews",
+      "reviews": [
+        {
+          "name": "Jahid",
+          "service": "tasks",
+          "rating": 5,
+          "text": "Did the bazar exactly from the list and sent a photo of the receipt.",
+          "at": "10 Dec"
+        },
+        {
+          "name": "Shila",
+          "service": "flat",
+          "rating": 5,
+          "text": "A very clear report with photos of every room. Saved me a trip to Dhaka.",
+          "at": "8 Dec"
+        },
+        {
+          "name": "Rina",
+          "service": "tasks",
+          "rating": 4,
+          "text": "Fixed the fan quickly. Came 20 minutes late, but called first.",
+          "at": "3 Dec"
+        },
+        {
+          "name": "Mim",
+          "service": "send",
+          "rating": 5,
+          "text": "The documents reached Dhaka the same night.",
+          "at": "30 Nov"
+        }
+      ]
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Your account, notifications, privacy and sign-in.",
+      "account": {
+        "title": "Account",
+        "phone": "Phone number",
+        "phoneValue": "+88 017•• ••• 261",
+        "change": "Change",
+        "email": "Email",
+        "emailValue": "Not added",
+        "add": "Add",
+        "language": "Language"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "caption": "Safety and payment messages always come by SMS.",
+        "items": [
+          {
+            "key": "messages",
+            "label": "New messages",
+            "desc": "When someone writes to you.",
+            "on": true
+          },
+          {
+            "key": "bookings",
+            "label": "Booking updates",
+            "desc": "Picked, paid, done or cancelled.",
+            "on": true
+          },
+          {
+            "key": "offers",
+            "label": "Offers on your posts",
+            "desc": "When someone replies to your task or trip.",
+            "on": true
+          },
+          {
+            "key": "nearby",
+            "label": "New tasks near you",
+            "desc": "Tasks in your area that match what you offer.",
+            "on": false
+          },
+          {
+            "key": "news",
+            "label": "News and offers",
+            "desc": "A few times a month at most.",
+            "on": false
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy",
+        "caption": "Your phone number and address are never shown to other members.",
+        "items": [
+          {
+            "key": "search",
+            "label": "Show me in worker search",
+            "desc": "People nearby can find you and ask you directly.",
+            "on": true
+          },
+          {
+            "key": "lastSeen",
+            "label": "Show when I was last online",
+            "desc": "Others see “Online” or “Last seen today”.",
+            "on": true
+          },
+          {
+            "key": "trips",
+            "label": "Show my upcoming trips",
+            "desc": "Your trips appear on the Find page.",
+            "on": true
+          }
+        ]
+      },
+      "security": {
+        "title": "Signed-in devices",
+        "caption": "Log out of any device you don't recognise.",
+        "current": "This device",
+        "logout": "Log out",
+        "logoutAll": "Log out everywhere else",
+        "devices": [
+          {
+            "name": "Chrome on Mac",
+            "kind": "laptop",
+            "where": "Barishal",
+            "at": "Now"
+          },
+          {
+            "name": "OnTheWay on Android",
+            "kind": "phone",
+            "where": "Barishal",
+            "at": "Today, 9:12 AM"
+          },
+          {
+            "name": "Chrome on Windows",
+            "kind": "laptop",
+            "where": "Dhaka",
+            "at": "28 Nov"
+          }
+        ]
+      },
+      "danger": {
+        "title": "Delete account",
+        "desc": "Withdraw your balance first. Bookings in progress must be finished or cancelled.",
+        "action": "Delete my account"
+      },
+      "saved": "Saved. (Demo: nothing is stored yet.)",
+      "demo": "Demo: nothing changed."
     }
   }
 }

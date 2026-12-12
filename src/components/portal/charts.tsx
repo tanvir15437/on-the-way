@@ -164,7 +164,7 @@ export function StatusBars({ items, locale }: { items: { label: string; value: n
             key={item.label}
             tabIndex={0}
             title={`${item.label}: ${formatNumber(item.value, locale)}`}
-            className="group grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_2rem] items-center gap-3 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ink/15"
+            className="group grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ink/15"
           >
             <span className="truncate text-14 text-body">{item.label}</span>
             <span className="h-7 overflow-hidden rounded-r-[4px]">

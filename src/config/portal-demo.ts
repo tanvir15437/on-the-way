@@ -34,3 +34,14 @@ export const demoWallet = {
   pending: 51150,
   withdrawn: 3840000,
 }
+
+/** Taka kept in 2026 by service (DUMMY; adds up to the monthly total above). */
+export const demoEarningsByService: { service: ServiceKey; value: number }[] = [
+  { service: "tasks", value: 18650 },
+  { service: "send", value: 12400 },
+  { service: "ride", value: 9800 },
+  { service: "flat", value: 6700 },
+]
+
+/** Jobs done in 2026 (DUMMY). */
+export const demoJobsDone = 48
