@@ -26,3 +26,11 @@ export const demoServiceCounts: { service: ServiceKey; value: number }[] = [
   { service: "tasks", value: 11 },
   { service: "flat", value: 5 },
 ]
+
+/** Wallet totals in poisha (DUMMY). */
+export const demoWallet = {
+  available: 532000,
+  held: 77250,
+  pending: 51150,
+  withdrawn: 3840000,
+}

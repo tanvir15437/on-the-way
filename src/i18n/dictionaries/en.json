@@ -2075,6 +2075,629 @@
       "desc": "This part of your account is being built. For now, see your dashboard and bookings.",
       "dashboard": "Go to dashboard",
       "bookings": "See bookings"
+    },
+    "messages": {
+      "title": "Messages",
+      "subtitle": "Talk with the people you book with. Keep every deal here, so support can help if something goes wrong.",
+      "search": "Search people or messages",
+      "filters": {
+        "all": "All",
+        "unread": "Unread"
+      },
+      "listLabel": "Conversations",
+      "empty": "No conversations match.",
+      "back": "Back to conversations",
+      "viewBooking": "See booking",
+      "safety": "Pay only through OnTheWay. Share your 6‑digit code only after the work is done.",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "attach": "Add a photo",
+      "attachSoon": "Photos come with the app. For now, describe it in words.",
+      "online": "Online",
+      "offline": "Last seen today",
+      "unread": "{n} unread",
+      "you": "You",
+      "justNow": "Just now",
+      "threads": [
+        {
+          "name": "Tanvir",
+          "service": "ride",
+          "context": "Barishal → Patuakhali · Fri, 7:00 AM",
+          "status": "funded",
+          "amount": 250,
+          "lastAt": "10:31 AM",
+          "unread": 2,
+          "online": true,
+          "messages": [
+            {
+              "from": "system",
+              "day": "Yesterday",
+              "text": "You asked Tanvir for a seat.",
+              "at": "8:02 PM"
+            },
+            {
+              "from": "them",
+              "text": "Assalamu alaikum. Yes, one seat is free. 250 tk.",
+              "at": "8:10 PM"
+            },
+            {
+              "from": "me",
+              "text": "Great, I'll take it. Where do you start from?",
+              "at": "8:14 PM"
+            },
+            {
+              "from": "them",
+              "text": "Nathullabad bus stand, near the petrol pump.",
+              "at": "8:15 PM"
+            },
+            {
+              "from": "system",
+              "text": "You paid 257.50 tk. OnTheWay holds it until the ride is done.",
+              "at": "8:20 PM"
+            },
+            {
+              "from": "them",
+              "day": "Today",
+              "text": "The seat is yours. See you at 7!",
+              "at": "10:30 AM"
+            },
+            {
+              "from": "them",
+              "text": "Please bring one small bag only, the boot is full.",
+              "at": "10:31 AM"
+            }
+          ]
+        },
+        {
+          "name": "Nusrat",
+          "service": "tasks",
+          "context": "Nathullabad, Barishal · Tomorrow, 10:00 AM",
+          "status": "assigned",
+          "amount": 400,
+          "lastAt": "9:12 AM",
+          "unread": 1,
+          "online": true,
+          "messages": [
+            {
+              "from": "them",
+              "day": "Today",
+              "text": "Hi Rafi, my parents live in Nathullabad. The bedroom fan has a problem.",
+              "at": "9:05 AM"
+            },
+            {
+              "from": "system",
+              "text": "Nusrat picked you for this task. 400 tk is held safely.",
+              "at": "9:06 AM"
+            },
+            {
+              "from": "me",
+              "text": "Thanks! What happens when it's on?",
+              "at": "9:08 AM"
+            },
+            {
+              "from": "them",
+              "text": "The fan makes a noise and stops.",
+              "at": "9:12 AM"
+            }
+          ]
+        },
+        {
+          "name": "Mitu",
+          "service": "send",
+          "context": "Barishal → Dhaka · Today, 8:00 PM",
+          "status": "in_progress",
+          "amount": 150,
+          "lastAt": "8:52 AM",
+          "unread": 0,
+          "online": false,
+          "messages": [
+            {
+              "from": "them",
+              "day": "Yesterday",
+              "text": "Can you carry an envelope to Dhaka tonight?",
+              "at": "6:30 PM"
+            },
+            {
+              "from": "me",
+              "text": "Yes, I'm on the 8 PM launch.",
+              "at": "6:41 PM"
+            },
+            {
+              "from": "them",
+              "day": "Today",
+              "text": "Blue envelope, two certificates. My brother will bring it.",
+              "at": "8:40 AM"
+            },
+            {
+              "from": "me",
+              "text": "Got it from your brother. I'll message you at Sadarghat.",
+              "at": "8:50 AM"
+            },
+            {
+              "from": "them",
+              "text": "Thank you! My cousin Rana will meet you there and give you the code.",
+              "at": "8:52 AM"
+            }
+          ]
+        },
+        {
+          "name": "Arif",
+          "service": "flat",
+          "context": "Mirpur 10, Dhaka · Sat, 4:00 PM",
+          "status": "awaiting_confirmation",
+          "amount": 500,
+          "lastAt": "Yesterday",
+          "unread": 0,
+          "online": false,
+          "messages": [
+            {
+              "from": "me",
+              "day": "Yesterday",
+              "text": "Can you check a flat in Mirpur 10 for me? Water, light and the landlord.",
+              "at": "5:50 PM"
+            },
+            {
+              "from": "them",
+              "text": "Sure. Video call at 4? I'll be at the gate.",
+              "at": "6:05 PM"
+            },
+            {
+              "from": "them",
+              "text": "Done. Photos and notes are in the report.",
+              "at": "7:30 PM"
+            },
+            {
+              "from": "system",
+              "text": "Arif marked the visit done. Check the report, then enter your code.",
+              "at": "7:31 PM"
+            }
+          ]
+        },
+        {
+          "name": "Sumaiya",
+          "service": "ride",
+          "context": "Barishal → Dhaka · Sun, 6:30 AM",
+          "status": "open",
+          "amount": 600,
+          "lastAt": "Yesterday",
+          "unread": 0,
+          "online": false,
+          "messages": [
+            {
+              "from": "them",
+              "day": "Yesterday",
+              "text": "Two seats are free, AC car.",
+              "at": "2:30 PM"
+            },
+            {
+              "from": "me",
+              "text": "Is there space for one suitcase?",
+              "at": "2:41 PM"
+            },
+            {
+              "from": "them",
+              "text": "Yes, one medium suitcase is fine.",
+              "at": "2:45 PM"
+            }
+          ]
+        },
+        {
+          "name": "Jahid",
+          "service": "tasks",
+          "context": "Sadar Road, Barishal · 10 Dec",
+          "status": "completed",
+          "amount": 250,
+          "lastAt": "10 Dec",
+          "unread": 0,
+          "online": false,
+          "messages": [
+            {
+              "from": "them",
+              "day": "10 Dec",
+              "text": "Can you do my bazar before 7? Rice 5 kg, lentils, onions, a dozen eggs.",
+              "at": "3:10 PM"
+            },
+            {
+              "from": "me",
+              "text": "Done. I left it with the guard.",
+              "at": "6:55 PM"
+            },
+            {
+              "from": "system",
+              "text": "Jahid entered the code. 232.50 tk is in your wallet.",
+              "at": "7:40 PM"
+            },
+            {
+              "from": "them",
+              "text": "Got everything. Thanks a lot!",
+              "at": "7:42 PM"
+            }
+          ]
+        }
+      ]
+    },
+    "wallet": {
+      "title": "Wallet",
+      "subtitle": "Your balance, money held for your bookings, and every taka in and out.",
+      "stats": {
+        "available": "Ready to withdraw",
+        "held": "You paid, held safely",
+        "pending": "Earned, waiting for a code",
+        "withdrawn": "Withdrawn in 2026"
+      },
+      "statNotes": {
+        "held": "2 bookings",
+        "pending": "2 jobs",
+        "withdrawn": "14 payouts"
+      },
+      "withdraw": {
+        "title": "Withdraw",
+        "caption": "To bKash, Nagad or your bank. Usually within 24 hours.",
+        "amount": "Amount in taka",
+        "all": "All",
+        "method": "Send to",
+        "submit": "Withdraw",
+        "min": "The smallest withdrawal is 100 tk.",
+        "tooMuch": "That's more than you have ready to withdraw.",
+        "summary": "{amount} will go to {method}.",
+        "done": "Demo: no money was moved."
+      },
+      "methods": {
+        "title": "Payout methods",
+        "caption": "Only numbers in your own name.",
+        "default": "Default",
+        "add": "Add a method",
+        "items": [
+          {
+            "key": "bkash",
+            "name": "bKash",
+            "number": "017•• ••• 261"
+          },
+          {
+            "key": "nagad",
+            "name": "Nagad",
+            "number": "018•• ••• 552"
+          },
+          {
+            "key": "bank",
+            "name": "Bank account",
+            "number": "DBBL ••• 4417"
+          }
+        ]
+      },
+      "held": {
+        "title": "Held safely",
+        "caption": "Money you paid. It reaches the other person only after you enter the code.",
+        "items": [
+          {
+            "title": "Seat to Patuakhali",
+            "who": "Tanvir",
+            "note": "Enter the code after the ride.",
+            "status": "funded",
+            "amount": 25750
+          },
+          {
+            "title": "Flat visit in Mirpur 10",
+            "who": "Arif",
+            "note": "Check the report, then enter the code.",
+            "status": "awaiting_confirmation",
+            "amount": 51500
+          }
+        ]
+      },
+      "activity": {
+        "title": "Transactions",
+        "search": "Search transactions",
+        "filters": {
+          "all": "All",
+          "in": "Money in",
+          "out": "Money out"
+        },
+        "columns": {
+          "details": "Details",
+          "date": "Date",
+          "method": "Method",
+          "status": "Status",
+          "amount": "Amount"
+        },
+        "status": {
+          "completed": "Done",
+          "pending": "Held",
+          "failed": "Failed"
+        },
+        "empty": "No transactions match.",
+        "rows": [
+          {
+            "title": "Paid · Flat visit with Arif",
+            "sub": "500 tk + 3% fee, held safely",
+            "at": "Today, 9:20 AM",
+            "method": "bKash",
+            "kind": "out",
+            "status": "pending",
+            "amount": 51500
+          },
+          {
+            "title": "Paid · Seat with Tanvir",
+            "sub": "250 tk + 3% fee, held safely",
+            "at": "Yesterday, 8:20 PM",
+            "method": "Nagad",
+            "kind": "out",
+            "status": "pending",
+            "amount": 25750
+          },
+          {
+            "title": "Earned · Bazar for Jahid",
+            "sub": "250 tk − 7% fee",
+            "at": "10 Dec, 7:40 PM",
+            "method": "Wallet",
+            "kind": "in",
+            "status": "completed",
+            "amount": 23250
+          },
+          {
+            "title": "Withdrawn to bKash",
+            "sub": "017•• ••• 261",
+            "at": "9 Dec, 11:00 AM",
+            "method": "bKash",
+            "kind": "out",
+            "status": "completed",
+            "amount": 300000
+          },
+          {
+            "title": "Paid · Parcel with Hasan",
+            "sub": "120 tk + 3% fee",
+            "at": "9 Dec, 9:15 AM",
+            "method": "bKash",
+            "kind": "out",
+            "status": "completed",
+            "amount": 12360
+          },
+          {
+            "title": "Earned · Flat visit for Shila",
+            "sub": "400 tk − 7% fee",
+            "at": "8 Dec, 2:00 PM",
+            "method": "Wallet",
+            "kind": "in",
+            "status": "completed",
+            "amount": 37200
+          },
+          {
+            "title": "Refund · Ride to Khulna",
+            "sub": "The driver cancelled. Full refund.",
+            "at": "6 Dec, 5:10 PM",
+            "method": "Nagad",
+            "kind": "in",
+            "status": "completed",
+            "amount": 41200
+          },
+          {
+            "title": "Withdrawn to Nagad",
+            "sub": "The name on the number didn't match. The money is back in your wallet.",
+            "at": "4 Dec, 10:00 AM",
+            "method": "Nagad",
+            "kind": "out",
+            "status": "failed",
+            "amount": 150000
+          },
+          {
+            "title": "Earned · Fan repair for Rina",
+            "sub": "500 tk − 7% fee",
+            "at": "3 Dec, 6:30 PM",
+            "method": "Wallet",
+            "kind": "in",
+            "status": "completed",
+            "amount": 46500
+          },
+          {
+            "title": "Withdrawn to bank",
+            "sub": "DBBL ••• 4417",
+            "at": "1 Dec, 12:00 PM",
+            "method": "Bank",
+            "kind": "out",
+            "status": "completed",
+            "amount": 500000
+          }
+        ]
+      }
+    },
+    "myPosts": {
+      "title": "My posts",
+      "subtitle": "Tasks you posted, trips you offered and seats you shared. See who replied and pick someone.",
+      "newPost": "New post",
+      "search": "Search your posts",
+      "stats": {
+        "live": "Live now",
+        "offers": "Offers waiting",
+        "views": "Views this week",
+        "done": "Done"
+      },
+      "tabs": {
+        "live": "Live",
+        "draft": "Drafts",
+        "closed": "Closed"
+      },
+      "status": {
+        "live": "Live",
+        "picked": "Someone picked",
+        "draft": "Draft",
+        "done": "Done",
+        "expired": "Expired"
+      },
+      "offers": "{n} offers",
+      "oneOffer": "1 offer",
+      "noOffers": "No offers yet",
+      "views": "{n} views",
+      "actions": {
+        "offers": "See offers",
+        "edit": "Edit",
+        "share": "Share",
+        "close": "Close post",
+        "publish": "Publish",
+        "delete": "Delete draft",
+        "again": "Post again",
+        "chat": "Open chat"
+      },
+      "sheet": {
+        "caption": "Pick one person. You pay the price + 3% fee, and OnTheWay holds it until you enter the code.",
+        "choose": "Choose",
+        "message": "Message",
+        "jobs": "{n} jobs",
+        "asks": "Asks"
+      },
+      "chosen": "Demo: nothing was booked.",
+      "demoAction": "Demo: this does nothing yet.",
+      "empty": {
+        "live": "Nothing live right now.",
+        "draft": "No drafts.",
+        "closed": "Nothing closed yet."
+      },
+      "posts": [
+        {
+          "service": "tasks",
+          "title": "Fix the kitchen tap",
+          "where": "Band Road, Barishal",
+          "when": "Any day this week",
+          "price": 300,
+          "unit": "",
+          "status": "live",
+          "views": 46,
+          "posted": "Posted 2 days ago",
+          "offers": [
+            {
+              "name": "Karim",
+              "note": "I can come tomorrow morning. I bring my own tools.",
+              "price": 300,
+              "rating": 4.8,
+              "jobs": 32
+            },
+            {
+              "name": "Rumana",
+              "note": "I've fixed taps in this area for three years.",
+              "price": 280,
+              "rating": 4.9,
+              "jobs": 57
+            },
+            {
+              "name": "Sohel",
+              "note": "Today after 5 PM works for me.",
+              "price": 350,
+              "rating": 4.6,
+              "jobs": 12
+            }
+          ]
+        },
+        {
+          "service": "send",
+          "title": "Going to Dhaka on Friday, can carry small items",
+          "where": "Barishal → Dhaka",
+          "when": "Fri, 9:00 PM launch",
+          "price": 100,
+          "unit": "per parcel",
+          "status": "live",
+          "views": 81,
+          "posted": "Posted yesterday",
+          "offers": [
+            {
+              "name": "Mitu",
+              "note": "One envelope with documents, very light.",
+              "price": 100,
+              "rating": 4.7,
+              "jobs": 9
+            },
+            {
+              "name": "Hasan",
+              "note": "A small box of sweets for my sister in Mirpur.",
+              "price": 150,
+              "rating": 4.9,
+              "jobs": 21
+            }
+          ]
+        },
+        {
+          "service": "ride",
+          "title": "2 seats to Patuakhali",
+          "where": "Barishal → Patuakhali",
+          "when": "Sun, 8:00 AM",
+          "price": 200,
+          "unit": "per seat",
+          "status": "live",
+          "views": 23,
+          "posted": "Posted 3 days ago",
+          "offers": [
+            {
+              "name": "Tanvir",
+              "note": "One seat for me, I have a small bag.",
+              "price": 200,
+              "rating": 4.8,
+              "jobs": 18
+            }
+          ]
+        },
+        {
+          "service": "tasks",
+          "title": "Bazar for my mother every Thursday",
+          "where": "Sadar Road, Barishal",
+          "when": "Thursdays, before 11 AM",
+          "price": 250,
+          "unit": "",
+          "status": "picked",
+          "picked": "Jahid",
+          "views": 64,
+          "posted": "Posted 1 week ago",
+          "offers": []
+        },
+        {
+          "service": "flat",
+          "title": "Check a flat in Dhanmondi before I rent it",
+          "where": "Dhanmondi 27, Dhaka",
+          "when": "Not set",
+          "price": 500,
+          "unit": "",
+          "status": "draft",
+          "views": 0,
+          "posted": "Saved 4 days ago",
+          "offers": []
+        },
+        {
+          "service": "tasks",
+          "title": "Clean the rooftop water tank",
+          "where": "Kawnia, Barishal",
+          "when": "Not set",
+          "price": 800,
+          "unit": "",
+          "status": "draft",
+          "views": 0,
+          "posted": "Saved 2 weeks ago",
+          "offers": []
+        },
+        {
+          "service": "tasks",
+          "title": "Fan repair at my parents' home",
+          "where": "Nathullabad, Barishal",
+          "when": "5 Dec",
+          "price": 400,
+          "unit": "",
+          "status": "done",
+          "picked": "Karim",
+          "views": 38,
+          "posted": "Done 5 Dec",
+          "offers": []
+        },
+        {
+          "service": "ride",
+          "title": "1 seat to Khulna",
+          "where": "Barishal → Khulna",
+          "when": "28 Nov",
+          "price": 350,
+          "unit": "per seat",
+          "status": "expired",
+          "views": 12,
+          "posted": "Expired 28 Nov",
+          "offers": []
+        }
+      ],
+      "pickedBy": "Picked: {name}",
+      "doneBy": "Done by {name}"
     }
   }
 }
