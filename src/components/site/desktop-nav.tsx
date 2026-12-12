@@ -18,14 +18,14 @@ function TopLink({ link, className }: { link: NavLink; className?: string }) {
   return (
     <NavigationMenuItem className={className}>
       {/* classes go on NavigationMenuLink (not the child) so cn() replaces its rounded-lg / focus fill.
-          Same shape and states as the ghost buttons next to it: round, grey on hover, ring on keyboard focus. */}
+          Same shape and states as the ghost buttons next to it: round, grey on hover, ring on keyboard focus.
+          The current page keeps that same soft fill instead of an underline. */}
       <NavigationMenuLink
         asChild
         active={active}
         className={cn(
           navigationMenuTriggerStyle(),
-          "h-tap rounded-full px-3.5 text-16 font-medium focus:bg-transparent hover:bg-muted focus-visible:bg-muted data-active:bg-transparent data-active:hover:bg-muted data-active:focus:bg-transparent",
-          active && "underline decoration-2 underline-offset-8 decoration-primary",
+          "h-tap rounded-full px-3.5 text-16 font-medium focus:bg-transparent hover:bg-muted focus-visible:bg-muted data-active:bg-muted data-active:hover:bg-muted data-active:focus:bg-muted",
         )}
       >
         <Link href={link.href} aria-current={active ? "page" : undefined}>
