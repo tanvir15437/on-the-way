@@ -25,6 +25,14 @@ export function buildNav(locale: Locale, t: Dictionary): NavData {
     faq: { label: n.faq, href: l("faq") },
     about: { label: n.about, href: l("about") },
     contact: { label: n.contact, href: l("contact") },
+    earn: {
+      label: n.mobileGroups.earn,
+      links: [
+        { label: n.becomeWorker, href: l("becomeWorker") },
+        { label: n.becomeTraveller, href: l("becomeTraveller") },
+        { label: n.postTask, href: l("newTask") },
+      ],
+    },
     login: { label: n.login, href: l("login") },
     register: { label: n.register, href: l("register") },
     cta: { label: n.cta, href: l("register") },

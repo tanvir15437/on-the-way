@@ -55,6 +55,11 @@ export function MobileMenu({ nav, languageSwitch }: { nav: NavData; languageSwit
             <MenuLink key={l.href} link={l} />
           ))}
 
+          <p className="mt-4 px-3 pb-1 text-14 font-medium text-muted-foreground">{nav.earn.label}</p>
+          {nav.earn.links.map((l) => (
+            <MenuLink key={l.href} link={l} />
+          ))}
+
           <div className="mt-4 flex items-center gap-2 px-3">
             <SheetClose asChild>
               <Button asChild variant="outline" className="flex-1">

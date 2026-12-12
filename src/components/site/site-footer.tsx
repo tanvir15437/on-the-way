@@ -40,6 +40,14 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
         [f.privacy, "privacy"],
       ],
     },
+    {
+      title: f.columns.earn,
+      links: [
+        [n.becomeWorker, "becomeWorker"],
+        [n.becomeTraveller, "becomeTraveller"],
+        [n.postTask, "newTask"],
+      ],
+    },
   ]
 
   return (
@@ -53,7 +61,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
               {n.cta}
             </PillLink>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
             {columns.map((col) => (
               <nav key={col.title} aria-label={col.title}>
                 <p className="text-20 font-semibold">{col.title}</p>
