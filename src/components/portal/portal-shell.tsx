@@ -75,7 +75,7 @@ function Sidebar({ nav, collapsed, onNavigate }: { nav: PortalNav; collapsed: bo
   const item = "flex h-11 items-center gap-3 rounded-full text-16 font-medium transition-colors"
 
   return (
-    <div className="flex h-full flex-col gap-6 px-3 py-4">
+    <div className="flex min-h-full flex-col gap-6 px-3 py-4 [&>*]:shrink-0">
       <Link href={nav.brandHref} onClick={onNavigate} className={cn("flex h-11 items-center rounded-lg", collapsed ? "justify-center" : "px-2")}>
         {collapsed ? <LogoMark /> : <Logo />}
       </Link>
