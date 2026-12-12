@@ -1756,7 +1756,9 @@
         "earnings": "Earnings",
         "verification": "Verification",
         "profile": "Profile",
-        "settings": "Settings"
+        "settings": "Settings",
+        "forYou": "For you",
+        "preferences": "Match preferences"
       },
       "backToSite": "Back to site",
       "logout": "Log out",
@@ -1875,6 +1877,11 @@
             "status": "awaiting_confirmation"
           }
         ]
+      },
+      "matches": {
+        "title": "Matches for you",
+        "caption": "Posts that fit what you do",
+        "seeAll": "See all"
       }
     },
     "bookings": {
@@ -3027,6 +3034,400 @@
       },
       "saved": "Saved. (Demo: nothing is stored yet.)",
       "demo": "Demo: nothing changed."
+    },
+    "match": {
+      "areas": {
+        "nathullabad": "Nathullabad",
+        "bandRoad": "Band Road",
+        "sadarRoad": "Sadar Road",
+        "kawnia": "Kawnia",
+        "rupatoli": "Rupatoli",
+        "mirpur": "Mirpur",
+        "dhanmondi": "Dhanmondi",
+        "uttara": "Uttara"
+      },
+      "cities": {
+        "barishal": "Barishal",
+        "dhaka": "Dhaka"
+      },
+      "routes": {
+        "bslDhk": "Barishal → Dhaka",
+        "dhkBsl": "Dhaka → Barishal",
+        "bslPtk": "Barishal → Patuakhali",
+        "bslKhl": "Barishal → Khulna"
+      },
+      "days": {
+        "weekday": "Weekdays",
+        "weekend": "Weekends"
+      },
+      "times": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "reasons": {
+        "service": "You offer {service}",
+        "need": "You need {service}",
+        "area": "In {area}",
+        "route": "On your route",
+        "day": "{day}",
+        "time": "{time}",
+        "price": "Above your price"
+      },
+      "score": "{n}% match"
+    },
+    "forYou": {
+      "title": "For you",
+      "subtitle": "Posts and people picked from your preferences. The better the match, the higher it shows.",
+      "editPrefs": "Edit preferences",
+      "offerLabel": "You offer",
+      "needLabel": "You need",
+      "whereLabel": "Where",
+      "tabs": {
+        "posts": "Posts for you",
+        "people": "People for you"
+      },
+      "sort": {
+        "best": "Best match",
+        "newest": "Newest",
+        "price": "Highest price"
+      },
+      "allServices": "All services",
+      "why": "Why you see this",
+      "postedBy": "Posted by {name}",
+      "jobs": "{n} jobs",
+      "from": "from {price}",
+      "actions": {
+        "offer": "Send offer",
+        "offerSent": "Offer sent",
+        "message": "Message",
+        "save": "Save",
+        "saved": "Saved",
+        "hide": "Not interested",
+        "undo": "Undo",
+        "hidden": "Hidden. We'll show fewer like this.",
+        "ask": "Ask to book",
+        "requested": "Request sent"
+      },
+      "sheet": {
+        "title": "Send an offer",
+        "price": "Your price in taka",
+        "note": "Message",
+        "notePlaceholder": "When you can do it, what you'll bring…",
+        "send": "Send offer",
+        "sent": "Offer sent. (Demo: only on this page.)",
+        "keep": "You keep {amount} after the 7% fee."
+      },
+      "asked": "Request sent. (Demo: only on this page.)",
+      "empty": "Nothing matches yet. Add more services, areas or routes in your preferences.",
+      "reach": {
+        "title": "You're being suggested",
+        "shown": "people saw you this week",
+        "views": "opened your profile",
+        "off": "You're hidden from suggestions. Turn it on in your preferences.",
+        "recent": "Recently looked at you",
+        "list": [
+          {
+            "name": "Rehana",
+            "need": "Needs a fan fixed · Nathullabad"
+          },
+          {
+            "name": "Faruk",
+            "need": "Sending a box to Dhaka"
+          },
+          {
+            "name": "Sajib",
+            "need": "Weekly bazar · Band Road"
+          }
+        ]
+      },
+      "posts": [
+        {
+          "id": "p1",
+          "name": "Rehana",
+          "service": "tasks",
+          "title": "Ceiling fan hums but won't spin",
+          "note": "Ground floor, easy to reach. Please bring a capacitor if you have one.",
+          "area": "nathullabad",
+          "route": "",
+          "day": "weekend",
+          "time": "morning",
+          "when": "Sat, 10:00 AM",
+          "price": 400,
+          "posted": "20 min ago",
+          "age": 20
+        },
+        {
+          "id": "p2",
+          "name": "Faruk",
+          "service": "send",
+          "title": "Medicine box to my father in Dhaka",
+          "note": "Small box, under 1 kg. He'll meet you at Sadarghat.",
+          "area": "",
+          "route": "bslDhk",
+          "day": "weekend",
+          "time": "evening",
+          "when": "Fri, 9:00 PM",
+          "price": 150,
+          "posted": "1 hour ago",
+          "age": 60
+        },
+        {
+          "id": "p3",
+          "name": "Laboni",
+          "service": "ride",
+          "title": "1 seat from Dhaka to Barishal",
+          "note": "Travelling alone with one bag.",
+          "area": "",
+          "route": "dhkBsl",
+          "day": "weekend",
+          "time": "morning",
+          "when": "Sun, 7:00 AM",
+          "price": 600,
+          "posted": "2 hours ago",
+          "age": 120
+        },
+        {
+          "id": "p4",
+          "name": "Sajib",
+          "service": "tasks",
+          "title": "Weekly bazar for an elderly neighbour",
+          "note": "About 15 items. Money is given in advance.",
+          "area": "bandRoad",
+          "route": "",
+          "day": "weekday",
+          "time": "evening",
+          "when": "Every Tue, 6:00 PM",
+          "price": 200,
+          "posted": "3 hours ago",
+          "age": 180
+        },
+        {
+          "id": "p5",
+          "name": "Mou",
+          "service": "send",
+          "title": "Two envelopes to Patuakhali",
+          "note": "Papers for the land office. Must reach before noon.",
+          "area": "",
+          "route": "bslPtk",
+          "day": "weekday",
+          "time": "morning",
+          "when": "Wed, 8:00 AM",
+          "price": 120,
+          "posted": "5 hours ago",
+          "age": 300
+        },
+        {
+          "id": "p6",
+          "name": "Tareq",
+          "service": "tasks",
+          "title": "Fix two switchboards",
+          "note": "One sparks when switched on. Need someone careful.",
+          "area": "sadarRoad",
+          "route": "",
+          "day": "weekend",
+          "time": "afternoon",
+          "when": "Sat, 3:00 PM",
+          "price": 500,
+          "posted": "Yesterday",
+          "age": 1440
+        },
+        {
+          "id": "p7",
+          "name": "Nipa",
+          "service": "flat",
+          "title": "See a flat in Mirpur 2 for me",
+          "note": "Check the water and how the street feels at night.",
+          "area": "mirpur",
+          "route": "",
+          "day": "weekend",
+          "time": "evening",
+          "when": "Sat, 7:00 PM",
+          "price": 500,
+          "posted": "Yesterday",
+          "age": 1500
+        },
+        {
+          "id": "p8",
+          "name": "Anis",
+          "service": "tasks",
+          "title": "Clean the rooftop water tank",
+          "note": "1,000 litre tank. Ladder is there.",
+          "area": "kawnia",
+          "route": "",
+          "day": "weekday",
+          "time": "morning",
+          "when": "Thu, 9:00 AM",
+          "price": 700,
+          "posted": "2 days ago",
+          "age": 2880
+        },
+        {
+          "id": "p9",
+          "name": "Shimu",
+          "service": "ride",
+          "title": "Share a car to Khulna",
+          "note": "Two of us, one suitcase.",
+          "area": "",
+          "route": "bslKhl",
+          "day": "weekday",
+          "time": "morning",
+          "when": "Mon, 6:00 AM",
+          "price": 450,
+          "posted": "2 days ago",
+          "age": 2900
+        },
+        {
+          "id": "p10",
+          "name": "Kamal",
+          "service": "send",
+          "title": "Laptop back to Barishal",
+          "note": "Packed in a padded bag. Needs careful handling.",
+          "area": "",
+          "route": "dhkBsl",
+          "day": "weekend",
+          "time": "morning",
+          "when": "Sun, 8:00 AM",
+          "price": 250,
+          "posted": "3 days ago",
+          "age": 4320
+        }
+      ],
+      "people": [
+        {
+          "id": "u1",
+          "name": "Arif",
+          "service": "flat",
+          "headline": "Flat visits in Mirpur and Pallabi. Video call while I check.",
+          "area": "mirpur",
+          "route": "",
+          "day": "weekend",
+          "time": "evening",
+          "available": "Weekends, evenings",
+          "price": 400,
+          "rating": 4.9,
+          "jobs": 63
+        },
+        {
+          "id": "u2",
+          "name": "Sadia",
+          "service": "flat",
+          "headline": "I check flats in Dhanmondi and Lalmatia, with a written report.",
+          "area": "dhanmondi",
+          "route": "",
+          "day": "weekday",
+          "time": "evening",
+          "available": "Weekdays after 5 PM",
+          "price": 500,
+          "rating": 4.8,
+          "jobs": 27
+        },
+        {
+          "id": "u3",
+          "name": "Karim",
+          "service": "tasks",
+          "headline": "Electrician. Fans, lights and switchboards.",
+          "area": "nathullabad",
+          "route": "",
+          "day": "weekend",
+          "time": "morning",
+          "available": "Every morning",
+          "price": 300,
+          "rating": 4.8,
+          "jobs": 32
+        },
+        {
+          "id": "u4",
+          "name": "Rumana",
+          "service": "tasks",
+          "headline": "Plumbing and small repairs near Band Road.",
+          "area": "bandRoad",
+          "route": "",
+          "day": "weekday",
+          "time": "afternoon",
+          "available": "Weekdays",
+          "price": 280,
+          "rating": 4.9,
+          "jobs": 57
+        },
+        {
+          "id": "u5",
+          "name": "Hasan",
+          "service": "send",
+          "headline": "Barishal to Dhaka every Thursday night by launch.",
+          "area": "",
+          "route": "bslDhk",
+          "day": "weekday",
+          "time": "evening",
+          "available": "Thursday nights",
+          "price": 100,
+          "rating": 4.9,
+          "jobs": 21
+        },
+        {
+          "id": "u6",
+          "name": "Polash",
+          "service": "tasks",
+          "headline": "Bazar and errands in Kawnia.",
+          "area": "kawnia",
+          "route": "",
+          "day": "weekend",
+          "time": "morning",
+          "available": "Weekend mornings",
+          "price": 150,
+          "rating": 4.5,
+          "jobs": 8
+        }
+      ]
+    },
+    "prefs": {
+      "title": "Match preferences",
+      "subtitle": "Tell us what you do and what you need. We use this to show you the right posts, and to suggest you to the right people.",
+      "offers": {
+        "title": "What you can do for others",
+        "caption": "You'll see posts that need this."
+      },
+      "needs": {
+        "title": "What you often need",
+        "caption": "We'll suggest people who do this."
+      },
+      "where": {
+        "title": "Where",
+        "caption": "Areas you cover and routes you travel.",
+        "areas": "Areas",
+        "routes": "Routes you travel"
+      },
+      "when": {
+        "title": "When you're free",
+        "days": "Days",
+        "times": "Time of day"
+      },
+      "price": {
+        "title": "Lowest price you'll take",
+        "caption": "Posts below this show lower in your list.",
+        "label": "Taka"
+      },
+      "suggest": {
+        "title": "Suggestions",
+        "me": "Suggest me to others",
+        "meDesc": "People who need what you offer will see you on their For you page.",
+        "notify": "Tell me about new matches",
+        "options": {
+          "instant": "Right away",
+          "daily": "Once a day",
+          "off": "Off"
+        }
+      },
+      "summary": {
+        "title": "With these settings",
+        "posts": "posts match",
+        "people": "people match",
+        "see": "See matches"
+      },
+      "save": "Save preferences",
+      "saved": "Saved. Your For you page now uses these.",
+      "reset": "Reset",
+      "local": "Saved in this browser until accounts are connected."
     }
   }
 }

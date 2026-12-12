@@ -17,6 +17,8 @@ import {
   Plus,
   Search,
   Settings,
+  SlidersHorizontal,
+  Sparkles,
   Sun,
   SunMedium,
   UserRound,
@@ -31,6 +33,8 @@ import { cn } from "@/lib/utils"
 /** Icons by nav key, so the server only passes plain data. */
 const icons: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
+  forYou: Sparkles,
+  preferences: SlidersHorizontal,
   messages: MessageCircle,
   bookings: CalendarCheck,
   myPosts: FileText,

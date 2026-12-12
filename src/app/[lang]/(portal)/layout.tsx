@@ -23,9 +23,9 @@ export default async function PortalLayout({ children }: LayoutProps<"/[lang]">)
     search: { label: p.nav.search, action: l("find") },
     newPost: { label: p.nav.newPost, href: l("newTask") },
     groups: [
-      { label: p.nav.groups.main, items: items(["dashboard", "messages", "bookings", "myPosts"]) },
+      { label: p.nav.groups.main, items: items(["dashboard", "forYou", "messages", "bookings", "myPosts"]) },
       { label: p.nav.groups.money, items: items(["wallet", "earnings"]) },
-      { label: p.nav.groups.account, items: items(["verification", "profile", "settings"]) },
+      { label: p.nav.groups.account, items: items(["verification", "profile", "preferences", "settings"]) },
     ],
     backToSite: { label: p.nav.backToSite, href: l("home") },
     toggle: p.nav.toggle,

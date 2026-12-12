@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, CalendarDays, CircleCheck, Info, ReceiptText, Star, Wallet } from "lucide-react"
 import { AreaChart, ServiceGauge, StatusBars } from "@/components/portal/charts"
+import { TopMatches } from "@/components/portal/for-you-view"
 import { Panel, StatStrip } from "@/components/portal/stat-strip"
 import { TaskStatusBadge, type TaskStatus } from "@/components/shared/status-badge"
 import { href } from "@/config/routes"
@@ -39,6 +40,21 @@ export default async function DashboardPage() {
       </div>
 
       <StatStrip stats={d.stats.map((s, i) => ({ ...s, icon: statIcons[i] }))} trendLabel={t.portal.trend.vsLastMonth} />
+
+      <Panel
+        title={d.matches.title}
+        caption={d.matches.caption}
+        action={
+          <Link
+            href={href(locale, "forYou")}
+            className="inline-flex h-10 shrink-0 items-center rounded-full border border-line px-4 text-14 font-medium text-ink transition-colors hover:bg-paper"
+          >
+            {d.matches.seeAll}
+          </Link>
+        }
+      >
+        <TopMatches t={t.portal.forYou} m={t.portal.match} forYouHref={href(locale, "forYou")} locale={locale} />
+      </Panel>
 
       <div className="grid gap-6 xl:grid-cols-5">
         <Panel title={d.earnings.title} caption={d.earnings.caption} className="xl:col-span-3">

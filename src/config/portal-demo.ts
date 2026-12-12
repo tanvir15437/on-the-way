@@ -45,3 +45,6 @@ export const demoEarningsByService: { service: ServiceKey; value: number }[] = [
 
 /** Jobs done in 2026 (DUMMY). */
 export const demoJobsDone = 48
+
+/** How often the member was suggested to others this week (DUMMY). */
+export const demoReach = { shown: 38, views: 12 }

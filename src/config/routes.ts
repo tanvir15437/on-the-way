@@ -29,6 +29,8 @@ export const routes = {
   receive: "/how-it-works#receiving",
   // Logged-in portal
   dashboard: "/dashboard",
+  forYou: "/for-you",
+  preferences: "/preferences",
   messages: "/messages",
   bookings: "/bookings",
   myPosts: "/my-posts",
